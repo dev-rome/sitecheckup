@@ -10,6 +10,7 @@ import { ScoreGrid } from "@/components/report/score-grid";
 import { TopFixes } from "@/components/report/top-fixes";
 import { ButtonLink } from "@/components/ui/button-link";
 import { sampleReport } from "@/data/sample-report";
+import { PAGE_CONTAINER } from "@/lib/constants/layout";
 
 export const metadata: Metadata = {
   title: "Sample report",
@@ -30,12 +31,12 @@ export default function ReportPage() {
 
       <main
         id="main"
-        className="mx-auto flex w-full max-w-page flex-col gap-5 px-4 pt-5 pb-16 sm:gap-7 sm:px-6 sm:pt-10"
+        className={`${PAGE_CONTAINER} flex flex-col gap-5 pt-6 pb-20 sm:gap-7 sm:pt-10`}
       >
         {report.sample && <SampleBanner />}
         <section
           aria-label="Summary"
-          className="grid gap-5 sm:gap-6 lg:grid-cols-2"
+          className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2"
         >
           <GradeCard {...report} />
           <RevenueCard revenue={report.revenue} />
