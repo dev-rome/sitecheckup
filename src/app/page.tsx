@@ -1,17 +1,22 @@
-// Milestone 1 placeholder. The real home page is built in milestone 2 from the design concept.
-export default function Home() {
+import { AboutSection } from "@/components/home/about-section";
+import { Hero } from "@/components/home/hero";
+import { WhatWeCheck } from "@/components/home/what-we-check";
+import { MainNav } from "@/components/layout/main-nav";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+
+export default function HomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-6 px-6 py-24">
-      <p className="animate-rise text-sm font-semibold tracking-wider text-trust uppercase">
-        Coming soon
-      </p>
-      <h1 className="animate-rise font-display text-5xl leading-tight font-bold tracking-tight [animation-delay:80ms]">
-        SiteCheckup
-      </h1>
-      <p className="max-w-xl animate-rise text-lg leading-relaxed text-muted [animation-delay:160ms]">
-        A free website check for local businesses. Paste your site and see what
-        it may be costing you each month.
-      </p>
-    </main>
+    <>
+      <SiteHeader>
+        <MainNav />
+      </SiteHeader>
+      <main id="main">
+        <Hero />
+        <WhatWeCheck />
+        <AboutSection />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
