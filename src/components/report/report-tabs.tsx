@@ -65,7 +65,7 @@ export function ReportTabs({ tabs, label }: { tabs: Tab[]; label: string }) {
               aria-controls={`${base}-panel-${tab.id}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`-mb-px min-h-11 cursor-pointer border-b-[3px] px-4 py-3 whitespace-nowrap transition-colors ${
+              className={`-mb-px min-h-11 cursor-pointer border-b-2 px-4 py-3 whitespace-nowrap transition-colors ${
                 selected
                   ? "border-trust font-semibold text-ink"
                   : "border-transparent text-muted hover:text-ink"

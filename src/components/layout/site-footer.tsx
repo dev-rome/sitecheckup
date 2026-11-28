@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { site } from "@/lib/constants/site";
 
 export function SiteFooter() {
   return (

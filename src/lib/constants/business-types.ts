@@ -1,11 +1,3 @@
-/** Site-wide values. Placeholders until the real details are decided (see README). */
-export const site = {
-  name: "SiteCheckup",
-  ownerName: "[YOUR NAME]",
-  /** Cal.com "Free website review (15 min)" event. Placeholder until the account exists. */
-  bookingUrl: "#book",
-} as const;
-
 /** Business types offered on the home form, with the brief's default assumptions. */
 export const businessTypes = [
   {

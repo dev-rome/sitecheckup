@@ -6,10 +6,7 @@ export function TopFixes({ fixes }: { fixes: Fix[] }) {
       aria-labelledby="fixes"
       className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-7"
     >
-      <h2
-        id="fixes"
-        className="font-display text-lg font-bold sm:text-[1.375rem]"
-      >
+      <h2 id="fixes" className="font-display text-lg font-bold sm:text-2xl">
         Fix these {fixes.length} things first
       </h2>
       <ol className="flex flex-col gap-3.5">
@@ -25,7 +22,7 @@ export function TopFixes({ fixes }: { fixes: Fix[] }) {
               {i + 1}
             </span>
             <div className="flex flex-col gap-1">
-              <h3 className="text-base font-semibold sm:text-[17px]">
+              <h3 className="text-base font-semibold sm:text-lg">
                 {fix.title}
               </h3>
               <p className="text-sm leading-normal text-muted sm:text-base">

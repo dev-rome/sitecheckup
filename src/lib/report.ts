@@ -61,9 +61,3 @@ export interface Report {
   findings: Finding[];
   strengths: string;
 }
-
-export const SOURCE_LABELS: Record<Source, string> = {
-  lighthouse: "From Google Lighthouse",
-  "our-check": "Our check",
-  both: "Google Lighthouse and our check",
-};

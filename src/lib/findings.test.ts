@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countFindings, groupFindings } from "./findings";
+import { countFindings, groupFindings, topProblems } from "./findings";
 import type { Category, Finding } from "./report";
 
 const categories: Category[] = [
@@ -63,5 +63,18 @@ describe("groupFindings", () => {
       "booking-pass",
       "trust-pass",
     ]);
+  });
+});
+
+describe("topProblems", () => {
+  it("returns the most serious problems first, skipping passed checks", () => {
+    expect(topProblems(findings, 2).map((x) => x.id)).toEqual([
+      "speed-serious",
+      "booking-serious",
+    ]);
+  });
+
+  it("returns fewer when there aren't enough problems", () => {
+    expect(topProblems(findings, 10)).toHaveLength(3);
   });
 });
