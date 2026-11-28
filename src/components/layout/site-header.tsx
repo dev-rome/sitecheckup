@@ -1,13 +1,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/layout/logo";
+import { PAGE_CONTAINER } from "@/lib/constants/layout";
 import { site } from "@/lib/constants/site";
 
 /** Top bar shared by every page. `children` fills the right-hand side (nav or actions). */
 export function SiteHeader({ children }: { children?: ReactNode }) {
   return (
-    <header className="border-b border-line bg-white">
-      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-6 sm:py-4">
+    <header className="header-elevate border-b border-line bg-white">
+      <div
+        className={`${PAGE_CONTAINER} flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 sm:gap-x-6 sm:py-4`}
+      >
         <Link href="/" className="flex min-h-11 items-center gap-2.5 text-ink">
           <Logo />
           <span className="font-display text-lg font-bold sm:text-xl">
