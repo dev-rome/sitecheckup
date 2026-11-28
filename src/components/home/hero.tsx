@@ -1,27 +1,37 @@
 import { AuditForm } from "@/components/home/audit-form";
-import { SampleCard } from "@/components/home/sample-card";
+import { HeroBadge } from "@/components/home/hero-badge";
+import { HeroHeadline } from "@/components/home/hero-headline";
+import { HeroReport } from "@/components/home/hero-report";
+import { TrustPoints } from "@/components/home/trust-points";
 import { PAGE_CONTAINER } from "@/lib/constants/layout";
 
+/** Navy "poster" hero: headline, search-style form, and the report card. */
 export function Hero() {
   return (
     <section
-      className={`${PAGE_CONTAINER} grid items-center gap-12 pt-12 pb-16 lg:grid-cols-12 lg:pt-20`}
+      aria-label="Check your website"
+      className="overflow-hidden bg-ink text-white"
     >
-      <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
-        <p className="animate-rise text-sm font-semibold tracking-wider text-trust uppercase">
-          Free website check for local businesses
-        </p>
-        <h1 className="animate-rise font-display text-4xl font-bold tracking-tight [animation-delay:80ms] sm:text-5xl lg:text-6xl">
-          See what your website is costing you.
-        </h1>
-        <p className="max-w-140 animate-rise text-lg leading-relaxed text-muted [animation-delay:160ms] sm:text-xl">
-          Paste your website. In about 20 seconds you’ll get a grade, an
-          estimate of the customers you may be losing each month, and the three
-          fixes that matter most.
-        </p>
-        <AuditForm />
+      <div
+        className={`${PAGE_CONTAINER} grid items-center gap-14 pt-12 pb-20 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-28`}
+      >
+        <div className="flex min-w-0 flex-col gap-7 text-center sm:text-left lg:col-span-7">
+          <HeroBadge>Free website check for local businesses</HeroBadge>
+          <HeroHeadline />
+          <p
+            className="max-w-xl animate-rise text-lg leading-relaxed text-line-strong sm:text-xl"
+            style={{ animationDelay: "0.6s" }}
+          >
+            A grade, the customers you may be losing each month, and the three
+            fixes that matter most. In about 20 seconds.
+          </p>
+          <AuditForm />
+          <TrustPoints />
+        </div>
+        <div className="lg:col-span-5">
+          <HeroReport />
+        </div>
       </div>
-      <SampleCard />
     </section>
   );
 }

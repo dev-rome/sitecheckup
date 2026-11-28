@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 
-/** Shared look for text inputs and selects on the audit form. */
-export const fieldClass =
+/** Shared look for the audit form's text inputs. */
+const fieldClass =
   "w-full min-h-12 rounded-lg border-2 border-field bg-white px-4 text-ink placeholder:text-muted";
 
 type FormFieldProps = ComponentProps<"input"> & {

@@ -2,7 +2,7 @@
 export const businessTypes = [
   {
     id: "home-services",
-    label: "Home services (plumber, HVAC, landscaping…)",
+    label: "Home services",
     visitors: 400,
     value: 450,
     conversion: 0.03,
