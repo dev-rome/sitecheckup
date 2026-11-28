@@ -1,4 +1,5 @@
 import { checks } from "@/data/home-content";
+import { PAGE_CONTAINER } from "@/lib/constants/layout";
 
 export function WhatWeCheck() {
   return (
@@ -7,7 +8,7 @@ export function WhatWeCheck() {
       aria-labelledby="how-title"
       className="scroll-mt-4 border-y border-line bg-white"
     >
-      <div className="mx-auto flex max-w-page flex-col gap-8 px-4 py-16 sm:px-6">
+      <div className={`${PAGE_CONTAINER} flex flex-col gap-8 py-16`}>
         <h2
           id="how-title"
           className="font-display text-3xl font-bold sm:text-4xl"

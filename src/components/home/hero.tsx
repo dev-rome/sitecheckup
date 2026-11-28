@@ -1,9 +1,12 @@
 import { AuditForm } from "@/components/home/audit-form";
 import { SampleCard } from "@/components/home/sample-card";
+import { PAGE_CONTAINER } from "@/lib/constants/layout";
 
 export function Hero() {
   return (
-    <section className="mx-auto grid max-w-page items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-12 lg:pt-20">
+    <section
+      className={`${PAGE_CONTAINER} grid items-center gap-12 pt-12 pb-16 lg:grid-cols-12 lg:pt-20`}
+    >
       <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
         <p className="animate-rise text-sm font-semibold tracking-wider text-trust uppercase">
           Free website check for local businesses

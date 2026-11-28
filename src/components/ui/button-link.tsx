@@ -10,7 +10,7 @@ const VARIANTS = {
 } as const;
 
 const SIZES = {
-  md: "min-h-11 px-3 text-base sm:px-4 sm:text-base",
+  md: "min-h-11 px-3 text-sm sm:px-4 sm:text-base",
   lg: "min-h-13 px-6",
 } as const;
 
@@ -30,7 +30,7 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps) {
   const classes = [
-    "inline-flex items-center justify-center rounded-lg",
+    "inline-flex items-center justify-center rounded-lg transition-colors duration-200 ease-soft",
     VARIANTS[variant],
     SIZES[size],
     lift ? "lift" : "",
