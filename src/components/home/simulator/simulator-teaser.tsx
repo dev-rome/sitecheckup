@@ -1,0 +1,34 @@
+import { JoesSiteMock } from "@/components/home/simulator/joes-site-mock";
+import { ViewSwitcher } from "@/components/home/simulator/view-switcher";
+import { VisionFilterDefs } from "@/components/home/simulator/vision-filter-defs";
+import { InView } from "@/components/ui/in-view";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { simulator } from "@/data/home/simulator";
+
+/** A teaser of the accessibility simulator (the full one ships in milestone 7). */
+export function SimulatorTeaser() {
+  const { eyebrow, title, intro, views } = simulator;
+
+  return (
+    <Section id="simulator" labelledBy="simulator-title">
+      <InView className="flex flex-col gap-10 lg:gap-12">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <SectionHeading
+            id="simulator-title"
+            eyebrow={eyebrow}
+            title={title}
+          />
+          <p
+            className="max-w-sm animate-rise text-lg leading-relaxed text-muted"
+            style={{ animationDelay: "0.16s" }}
+          >
+            {intro}
+          </p>
+        </div>
+        <VisionFilterDefs />
+        <ViewSwitcher views={views} site={<JoesSiteMock />} />
+      </InView>
+    </Section>
+  );
+}
