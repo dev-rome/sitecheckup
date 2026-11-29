@@ -1,5 +1,6 @@
 import { AboutSection } from "@/components/home/about-section";
 import { Hero } from "@/components/home/hero";
+import { HonestNumbers } from "@/components/home/honest-numbers/honest-numbers";
 import { HowItWorks } from "@/components/home/how-it-works/how-it-works";
 import { WhatWeCheck } from "@/components/home/what-we-check/what-we-check";
 import { SimulatorTeaser } from "@/components/home/simulator/simulator-teaser";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <HowItWorks />
         <WhatWeCheck />
         <SimulatorTeaser />
+        <HonestNumbers />
         <AboutSection />
       </main>
       <SiteFooter />
