@@ -25,11 +25,7 @@ export function Section({
   children,
 }: SectionProps) {
   return (
-    <section
-      id={id}
-      aria-labelledby={labelledBy}
-      className={`scroll-mt-4 ${TONES[tone]}`}
-    >
+    <section id={id} aria-labelledby={labelledBy} className={TONES[tone]}>
       <div
         className={`${PAGE_CONTAINER} flex flex-col gap-12 py-20 lg:gap-16 lg:py-32`}
       >
