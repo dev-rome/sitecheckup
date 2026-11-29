@@ -1,0 +1,37 @@
+/* Design tokens (colours, page width, fonts, easing), from the approved design concept. */
+
+@theme inline {
+  --color-ink: #0b1f3a;
+  --color-ink-soft: #344054;
+  --color-muted: #475467;
+  --color-trust: #1d4ed8;
+  --color-trust-dark: #1e40af;
+  --color-trust-light: #eff6ff;
+  --color-trust-line: #bfdbfe;
+  --color-trust-on-ink: #93c5fd;
+  --color-ground: #f7f8fa;
+  --color-line: #e4e7ec;
+  --color-line-soft: #f2f4f7;
+  --color-line-strong: #d0d5dd;
+  /* Form-field borders: #667085 keeps 3:1 against white (WCAG 1.4.11). */
+  --color-field: #667085;
+  --color-good: #15803d;
+  /* Bright green for ticks and the live dot on navy (good on light is too dark there). */
+  --color-good-on-ink: #4ade80;
+  --color-warn: #b45309;
+  --color-warn-bg: #fffbeb;
+  --color-warn-line: #fcd34d;
+  --color-bad: #b42318;
+  --color-bad-bg: #fef3f2;
+  /* Decorative only: the lighter stripe in the lost-share bar. */
+  --color-bad-soft: #f97066;
+
+  /* Page content width: `max-w-page`. */
+  --container-page: 70rem;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+
+  /* One easing curve for every entrance and hover: `ease-soft`. */
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
