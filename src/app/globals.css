@@ -38,8 +38,11 @@
 }
 
 html {
-  /* In-page links land below the sticky header. */
-  scroll-padding-top: 5.5rem;
+  /*
+   * In-page links land with the section's top under the sticky header (its
+   * phone height; taller headers overlap only the section's empty top padding).
+   */
+  scroll-padding-top: 4.25rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
