@@ -3,6 +3,7 @@ import {
   estimatedMonthlyLoss,
   lostCustomersOneIn,
   possibleMonthlyWork,
+  revenueRange,
 } from "./revenue";
 
 describe("possibleMonthlyWork", () => {
@@ -31,6 +32,21 @@ describe("estimatedMonthlyLoss", () => {
 
   it("rounds to the nearest $10", () => {
     expect(estimatedMonthlyLoss({ ...joe, visitorsPerMonth: 333 })).toBe(1570);
+  });
+});
+
+describe("revenueRange", () => {
+  it("reaches 40% either side of the loss, to the nearest $10", () => {
+    expect(revenueRange(1890)).toEqual({ low: 1130, high: 2650 });
+  });
+
+  it("is zero for no loss", () => {
+    expect(revenueRange(0)).toEqual({ low: 0, high: 0 });
+  });
+
+  it("rejects negative or missing amounts", () => {
+    expect(() => revenueRange(-1)).toThrow(RangeError);
+    expect(() => revenueRange(Number.NaN)).toThrow(RangeError);
   });
 });
 

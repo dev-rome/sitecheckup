@@ -1,6 +1,11 @@
 import { formatMoney, formatPercent } from "@/lib/format";
 import type { RevenueEstimate } from "@/lib/report";
-import { lostCustomersOneIn, possibleMonthlyWork } from "@/lib/revenue";
+import {
+  RANGE_SPREAD,
+  estimatedMonthlyLoss,
+  lostCustomersOneIn,
+  possibleMonthlyWork,
+} from "@/lib/revenue";
 import { delayStyle } from "@/lib/motion";
 
 /** The lost-revenue range, with its assumptions one click away (brief: honest numbers). */
@@ -40,8 +45,10 @@ export function RevenueCard({ revenue }: { revenue: RevenueEstimate }) {
           {formatPercent(conversionRate)} who’d normally get in touch ×{" "}
           {formatMoney(averageJobValue)} average job ={" "}
           {formatMoney(possibleMonthlyWork(revenue))} of possible work. The
-          problems below lose an estimated {formatPercent(lostShare)} of it.
-          Shown as a range because every business is different.
+          problems below lose an estimated {formatPercent(lostShare)} of it:
+          about {formatMoney(estimatedMonthlyLoss(revenue))} a month. We show{" "}
+          {formatPercent(RANGE_SPREAD)} either side of that, because every
+          business is different.
         </p>
       </details>
     </div>

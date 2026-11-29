@@ -1,5 +1,6 @@
 import { sampleFindings } from "@/data/sample-findings";
 import type { Category, Report } from "@/lib/report";
+import { estimatedMonthlyLoss, revenueRange } from "@/lib/revenue";
 import { overallScore } from "@/lib/scoring";
 
 /**
@@ -15,6 +16,14 @@ const categories: Category[] = [
   { id: "trust", name: "Trust", score: 76, source: "our-check" },
 ];
 
+/** Defaults for home services; the shown range is worked out from them. */
+const revenueInputs = {
+  visitorsPerMonth: 400,
+  conversionRate: 0.03,
+  averageJobValue: 450,
+  lostShare: 0.35,
+};
+
 export const sampleReport: Report = {
   sample: true,
   site: "joesplumbing.example",
@@ -24,12 +33,8 @@ export const sampleReport: Report = {
   summary:
     "Customers can find you, but the site is slow on phones and gives them no easy way to book.",
   revenue: {
-    low: 1140,
-    high: 2650,
-    visitorsPerMonth: 400,
-    conversionRate: 0.03,
-    averageJobValue: 450,
-    lostShare: 0.35,
+    ...revenueInputs,
+    ...revenueRange(estimatedMonthlyLoss(revenueInputs)),
   },
   categories,
   topFixes: [
