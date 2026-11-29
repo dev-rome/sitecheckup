@@ -10,22 +10,26 @@ const STEP_ICONS = {
   done: {
     Icon: CheckCircleIcon,
     label: "Done:",
-    className: "text-good animate-pop [animation-delay:480ms]",
+    className: "text-good animate-pop",
+    /** The tick pops in after the list has risen. */
+    delay: "0.48s",
   },
   running: {
     Icon: SpinnerIcon,
     label: "In progress:",
     className: "text-trust animate-spin-slow",
+    delay: undefined,
   },
   waiting: {
     Icon: EmptyCircleIcon,
     label: "Waiting:",
     className: "text-field",
+    delay: undefined,
   },
 } as const;
 
 export function StepIcon({ state }: { state: StepState }) {
-  const { Icon, label, className } = STEP_ICONS[state];
+  const { Icon, label, className, delay } = STEP_ICONS[state];
   return (
     <Icon
       size={24}
@@ -33,6 +37,7 @@ export function StepIcon({ state }: { state: StepState }) {
       aria-label={label}
       aria-hidden={undefined}
       className={`flex-none ${className}`}
+      style={{ animationDelay: delay }}
     />
   );
 }
