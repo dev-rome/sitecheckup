@@ -1,0 +1,64 @@
+/* Page-wide base styles: scrolling, colours, focus, the sticky header, <summary>. */
+
+html {
+  /*
+   * In-page links land with the section's top under the sticky header (its
+   * phone height; taller headers overlap only the section's empty top padding).
+   */
+  scroll-padding-top: 4.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+/* Native dropdown lists stay readable when their <select> sits on navy. */
+option {
+  color: var(--color-ink);
+  background-color: white;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--color-trust);
+  outline-offset: 0.125rem;
+}
+
+/* Sticky header: a soft shadow fades in over the first 4rem of scrolling. */
+@utility header-elevate {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 0.75rem;
+    background: linear-gradient(rgb(11 31 58 / 0.08), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    &::after {
+      animation: fade-in linear both;
+      animation-timeline: scroll();
+      animation-range: 0 4rem;
+    }
+  }
+}
+
+/* A <summary> without the browser's disclosure triangle (we draw our own). */
+@utility summary-reset {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}

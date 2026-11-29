@@ -1,0 +1,124 @@
+/*
+ * Motion (brief: 0.2–1.4s, transform/opacity/colour only, off for reduced motion).
+ * Cards rise in, the grade ring fills, score bars grow, progress steps tick off,
+ * buttons lift on hover.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@property --ring {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes ring-fill {
+  from {
+    --ring: 0;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.6s var(--ease-soft) both;
+}
+
+@utility animate-pop {
+  animation: pop 0.45s var(--ease-soft) both;
+}
+
+@utility animate-grow {
+  transform-origin: left;
+  animation: grow 1s 0.5s var(--ease-soft) both;
+}
+
+@utility animate-spin-slow {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Rises in as it scrolls into view, tied to the scroll position so it never
+ * stutters. Set `--reveal-step` (0, 1, 2…) on siblings to stagger them.
+ * Browsers without scroll timelines simply show the content.
+ */
+@utility animate-reveal {
+  @supports (animation-timeline: view()) {
+    animation: rise auto linear both;
+    animation-timeline: view();
+    animation-range: entry calc(5% + var(--reveal-step, 0) * 4%) cover
+      calc(25% + var(--reveal-step, 0) * 4%);
+  }
+}
+
+/*
+ * Play once in view: inside an <InView> region, animations wait at their first
+ * frame until it scrolls into view. Without JavaScript they simply run.
+ */
+[data-inview="waiting"] * {
+  animation-play-state: paused;
+}
+
+@media (scripting: none) {
+  [data-inview="waiting"] * {
+    animation-play-state: running;
+  }
+}
+
+@utility lift {
+  transition:
+    transform 0.2s var(--ease-soft),
+    box-shadow 0.2s var(--ease-soft);
+  &:hover {
+    transform: translateY(-0.125rem);
+    box-shadow: 0 0.5rem 1.25rem rgb(11 31 58 / 0.18);
+  }
+}
+
+/* Grade ring: a conic gradient whose fill animates from 0 to the score. */
+.grade-ring {
+  background: conic-gradient(
+    var(--ring-color) calc(var(--ring) * 1%),
+    var(--color-line) 0
+  );
+  animation: ring-fill 1.4s var(--ring-delay, 0.3s) var(--ease-soft) both;
+}
