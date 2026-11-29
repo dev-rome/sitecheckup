@@ -2,14 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Share of the element that must be on screen before it counts as seen. */
-const DEFAULT_THRESHOLD = 0.3;
+/**
+ * Counts as "in view" once the element's top passes 85% of the way down the
+ * window. Uses a bottom margin rather than a share of the element: a share
+ * (say 30%) can never be reached when the element is taller than the screen
+ * allows, e.g. a phone held sideways, so its animations would never start.
+ */
+const ROOT_MARGIN = "0px 0px -15% 0px";
 
 /**
- * Becomes `true` the first time the element is at least `threshold` visible,
- * and stays true. Attach the returned ref to the element to watch.
+ * Becomes `true` the first time the element scrolls into view, and stays true.
+ * Attach the returned ref to the element to watch.
  */
-export function useInView<T extends Element>(threshold = DEFAULT_THRESHOLD) {
+export function useInView<T extends Element>() {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
 
@@ -23,11 +28,11 @@ export function useInView<T extends Element>(threshold = DEFAULT_THRESHOLD) {
           observer.disconnect();
         }
       },
-      { threshold },
+      { rootMargin: ROOT_MARGIN },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, []);
 
   return { ref, seen };
 }
