@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatMoney, formatPercent } from "./format";
+import { formatDate, formatMoney, formatPercent, formatRate } from "./format";
 
 describe("formatMoney", () => {
   it("formats whole dollars with thousands separators", () => {
@@ -16,6 +16,13 @@ describe("formatPercent", () => {
   it("formats a 0–1 share as a whole percentage", () => {
     expect(formatPercent(0.03)).toBe("3%");
     expect(formatPercent(0.35)).toBe("35%");
+  });
+});
+
+describe("formatRate", () => {
+  it("keeps one decimal place for half steps", () => {
+    expect(formatRate(0.035)).toBe("3.5%");
+    expect(formatRate(0.03)).toBe("3%");
   });
 });
 
