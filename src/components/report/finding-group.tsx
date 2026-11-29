@@ -1,7 +1,7 @@
 import { FindingCard } from "@/components/report/finding-card";
 import type { FindingGroup as FindingGroupData } from "@/lib/findings";
 
-/** All findings for one category, under a "Speed · 41" heading. */
+/** All findings for one category, under a "Speed · 45" heading. */
 export function FindingGroup({ category, findings }: FindingGroupData) {
   const headingId = `cat-${category.id}`;
 

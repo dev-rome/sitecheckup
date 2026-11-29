@@ -1,17 +1,26 @@
 import { sampleFindings } from "@/data/sample-findings";
-import type { Report } from "@/lib/report";
+import type { Category, Report } from "@/lib/report";
+import { overallScore } from "@/lib/scoring";
 
 /**
- * Fake results for the fictional demo business (milestone 2: static UI).
- * Numbers match the approved design concept; milestone 3 replaces this with
- * saved results produced by the audit engine.
+ * Fake results for the fictional demo business. Category scores were nudged
+ * from the design concept so the weighted overall score really is 64 (D);
+ * the audit engine replaces this with real results in later milestones.
  */
+const categories: Category[] = [
+  { id: "speed", name: "Speed", score: 45, source: "lighthouse" },
+  { id: "booking", name: "Easy to book", score: 52, source: "our-check" },
+  { id: "accessibility", name: "Accessibility", score: 76, source: "both" },
+  { id: "findability", name: "Findability", score: 88, source: "both" },
+  { id: "trust", name: "Trust", score: 76, source: "our-check" },
+];
+
 export const sampleReport: Report = {
   sample: true,
   site: "joesplumbing.example",
   businessType: "Home services",
   checkedOn: "2026-11-28",
-  score: 64,
+  score: overallScore(categories),
   summary:
     "Customers can find you, but the site is slow on phones and gives them no easy way to book.",
   revenue: {
@@ -22,13 +31,7 @@ export const sampleReport: Report = {
     averageJobValue: 450,
     lostShare: 0.35,
   },
-  categories: [
-    { id: "speed", name: "Speed", score: 41, source: "lighthouse" },
-    { id: "booking", name: "Easy to book", score: 45, source: "our-check" },
-    { id: "accessibility", name: "Accessibility", score: 72, source: "both" },
-    { id: "findability", name: "Findability", score: 83, source: "both" },
-    { id: "trust", name: "Trust", score: 70, source: "our-check" },
-  ],
+  categories,
   topFixes: [
     {
       title: "Add a “Book now” or “Get a quote” button",

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { TOTAL_CHECKS, checkCategories } from "@/data/home/check-categories";
 import { CATEGORY_WEIGHTS } from "@/lib/constants/scoring";
+import { gradeFor } from "@/lib/grade";
 import { estimatedMonthlyLoss } from "@/lib/revenue";
+import { overallScore } from "@/lib/scoring";
 import { sampleReport } from "./sample-report";
 
 const { categories, findings, revenue, topFixes } = sampleReport;
@@ -52,7 +54,9 @@ describe("sample report", () => {
     expect(loss).toBeLessThanOrEqual(revenue.high);
   });
 
-  it.todo(
-    "overall score matches the weighted category scores (milestone 3: today 64 vs 58.85)",
-  );
+  it("works out a D / 64 from the weighted category scores", () => {
+    expect(sampleReport.score).toBe(overallScore(categories));
+    expect(sampleReport.score).toBe(64);
+    expect(gradeFor(sampleReport.score)).toBe("D");
+  });
 });
