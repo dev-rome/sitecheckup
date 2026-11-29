@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { TOTAL_CHECKS, checkCategories } from "@/data/home/check-categories";
 import { CATEGORY_WEIGHTS } from "@/lib/constants/scoring";
 import { gradeFor } from "@/lib/grade";
-import { estimatedMonthlyLoss } from "@/lib/revenue";
+import { estimatedMonthlyLoss, revenueRange } from "@/lib/revenue";
 import { overallScore } from "@/lib/scoring";
 import { sampleReport } from "./sample-report";
 
@@ -52,6 +52,9 @@ describe("sample report", () => {
     expect(revenue.low).toBeLessThan(revenue.high);
     expect(loss).toBeGreaterThanOrEqual(revenue.low);
     expect(loss).toBeLessThanOrEqual(revenue.high);
+    expect({ low: revenue.low, high: revenue.high }).toEqual(
+      revenueRange(loss),
+    );
   });
 
   it("works out a D / 64 from the weighted category scores", () => {
