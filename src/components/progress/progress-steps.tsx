@@ -1,5 +1,5 @@
 import { StepIcon } from "@/components/progress/step-icon";
-import type { ProgressStep } from "@/data/sample-progress";
+import type { ProgressStep } from "@/lib/progress";
 import { delayStyle } from "@/lib/motion";
 
 const STEP_STAGGER_S = 0.08;
