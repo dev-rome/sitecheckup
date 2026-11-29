@@ -6,7 +6,6 @@ import { useInView } from "@/lib/hooks/use-in-view";
 interface InViewProps {
   children: ReactNode;
   className?: string;
-  threshold?: number;
 }
 
 /**
@@ -15,8 +14,8 @@ interface InViewProps {
  * start) and switches to "seen" when visible. Without JavaScript the
  * `scripting: none` rule lets animations run, so content is never stuck hidden.
  */
-export function InView({ children, className = "", threshold }: InViewProps) {
-  const { ref, seen } = useInView<HTMLDivElement>(threshold);
+export function InView({ children, className = "" }: InViewProps) {
+  const { ref, seen } = useInView<HTMLDivElement>();
 
   return (
     <div
