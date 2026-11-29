@@ -1,13 +1,9 @@
+import type { ProgressStep } from "@/lib/progress";
+
 /**
  * Fake progress state for the static progress screen (milestone 2).
  * Milestone 6 replaces this with live steps from the API.
  */
-export type StepState = "done" | "running" | "waiting";
-
-export interface ProgressStep {
-  label: string;
-  state: StepState;
-}
 
 export const sampleProgress = {
   percent: 55,

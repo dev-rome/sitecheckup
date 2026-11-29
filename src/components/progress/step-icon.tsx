@@ -3,7 +3,7 @@ import {
   EmptyCircleIcon,
   SpinnerIcon,
 } from "@/components/ui/icons";
-import type { StepState } from "@/data/sample-progress";
+import type { StepState } from "@/lib/progress";
 import { delayStyle } from "@/lib/motion";
 
 /** Each label ends with a colon so screen readers say "Done: Reaching your site". */
