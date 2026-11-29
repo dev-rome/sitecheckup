@@ -4,13 +4,13 @@ import { PAGE_CONTAINER } from "@/lib/constants/layout";
 export function WhatWeCheck() {
   return (
     <section
-      id="how"
-      aria-labelledby="how-title"
+      id="checks"
+      aria-labelledby="checks-title"
       className="scroll-mt-4 border-y border-line bg-white"
     >
       <div className={`${PAGE_CONTAINER} flex flex-col gap-8 py-16`}>
         <h2
-          id="how-title"
+          id="checks-title"
           className="font-display text-3xl font-bold sm:text-4xl"
         >
           What we check
