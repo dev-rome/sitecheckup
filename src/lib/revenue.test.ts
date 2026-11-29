@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { lostCustomersOneIn, possibleMonthlyWork } from "./revenue";
+import {
+  estimatedMonthlyLoss,
+  lostCustomersOneIn,
+  possibleMonthlyWork,
+} from "./revenue";
 
 describe("possibleMonthlyWork", () => {
   it("multiplies visitors, conversion rate and average job value", () => {
@@ -10,6 +14,23 @@ describe("possibleMonthlyWork", () => {
         averageJobValue: 450,
       }),
     ).toBeCloseTo(5400);
+  });
+});
+
+describe("estimatedMonthlyLoss", () => {
+  const joe = {
+    visitorsPerMonth: 400,
+    conversionRate: 0.03,
+    averageJobValue: 450,
+    lostShare: 0.35,
+  };
+
+  it("takes the lost share of possible work", () => {
+    expect(estimatedMonthlyLoss(joe)).toBe(1890);
+  });
+
+  it("rounds to the nearest $10", () => {
+    expect(estimatedMonthlyLoss({ ...joe, visitorsPerMonth: 333 })).toBe(1570);
   });
 });
 
