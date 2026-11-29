@@ -4,6 +4,9 @@ import { PAGE_CONTAINER } from "@/lib/constants/layout";
 import { FOOTER_LINKS } from "@/lib/constants/navigation";
 import { site } from "@/lib/constants/site";
 
+/** Set when the site is built, so it rolls over with the first deploy each year. */
+const COPYRIGHT_YEAR = new Date().getFullYear();
+
 /** Navy, so the home page's final call runs straight into it. */
 export function SiteFooter() {
   return (
@@ -41,7 +44,9 @@ export function SiteFooter() {
         <p
           className={`${PAGE_CONTAINER} flex flex-wrap justify-between gap-2 py-5 text-sm text-line-strong`}
         >
-          <span>© 2026 {site.name}</span>
+          <span>
+            © {COPYRIGHT_YEAR} {site.name}
+          </span>
           <span>Built by {site.ownerName}</span>
         </p>
       </div>
