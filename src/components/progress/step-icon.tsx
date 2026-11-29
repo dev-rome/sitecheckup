@@ -4,6 +4,7 @@ import {
   SpinnerIcon,
 } from "@/components/ui/icons";
 import type { StepState } from "@/data/sample-progress";
+import { delayStyle } from "@/lib/motion";
 
 /** Each label ends with a colon so screen readers say "Done: Reaching your site". */
 const STEP_ICONS = {
@@ -12,7 +13,7 @@ const STEP_ICONS = {
     label: "Done:",
     className: "text-good animate-pop",
     /** The tick pops in after the list has risen. */
-    delay: "0.48s",
+    delay: 0.48,
   },
   running: {
     Icon: SpinnerIcon,
@@ -37,7 +38,7 @@ export function StepIcon({ state }: { state: StepState }) {
       aria-label={label}
       aria-hidden={undefined}
       className={`flex-none ${className}`}
-      style={{ animationDelay: delay }}
+      style={delay === undefined ? undefined : delayStyle(delay)}
     />
   );
 }

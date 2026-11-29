@@ -1,5 +1,6 @@
 import { ChevronDownIcon } from "@/components/ui/icons";
 import type { Faq } from "@/data/home/faqs";
+import { delayStyle } from "@/lib/motion";
 
 /** Shared `name` makes the browser keep only one answer open at a time. */
 const GROUP = "home-faq";
@@ -20,7 +21,7 @@ export function FaqItem({ faq, index, open = false }: FaqItemProps) {
       name={GROUP}
       open={open}
       className="group faq-details animate-rise rounded-2xl bg-ground transition-colors duration-300 open:bg-ink open:text-white open:shadow-2xl open:shadow-ink/20"
-      style={{ animationDelay: `${0.25 + index * 0.07}s` }}
+      style={delayStyle(0.25 + index * 0.07)}
     >
       <summary className="summary-reset flex min-h-16 cursor-pointer items-center gap-4 rounded-2xl px-5 py-5 sm:gap-5 sm:px-7 sm:py-6">
         <span

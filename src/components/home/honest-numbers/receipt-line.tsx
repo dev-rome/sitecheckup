@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { delayStyle } from "@/lib/motion";
 
 interface ReceiptLineProps {
   /** "×" or "=" before the label; blank for the first line. */
@@ -31,7 +32,7 @@ export function ReceiptLine({
   return (
     <div
       className={`relative -mx-3 flex animate-slide-in flex-col gap-2.5 rounded-xl border-b border-dashed border-line-strong p-3 ${className}`}
-      style={{ animationDelay: `${delay}s` }}
+      style={delayStyle(delay)}
     >
       {changes > 0 && (
         <span

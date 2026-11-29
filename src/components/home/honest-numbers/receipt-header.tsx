@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { delayStyle } from "@/lib/motion";
 
 interface ReceiptHeaderProps {
   isJoe: boolean;
@@ -38,7 +39,7 @@ export function ReceiptHeader({ isJoe, onReset }: ReceiptHeaderProps) {
       <span
         aria-hidden="true"
         className="h-0.5 animate-grow bg-ink"
-        style={{ animationDelay: "0.5s" }}
+        style={delayStyle(0.5)}
       />
     </>
   );

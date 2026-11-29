@@ -3,6 +3,7 @@ import { InView } from "@/components/ui/in-view";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TOTAL_CHECKS, checkCategories } from "@/data/home/check-categories";
+import { delayStyle } from "@/lib/motion";
 
 /** The scan band starts at 0.4s and takes 1.4s to cross all rows. */
 const SCAN_START_S = 0.4;
@@ -20,7 +21,7 @@ export function WhatWeCheck() {
           />
           <p
             className="flex animate-rise items-baseline gap-2.5"
-            style={{ animationDelay: "0.16s" }}
+            style={delayStyle(0.16)}
           >
             <span className="font-display text-6xl leading-none font-bold text-trust lg:text-7xl">
               {TOTAL_CHECKS}
@@ -33,7 +34,7 @@ export function WhatWeCheck() {
 
         <div
           className="relative animate-rise overflow-hidden rounded-3xl bg-white shadow-2xl shadow-ink/10"
-          style={{ animationDelay: "0.25s" }}
+          style={delayStyle(0.25)}
         >
           <span
             aria-hidden="true"

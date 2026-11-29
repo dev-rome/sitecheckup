@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { faqIntro, faqs } from "@/data/home/faqs";
 import { site } from "@/lib/constants/site";
+import { delayStyle } from "@/lib/motion";
 
 export function Faq() {
   const { eyebrow, title, answeredBy } = faqIntro;
@@ -18,10 +19,7 @@ export function Faq() {
             <SectionHeading id="faq-title" eyebrow={eyebrow} title={title} />
             <AnsweredBy text={answeredBy} />
           </div>
-          <p
-            className="animate-rise text-muted"
-            style={{ animationDelay: "0.18s" }}
-          >
+          <p className="animate-rise text-muted" style={delayStyle(0.18)}>
             Something else?{" "}
             <Link
               href={site.bookingUrl}

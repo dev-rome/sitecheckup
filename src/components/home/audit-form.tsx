@@ -2,6 +2,7 @@ import Form from "next/form";
 import { AuditUrlField } from "@/components/home/audit-url-field";
 import { FineTuneFields } from "@/components/home/fine-tune-fields";
 import { businessTypes } from "@/lib/constants/business-types";
+import { delayStyle } from "@/lib/motion";
 
 /**
  * The hero's search-style audit form. One pill (website + button) from `sm`;
@@ -14,7 +15,7 @@ export function AuditForm() {
     <Form
       action="/check"
       className="flex max-w-xl animate-rise flex-col gap-3.5"
-      style={{ animationDelay: "0.75s" }}
+      style={delayStyle(0.75)}
     >
       <AuditUrlField inputId="site" />
 

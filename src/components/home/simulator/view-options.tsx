@@ -1,4 +1,5 @@
 import type { VisionView } from "@/data/home/simulator";
+import { delayStyle } from "@/lib/motion";
 
 interface ViewOptionsProps {
   views: VisionView[];
@@ -23,7 +24,7 @@ export function ViewOptions({ views, activeId, onChoose }: ViewOptionsProps) {
             aria-pressed={on}
             onClick={() => onChoose(view.id)}
             className={`flex min-h-16 animate-rise cursor-pointer flex-col items-start gap-1 rounded-2xl border-2 px-4.5 py-3.5 text-left transition-colors duration-200 ${on ? "border-trust bg-trust-light" : "border-line bg-white hover:border-line-strong"}`}
-            style={{ animationDelay: `${0.3 + i * 0.07}s` }}
+            style={delayStyle(0.3 + i * 0.07)}
           >
             <span className="text-lg font-semibold">{view.label}</span>
             <span className="text-sm leading-normal text-muted">

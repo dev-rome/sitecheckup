@@ -5,6 +5,7 @@ import {
 } from "@/lib/constants/status-styles";
 import type { Category } from "@/lib/report";
 import { statusFor } from "@/lib/status";
+import { delayStyle } from "@/lib/motion";
 
 interface ScoreCardProps {
   category: Category;
@@ -23,7 +24,7 @@ export function ScoreCard({ category, delay }: ScoreCardProps) {
   return (
     <li
       className="flex animate-rise flex-col gap-2 rounded-xl border border-line bg-white px-4 py-3 sm:p-4.5"
-      style={{ animationDelay: `${delay}s` }}
+      style={delayStyle(delay)}
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-semibold">{category.name}</span>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { VisionView } from "@/data/home/simulator";
+import { delayStyle } from "@/lib/motion";
 
 interface ViewFrameProps {
   views: VisionView[];
@@ -14,7 +15,7 @@ export function ViewFrame({ views, activeId, site }: ViewFrameProps) {
   return (
     <div
       className="min-w-0 animate-rise overflow-hidden rounded-2xl border border-line shadow-2xl shadow-ink/10 lg:col-span-7"
-      style={{ animationDelay: "0.2s" }}
+      style={delayStyle(0.2)}
     >
       <div className="flex items-center gap-3 bg-line-soft px-3.5 py-2.5">
         <span aria-hidden="true" className="flex gap-1.5">

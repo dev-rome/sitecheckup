@@ -9,6 +9,7 @@ import { useEstimate } from "@/components/home/honest-numbers/use-estimate";
 import { estimateInputs, honestNumbers } from "@/data/home/honest-numbers";
 import { formatMoney, formatPercent } from "@/lib/format";
 import { estimatedMonthlyLoss, possibleMonthlyWork } from "@/lib/revenue";
+import { delayStyle } from "@/lib/motion";
 
 const FIRST_LINE_S = 0.7;
 const LINE_GAP_S = 0.3;
@@ -22,7 +23,7 @@ export function EstimateReceipt() {
   return (
     <div
       className="relative animate-rise lg:col-span-6 lg:col-start-7"
-      style={{ animationDelay: "0.2s" }}
+      style={delayStyle(0.2)}
     >
       <div className="overflow-hidden rounded-3xl bg-white shadow-2xl shadow-ink/10">
         <div className="flex flex-col px-5 pt-7 pb-2 sm:px-8">
@@ -66,7 +67,7 @@ export function EstimateReceipt() {
       <span
         aria-hidden="true"
         className="absolute -top-4 right-6 -rotate-3 animate-stamp rounded-lg border-2 border-trust bg-white px-3 py-1.5 font-display text-xs font-bold tracking-wider text-trust uppercase"
-        style={{ animationDelay: "3.3s" }}
+        style={delayStyle(3.3)}
       >
         Working shown
       </span>

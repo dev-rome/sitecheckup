@@ -5,6 +5,7 @@ import { InView } from "@/components/ui/in-view";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { simulator } from "@/data/home/simulator";
+import { delayStyle } from "@/lib/motion";
 
 /** A teaser of the accessibility simulator (the full one ships in milestone 7). */
 export function SimulatorTeaser() {
@@ -21,7 +22,7 @@ export function SimulatorTeaser() {
           />
           <p
             className="max-w-sm animate-rise text-lg leading-relaxed text-muted"
-            style={{ animationDelay: "0.16s" }}
+            style={delayStyle(0.16)}
           >
             {intro}
           </p>

@@ -9,6 +9,7 @@ import { InView } from "@/components/ui/in-view";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { howItWorks } from "@/data/home/how-it-works";
+import { delayStyle } from "@/lib/motion";
 
 /**
  * The story plays left to right once the section is in view: each node pops as
@@ -32,7 +33,7 @@ export function HowItWorks() {
           <SectionHeading id="how-title" eyebrow={eyebrow} title={title} />
           <p
             className="max-w-xs animate-rise text-lg leading-relaxed text-muted"
-            style={{ animationDelay: "0.16s" }}
+            style={delayStyle(0.16)}
           >
             {aside}
           </p>

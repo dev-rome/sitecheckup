@@ -1,6 +1,7 @@
 import { GradeRing } from "@/components/report/grade-ring";
 import { formatDate } from "@/lib/format";
 import type { Report } from "@/lib/report";
+import { delayStyle } from "@/lib/motion";
 
 type GradeCardProps = Pick<
   Report,
@@ -17,7 +18,7 @@ export function GradeCard({
   return (
     <div
       className="flex animate-rise flex-col items-center gap-5 rounded-2xl border border-line bg-white p-5 text-center sm:flex-row sm:p-7 sm:text-left"
-      style={{ animationDelay: "0.08s" }}
+      style={delayStyle(0.08)}
     >
       <GradeRing score={score} />
       <div className="flex min-w-0 flex-col gap-1.5">

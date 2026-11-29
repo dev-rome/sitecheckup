@@ -1,5 +1,6 @@
 import { formatMoney } from "@/lib/format";
 import { useSettledValue } from "@/lib/hooks/use-settled-value";
+import { delayStyle } from "@/lib/motion";
 
 /** Wait for a drag to stop before announcing, so screen readers aren't flooded. */
 const ANNOUNCE_AFTER_MS = 700;
@@ -22,7 +23,7 @@ export function EstimateTotal({ who, amount, changes }: EstimateTotalProps) {
   return (
     <div
       className="flex animate-slide-in flex-col gap-3 bg-ink px-5 py-6 text-white sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:px-8 lg:flex-col lg:items-start lg:gap-3"
-      style={{ animationDelay: "2.6s" }}
+      style={delayStyle(2.6)}
     >
       <p className="flex flex-col gap-1">
         <span className="font-semibold">Could be costing {who}</span>
@@ -43,7 +44,7 @@ export function EstimateTotal({ who, amount, changes }: EstimateTotalProps) {
               <span
                 key={i}
                 className="inline-block animate-roll"
-                style={{ animationDelay: `${digitDelay(i)}s` }}
+                style={delayStyle(digitDelay(i))}
               >
                 {ch}
               </span>
