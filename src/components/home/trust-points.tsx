@@ -14,7 +14,7 @@ export function TrustPoints() {
           className="flex animate-rise items-center gap-2"
           style={delayStyle(FIRST_DELAY_S + i * STAGGER_S)}
         >
-          <span aria-hidden="true" className="text-green-400">
+          <span aria-hidden="true" className="text-good-on-ink">
             ✓
           </span>
           {point}
