@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-
-/** Share of the region that must be on screen before it plays. */
-const DEFAULT_THRESHOLD = 0.3;
+import type { ReactNode } from "react";
+import { useInView } from "@/lib/hooks/use-in-view";
 
 interface InViewProps {
   children: ReactNode;
@@ -17,29 +15,8 @@ interface InViewProps {
  * start) and switches to "seen" when visible. Without JavaScript the
  * `scripting: none` rule lets animations run, so content is never stuck hidden.
  */
-export function InView({
-  children,
-  className = "",
-  threshold = DEFAULT_THRESHOLD,
-}: InViewProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSeen(true);
-          observer.disconnect();
-        }
-      },
-      { threshold },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
+export function InView({ children, className = "", threshold }: InViewProps) {
+  const { ref, seen } = useInView<HTMLDivElement>(threshold);
 
   return (
     <div
