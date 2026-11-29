@@ -2,7 +2,7 @@ import type { CategoryId } from "@/lib/report";
 
 /**
  * How much each category counts towards the overall grade (brief: scoring).
- * The single source of truth for the home page copy and, from milestone 5, the scorer.
+ * The single source of truth for the home page copy and `overallScore` (lib/scoring).
  */
 export const CATEGORY_WEIGHTS: Record<CategoryId, number> = {
   speed: 0.25,
