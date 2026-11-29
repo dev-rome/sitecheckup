@@ -8,22 +8,22 @@ import { statusFor } from "@/lib/status";
 
 interface ScoreCardProps {
   category: Category;
-  /** Stagger for the rise-in animation. */
-  delayMs: number;
+  /** Rise-in delay in seconds, for the stagger. */
+  delay: number;
 }
 
 /**
  * One category score with its word (never colour alone) and its source.
  * On phones the word sits beside the score; from the `sm` breakpoint it moves under the bar.
  */
-export function ScoreCard({ category, delayMs }: ScoreCardProps) {
+export function ScoreCard({ category, delay }: ScoreCardProps) {
   const status = statusFor(category.score);
   const statusClass = `text-sm font-semibold ${STATUS_TEXT_CLASS[status.level]}`;
 
   return (
     <li
       className="flex animate-rise flex-col gap-2 rounded-xl border border-line bg-white px-4 py-3 sm:p-4.5"
-      style={{ animationDelay: `${delayMs}ms` }}
+      style={{ animationDelay: `${delay}s` }}
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-semibold">{category.name}</span>

@@ -1,6 +1,9 @@
 import { ScoreCard } from "@/components/report/score-card";
 import type { Category } from "@/lib/report";
 
+const FIRST_CARD_S = 0.24;
+const CARD_STAGGER_S = 0.08;
+
 /** The five category scores: one column of rows on phones, a grid of cards from the `sm` breakpoint. */
 export function ScoreGrid({ categories }: { categories: Category[] }) {
   return (
@@ -13,7 +16,7 @@ export function ScoreGrid({ categories }: { categories: Category[] }) {
           <ScoreCard
             key={category.id}
             category={category}
-            delayMs={240 + i * 80}
+            delay={FIRST_CARD_S + i * CARD_STAGGER_S}
           />
         ))}
       </ul>

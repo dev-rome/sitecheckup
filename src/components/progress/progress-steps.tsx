@@ -1,6 +1,8 @@
 import { StepIcon } from "@/components/progress/step-icon";
 import type { ProgressStep } from "@/data/sample-progress";
 
+const STEP_STAGGER_S = 0.08;
+
 export function ProgressSteps({ steps }: { steps: ProgressStep[] }) {
   return (
     <ol className="flex flex-col rounded-xl border border-line bg-white px-4 py-2">
@@ -10,7 +12,7 @@ export function ProgressSteps({ steps }: { steps: ProgressStep[] }) {
           className={`flex min-h-13 animate-rise items-center gap-3 border-line-soft not-last:border-b ${
             step.state === "waiting" ? "text-muted" : ""
           }`}
-          style={{ animationDelay: `${80 * (i + 1)}ms` }}
+          style={{ animationDelay: `${(i + 1) * STEP_STAGGER_S}s` }}
         >
           <StepIcon state={step.state} />
           <span
