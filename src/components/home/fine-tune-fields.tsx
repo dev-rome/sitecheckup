@@ -7,7 +7,7 @@ export function FineTuneFields() {
 
   return (
     <details>
-      <summary className="flex min-h-11 cursor-pointer list-none items-center underline decoration-dashed underline-offset-4 [&::-webkit-details-marker]:hidden">
+      <summary className="summary-reset flex min-h-11 cursor-pointer items-center underline decoration-dashed underline-offset-4">
         Fine-tune the estimate
       </summary>
       <div className="mt-2 grid gap-3 rounded-2xl bg-white p-4 sm:grid-cols-2">

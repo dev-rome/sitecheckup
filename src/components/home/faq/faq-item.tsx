@@ -22,7 +22,7 @@ export function FaqItem({ faq, index, open = false }: FaqItemProps) {
       className="group faq-details animate-rise rounded-2xl bg-ground transition-colors duration-300 open:bg-ink open:text-white open:shadow-2xl open:shadow-ink/20"
       style={{ animationDelay: `${0.25 + index * 0.07}s` }}
     >
-      <summary className="flex min-h-16 cursor-pointer items-center gap-4 rounded-2xl px-5 py-5 sm:gap-5 sm:px-7 sm:py-6">
+      <summary className="summary-reset flex min-h-16 cursor-pointer items-center gap-4 rounded-2xl px-5 py-5 sm:gap-5 sm:px-7 sm:py-6">
         <span
           aria-hidden="true"
           className="w-9 flex-none font-display text-xl font-bold text-field transition-colors duration-300 group-open:text-trust-on-ink sm:w-14 sm:text-3xl"

@@ -615,6 +615,15 @@ option {
   }
 }
 
+/* A <summary> without the browser's disclosure triangle (we draw our own). */
+@utility summary-reset {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
 /*
  * FAQ: a native <details> whose answer slides open. `interpolate-size` lets
  * height animate to `auto`; browsers without `::details-content` just open
@@ -623,14 +632,6 @@ option {
  */
 @utility faq-details {
   interpolate-size: allow-keywords;
-
-  & > summary {
-    list-style: none;
-  }
-
-  & > summary::-webkit-details-marker {
-    display: none;
-  }
 
   &::details-content {
     height: 0;
