@@ -610,6 +610,36 @@ option {
   }
 }
 
+/*
+ * FAQ: a native <details> whose answer slides open. `interpolate-size` lets
+ * height animate to `auto`; browsers without `::details-content` just open
+ * instantly. Height is the one layout animation on the page, a logged
+ * exception to the motion rule (asked for in review).
+ */
+@utility faq-details {
+  interpolate-size: allow-keywords;
+
+  & > summary {
+    list-style: none;
+  }
+
+  & > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  &::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s var(--ease-soft),
+      content-visibility 0.45s allow-discrete;
+  }
+
+  &[open]::details-content {
+    height: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
