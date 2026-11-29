@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { delayStyle } from "@/lib/motion";
 
 /** When each part of a step starts, in seconds after the section comes into view. */
 export interface StepTiming {
@@ -17,8 +18,6 @@ interface TimelineStepProps {
   children: ReactNode;
 }
 
-const delay = (s: number) => ({ animationDelay: `${s}s` });
-
 /**
  * One step on the rail: numbered node, the connector to the next step
  * (horizontal from `md`, vertical on phones), an illustration and its text.
@@ -35,7 +34,7 @@ export function TimelineStep({
       <span
         aria-hidden="true"
         className="absolute top-0 left-0 flex size-10 animate-node-on items-center justify-center rounded-full border-3 border-trust bg-trust font-display text-lg font-bold text-white md:static md:size-12"
-        style={delay(timing.node)}
+        style={delayStyle(timing.node)}
       >
         {number}
       </span>
@@ -48,7 +47,7 @@ export function TimelineStep({
           >
             <span
               className="absolute inset-0 animate-draw-x rounded-full bg-trust"
-              style={delay(timing.connector)}
+              style={delayStyle(timing.connector)}
             />
           </span>
           <span
@@ -57,7 +56,7 @@ export function TimelineStep({
           >
             <span
               className="absolute inset-0 animate-draw-y rounded-full bg-trust"
-              style={delay(timing.connector)}
+              style={delayStyle(timing.connector)}
             />
           </span>
         </>
@@ -66,14 +65,14 @@ export function TimelineStep({
       <div
         aria-hidden="true"
         className="flex h-48 animate-rise items-center justify-center rounded-2xl bg-ground px-3 xl:px-6"
-        style={delay(timing.illustration)}
+        style={delayStyle(timing.illustration)}
       >
         {children}
       </div>
 
       <div
         className="flex animate-rise flex-col gap-2"
-        style={delay(timing.text)}
+        style={delayStyle(timing.text)}
       >
         <h3 className="text-xl font-semibold">{title}</h3>
         <p className="leading-relaxed text-muted sm:text-lg">{body}</p>

@@ -1,3 +1,5 @@
+import { delayStyle } from "@/lib/motion";
+
 /** Step 1 illustration: the address "types" itself into a search bar. */
 export function StepPaste({ start }: { start: number }) {
   return (
@@ -6,12 +8,12 @@ export function StepPaste({ start }: { start: number }) {
         joesplumbing.com
         <span
           className="absolute inset-0 animate-type bg-white"
-          style={{ animationDelay: `${start + 0.2}s` }}
+          style={delayStyle(start + 0.2)}
         />
       </span>
       <span
         className="h-4.5 w-0.5 flex-none animate-caret bg-trust"
-        style={{ animationDelay: `${start + 1.2}s` }}
+        style={delayStyle(start + 1.2)}
       />
       {/* A round arrow where space is tight; the full "Check →" from `xl`. */}
       <span className="flex size-8 flex-none items-center justify-center rounded-full bg-trust text-sm font-semibold text-white xl:size-auto xl:px-3.5 xl:py-2">

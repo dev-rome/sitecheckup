@@ -1,3 +1,5 @@
+import { delayStyle } from "@/lib/motion";
+
 const POINTS = ["Free", "No sign-up", "Speed measured by Google"];
 const FIRST_DELAY_S = 0.95;
 const STAGGER_S = 0.07;
@@ -10,7 +12,7 @@ export function TrustPoints() {
         <li
           key={point}
           className="flex animate-rise items-center gap-2"
-          style={{ animationDelay: `${FIRST_DELAY_S + i * STAGGER_S}s` }}
+          style={delayStyle(FIRST_DELAY_S + i * STAGGER_S)}
         >
           <span aria-hidden="true" className="text-green-400">
             ✓

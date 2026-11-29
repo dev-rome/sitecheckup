@@ -1,6 +1,7 @@
 import { CategoryIcon } from "@/components/home/what-we-check/category-icon";
 import type { CheckCategory } from "@/data/home/check-categories";
 import { formatPercent } from "@/lib/format";
+import { delayStyle } from "@/lib/motion";
 
 const CHIP_STAGGER_S = 0.06;
 const TICK_LAG_S = 0.05;
@@ -37,14 +38,12 @@ export function InspectionRow({ category, start }: InspectionRowProps) {
           <li
             key={check}
             className="flex animate-chip items-center gap-1.5 rounded-full bg-ground px-3 py-1.5 text-sm"
-            style={{ animationDelay: `${start + i * CHIP_STAGGER_S}s` }}
+            style={delayStyle(start + i * CHIP_STAGGER_S)}
           >
             <span
               aria-hidden="true"
               className="inline-block animate-pop font-bold text-good"
-              style={{
-                animationDelay: `${start + i * CHIP_STAGGER_S + TICK_LAG_S}s`,
-              }}
+              style={delayStyle(start + i * CHIP_STAGGER_S + TICK_LAG_S)}
             >
               ✓
             </span>

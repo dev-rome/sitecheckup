@@ -1,3 +1,5 @@
+import { delayStyle } from "@/lib/motion";
+
 interface SectionHeadingProps {
   id: string;
   eyebrow: string;
@@ -14,7 +16,7 @@ export function SectionHeading({ id, eyebrow, title }: SectionHeadingProps) {
       <h2
         id={id}
         className="animate-rise font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
-        style={{ animationDelay: "0.08s" }}
+        style={delayStyle(0.08)}
       >
         {title}
       </h2>

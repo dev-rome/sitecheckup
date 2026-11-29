@@ -4,6 +4,7 @@ import { HeroHeadline } from "@/components/home/hero-headline";
 import { HeroReport } from "@/components/home/hero-report";
 import { TrustPoints } from "@/components/home/trust-points";
 import { PAGE_CONTAINER } from "@/lib/constants/layout";
+import { delayStyle } from "@/lib/motion";
 
 /** Navy "poster" hero: headline, search-style form, and the report card. */
 export function Hero() {
@@ -20,7 +21,7 @@ export function Hero() {
           <HeroHeadline />
           <p
             className="max-w-xl animate-rise text-lg leading-relaxed text-line-strong sm:text-xl"
-            style={{ animationDelay: "0.6s" }}
+            style={delayStyle(0.6)}
           >
             A grade, the customers you may be losing each month, and the three
             fixes that matter most. In about 20 seconds.

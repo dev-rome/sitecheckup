@@ -3,6 +3,7 @@ import { InView } from "@/components/ui/in-view";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { honestNumbers } from "@/data/home/honest-numbers";
+import { delayStyle } from "@/lib/motion";
 
 export function HonestNumbers() {
   const { eyebrow, title, intro, note } = honestNumbers;
@@ -14,14 +15,11 @@ export function HonestNumbers() {
           <SectionHeading id="numbers-title" eyebrow={eyebrow} title={title} />
           <p
             className="animate-rise text-lg leading-relaxed text-muted"
-            style={{ animationDelay: "0.16s" }}
+            style={delayStyle(0.16)}
           >
             {intro}
           </p>
-          <p
-            className="animate-rise text-muted"
-            style={{ animationDelay: "0.24s" }}
-          >
+          <p className="animate-rise text-muted" style={delayStyle(0.24)}>
             {note}
           </p>
         </div>

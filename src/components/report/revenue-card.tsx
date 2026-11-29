@@ -1,6 +1,7 @@
 import { formatMoney, formatPercent } from "@/lib/format";
 import type { RevenueEstimate } from "@/lib/report";
 import { lostCustomersOneIn, possibleMonthlyWork } from "@/lib/revenue";
+import { delayStyle } from "@/lib/motion";
 
 /** The lost-revenue range, with its assumptions one click away (brief: honest numbers). */
 export function RevenueCard({ revenue }: { revenue: RevenueEstimate }) {
@@ -16,7 +17,7 @@ export function RevenueCard({ revenue }: { revenue: RevenueEstimate }) {
   return (
     <div
       className="flex animate-rise flex-col gap-2.5 rounded-2xl border border-t-4 border-line border-t-bad bg-white p-5 sm:p-7"
-      style={{ animationDelay: "0.16s" }}
+      style={delayStyle(0.16)}
     >
       <h2 className="text-sm font-semibold text-bad">Estimated lost revenue</h2>
       <p className="font-display text-3xl leading-tight font-bold sm:text-4xl">
