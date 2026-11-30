@@ -1,4 +1,5 @@
 import type { AuditPage } from "@/lib/audit/page/audit-page";
+import type { LinkStatus } from "@/lib/audit/safe-fetch/link-checker";
 import type { CategoryId, FindingStatus, Source } from "@/lib/report";
 
 /** What a check saw: a pass or a problem, explained in plain English. */
@@ -26,6 +27,24 @@ export interface Check {
   source: Source;
   run: (page: AuditPage) => CheckOutcome | CannotTell;
 }
+
+/** What a check that visits other pages is given: a safe way to test a link. */
+export interface CheckContext {
+  checkLink: (url: string) => Promise<LinkStatus>;
+}
+
+/** A check that needs the network (e.g. working links). Runs after the page checks. */
+export interface AsyncCheck {
+  id: string;
+  category: CategoryId;
+  source: Source;
+  runAsync: (
+    page: AuditPage,
+    context: CheckContext,
+  ) => Promise<CheckOutcome | CannotTell>;
+}
+
+export type AnyCheck = Check | AsyncCheck;
 
 export const cannotTell = (reason: string): CannotTell => ({
   status: "cannot-tell",
