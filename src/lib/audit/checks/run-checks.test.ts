@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { testPage } from "@/lib/audit/page/test-page";
-import { cannotTell, type Check } from "./check";
+import { cannotTell, type AsyncCheck, type Check } from "./check";
 import { runChecks } from "./run-checks";
 
 const page = testPage("<title>Joe’s Plumbing</title><h1>Hello</h1>");
@@ -13,8 +13,8 @@ const check = (id: string, run: Check["run"]): Check => ({
 });
 
 describe("runChecks", () => {
-  it("turns outcomes into report findings", () => {
-    const { findings, notChecked } = runChecks(page, [
+  it("turns outcomes into report findings", async () => {
+    const { findings, notChecked } = await runChecks(page, [
       check("has-title", (p) => ({
         status: "passed",
         title: `Page title: ${p.$("title").text()}`,
@@ -49,8 +49,8 @@ describe("runChecks", () => {
     ]);
   });
 
-  it("lists a check that can't tell, instead of guessing", () => {
-    const { findings, notChecked } = runChecks(page, [
+  it("lists a check that can't tell, instead of guessing", async () => {
+    const { findings, notChecked } = await runChecks(page, [
       check("hours", () =>
         cannotTell("The page is built by scripts we don’t run."),
       ),
@@ -65,8 +65,8 @@ describe("runChecks", () => {
     ]);
   });
 
-  it("keeps going when a check throws, and lists it", () => {
-    const { findings, notChecked } = runChecks(page, [
+  it("keeps going when a check throws, and lists it", async () => {
+    const { findings, notChecked } = await runChecks(page, [
       check("broken", () => {
         throw new Error("boom");
       }),
@@ -76,16 +76,32 @@ describe("runChecks", () => {
     expect(notChecked.map((n) => n.id)).toEqual(["broken"]);
   });
 
-  it("refuses a problem that doesn't explain itself", () => {
-    const { findings, notChecked } = runChecks(page, [
+  it("refuses a problem that doesn't explain itself", async () => {
+    const { findings, notChecked } = await runChecks(page, [
       check("vague", () => ({ status: "serious", title: "Something’s wrong" })),
     ]);
     expect(findings).toEqual([]);
     expect(notChecked[0].id).toBe("vague");
   });
 
-  it("refuses two checks with the same id", () => {
+  it("runs a network check with the context it's given", async () => {
+    const linkCheck: AsyncCheck = {
+      id: "links",
+      category: "trust",
+      source: "our-check",
+      runAsync: async (_, { checkLink }) => {
+        const status = await checkLink("https://joesplumbing.com/about");
+        return { status: "passed", title: `Link ${status.state}` };
+      },
+    };
+    const { findings } = await runChecks(page, [linkCheck], {
+      checkLink: async () => ({ state: "works", status: 200 }),
+    });
+    expect(findings[0].title).toBe("Link works");
+  });
+
+  it("refuses two checks with the same id", async () => {
     const same = check("dup", () => ({ status: "passed", title: "x" }));
-    expect(() => runChecks(page, [same, same])).toThrow();
+    await expect(runChecks(page, [same, same])).rejects.toThrow();
   });
 });

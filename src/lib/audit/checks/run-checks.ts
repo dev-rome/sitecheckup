@@ -1,4 +1,9 @@
-import type { Check, CheckOutcome } from "@/lib/audit/checks/check";
+import type {
+  AnyCheck,
+  CannotTell,
+  CheckContext,
+  CheckOutcome,
+} from "@/lib/audit/checks/check";
 import type { AuditPage } from "@/lib/audit/page/audit-page";
 import type { CategoryId, Finding } from "@/lib/report";
 
@@ -16,13 +21,33 @@ export interface CheckRun {
 
 const isProblem = (o: CheckOutcome) => o.status !== "passed";
 
+/** Without a link checker, link checks say so instead of guessing. */
+const NO_NETWORK: CheckContext = {
+  checkLink: async () => ({
+    state: "unchecked",
+    reason: "links weren’t checked this time",
+  }),
+};
+
+async function outcomeOf(
+  check: AnyCheck,
+  page: AuditPage,
+  context: CheckContext,
+) {
+  return "runAsync" in check ? check.runAsync(page, context) : check.run(page);
+}
+
 /**
  * Runs every check on the page. A check that can't tell, that throws, or that
  * reports a problem without saying what it means and how to fix it produces
  * no finding: it's listed under `notChecked` instead, so the report never
  * shows a guess or a half-explained result.
  */
-export function runChecks(page: AuditPage, checks: Check[]): CheckRun {
+export async function runChecks(
+  page: AuditPage,
+  checks: AnyCheck[],
+  context: CheckContext = NO_NETWORK,
+): Promise<CheckRun> {
   const ids = new Set(checks.map((c) => c.id));
   if (ids.size !== checks.length) throw new Error("Two checks share an id");
 
@@ -30,9 +55,9 @@ export function runChecks(page: AuditPage, checks: Check[]): CheckRun {
   for (const check of checks) {
     const skip = (reason: string) =>
       run.notChecked.push({ id: check.id, category: check.category, reason });
-    let outcome;
+    let outcome: CheckOutcome | CannotTell;
     try {
-      outcome = check.run(page);
+      outcome = await outcomeOf(check, page, context);
     } catch {
       skip("This check ran into an error, so it has no result.");
       continue;
