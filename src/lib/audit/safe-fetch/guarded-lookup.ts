@@ -1,0 +1,61 @@
+import { lookup as dnsLookup, type LookupAddress } from "node:dns";
+import type { LookupFunction } from "node:net";
+import { isBlockedAddress } from "@/lib/audit/blocked-addresses";
+
+/** Resolves a host name to every address it points at (A and AAAA). */
+export type Resolve = (hostname: string) => Promise<LookupAddress[]>;
+
+export const systemResolve: Resolve = (hostname) =>
+  new Promise((resolve, reject) => {
+    dnsLookup(hostname, { all: true, verbatim: true }, (error, addresses) =>
+      error ? reject(error) : resolve(addresses),
+    );
+  });
+
+/** Raised when a name points at an address the audit must not connect to. */
+export class BlockedAddressError extends Error {
+  readonly code = "ERR_BLOCKED_ADDRESS";
+  constructor(readonly hostname: string) {
+    super(`${hostname} points at an address that isn't on the public internet`);
+    this.name = "BlockedAddressError";
+  }
+}
+
+/**
+ * A `lookup` for sockets that only ever hands back checked addresses. Every
+ * address the name resolves to must be public; one private answer blocks the
+ * whole name, so a site can't mix in an internal address. Because the socket
+ * connects to exactly what this returns, there's no gap between "checked" and
+ * "connected" for DNS rebinding to slip through.
+ */
+export function createGuardedLookup(
+  resolve: Resolve = systemResolve,
+  isBlocked: (address: string) => boolean = isBlockedAddress,
+): LookupFunction {
+  return (hostname, options, callback) => {
+    resolve(hostname).then(
+      (addresses) => {
+        if (
+          addresses.length === 0 ||
+          addresses.some((a) => isBlocked(a.address))
+        ) {
+          callback(new BlockedAddressError(hostname), "", 0);
+          return;
+        }
+        const wanted = options.family
+          ? addresses.filter((a) => a.family === options.family)
+          : addresses;
+        const usable = wanted.length > 0 ? wanted : addresses;
+        if (options.all) {
+          (callback as unknown as (e: null, a: LookupAddress[]) => void)(
+            null,
+            usable,
+          );
+        } else {
+          callback(null, usable[0].address, usable[0].family);
+        }
+      },
+      (error: NodeJS.ErrnoException) => callback(error, "", 0),
+    );
+  };
+}
