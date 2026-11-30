@@ -13,7 +13,7 @@ export function FindingGroup({ category, findings }: FindingGroupData) {
       >
         {category.name} · {category.score}
       </h3>
-      <ul className="grid gap-2.5 lg:grid-cols-2">
+      <ul className="grid items-start gap-2.5 lg:grid-cols-2">
         {findings.map((finding) => (
           <li key={finding.id} className="animate-rise">
             <FindingCard finding={finding} />

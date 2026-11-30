@@ -1,3 +1,4 @@
+import { ChevronDownIcon } from "@/components/ui/icons";
 import { StatusIcon } from "@/components/ui/status-icon";
 import { FINDING_STATUS_LABELS, SOURCE_LABELS } from "@/lib/constants/labels";
 import {
@@ -6,7 +7,7 @@ import {
 } from "@/lib/constants/status-styles";
 import type { Finding } from "@/lib/report";
 
-const cardClass = "h-full rounded-xl border border-line bg-white";
+const cardClass = "h-full rounded-2xl border border-line bg-white";
 
 /**
  * One finding: status word + icon, a plain-English line, the fix, and
@@ -17,7 +18,7 @@ export function FindingCard({ finding }: { finding: Finding }) {
 
   if (status === "passed") {
     return (
-      <article className={`${cardClass} flex items-center gap-2.5 px-4 py-3.5`}>
+      <article className={`${cardClass} flex items-center gap-2.5 px-5 py-4`}>
         <StatusIcon
           status="passed"
           size={18}
@@ -29,7 +30,7 @@ export function FindingCard({ finding }: { finding: Finding }) {
   }
 
   return (
-    <article className={`${cardClass} flex flex-col gap-2 p-4`}>
+    <article className={`${cardClass} flex flex-col gap-2 p-5`}>
       <p
         className={`flex items-center gap-1.5 text-sm font-bold ${STATUS_TEXT_CLASS[FINDING_LEVEL[status]]}`}
       >
@@ -45,9 +46,13 @@ export function FindingCard({ finding }: { finding: Finding }) {
           <strong>Fix:</strong> {fix}
         </p>
       )}
-      <details className="text-sm text-muted">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-trust">
+      <details className="group text-sm text-muted">
+        <summary className="summary-reset flex min-h-11 cursor-pointer items-center gap-1.5 font-semibold text-trust">
           Show details
+          <ChevronDownIcon
+            size={16}
+            className="transition-transform duration-200 group-open:rotate-180"
+          />
         </summary>
         <p className="leading-normal">
           {details && `${details} `}Source:{" "}

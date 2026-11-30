@@ -1,6 +1,8 @@
 import { ComingSoon } from "@/components/report/coming-soon";
 import { FindingsPanel } from "@/components/report/findings-panel";
+import { ReportHeading } from "@/components/report/report-heading";
 import { ReportTabs } from "@/components/report/report-tabs";
+import { InView } from "@/components/ui/in-view";
 import { countFindings } from "@/lib/findings";
 import type { Report } from "@/lib/report";
 
@@ -40,11 +42,11 @@ export function ReportSections({ findings, categories }: ReportSectionsProps) {
   ];
 
   return (
-    <section aria-labelledby="details" className="flex flex-col gap-3">
-      <h2 id="details" className="sr-only">
-        Full report
-      </h2>
-      <ReportTabs label="Report sections" tabs={tabs} />
+    <section aria-labelledby="details">
+      <InView className="flex flex-col gap-4">
+        <ReportHeading id="details">Everything we checked</ReportHeading>
+        <ReportTabs label="Report sections" tabs={tabs} />
+      </InView>
     </section>
   );
 }

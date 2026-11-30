@@ -6,6 +6,7 @@ import { ReportCover } from "@/components/report/report-cover";
 import { ReportSections } from "@/components/report/report-sections";
 import { ScoreGrid } from "@/components/report/score-grid";
 import { TopFixes } from "@/components/report/top-fixes";
+import { WhatsWorking } from "@/components/report/whats-working";
 import { ButtonLink } from "@/components/ui/button-link";
 import { sampleReport } from "@/data/sample-report";
 import { PAGE_CONTAINER } from "@/lib/constants/layout";
@@ -38,10 +39,7 @@ export default function ReportPage() {
             findings={report.findings}
             categories={report.categories}
           />
-          <p className="text-base text-muted">
-            <strong className="font-semibold text-ink">What’s working:</strong>{" "}
-            {report.strengths}
-          </p>
+          <WhatsWorking strengths={report.strengths} />
           <BookingCta />
         </div>
       </main>
