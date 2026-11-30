@@ -118,7 +118,7 @@
 .grade-ring {
   background: conic-gradient(
     var(--ring-color) calc(var(--ring) * 1%),
-    var(--color-line) 0
+    var(--ring-track, var(--color-line)) 0
   );
   animation: ring-fill 1.4s var(--ring-delay, 0.3s) var(--ease-soft) both;
 }

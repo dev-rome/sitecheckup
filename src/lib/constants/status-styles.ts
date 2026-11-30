@@ -21,6 +21,13 @@ export const STATUS_COLOR_VAR: Record<StatusLevel, string> = {
   poor: "var(--color-bad)",
 };
 
+/** The same colours, brightened to read on navy (the report cover). */
+export const STATUS_COLOR_ON_INK_VAR: Record<StatusLevel, string> = {
+  good: "var(--color-good-on-ink)",
+  fair: "var(--color-warn-on-ink)",
+  poor: "var(--color-bad-on-ink)",
+};
+
 /** How serious a finding is, on the same scale as category scores. */
 export const FINDING_LEVEL: Record<FindingStatus, StatusLevel> = {
   serious: "poor",
