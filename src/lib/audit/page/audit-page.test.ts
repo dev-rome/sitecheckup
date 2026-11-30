@@ -41,9 +41,17 @@ describe("readPage", () => {
       `<body><p>${"Joe’s Plumbing fixes leaks. ".repeat(10)}</p><script>x()</script></body>`,
     );
     const tiny = testPage("<body><p>Coming soon</p></body>");
+    const tracked = testPage(
+      '<body><h1>Example</h1><p>A small page.</p><script src="/s.js"></script></body>',
+    );
+    const notice = testPage(
+      "<body><noscript>Please enable JavaScript.</noscript><script src=/a.js></script></body>",
+    );
     expect(shell.scriptBuilt).toBe(true);
+    expect(notice.scriptBuilt).toBe(true);
     expect(real.scriptBuilt).toBe(false);
     expect(tiny.scriptBuilt).toBe(false);
+    expect(tracked.scriptBuilt).toBe(false);
   });
 
   it("knows whether the final page was served securely", () => {
