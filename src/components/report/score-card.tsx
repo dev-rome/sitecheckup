@@ -7,6 +7,9 @@ import type { Category } from "@/lib/report";
 import { statusFor } from "@/lib/status";
 import { delayStyle } from "@/lib/motion";
 
+/** The bar starts filling just after its card has risen in. */
+const BAR_LAG_S = 0.15;
+
 interface ScoreCardProps {
   category: Category;
   /** Rise-in delay in seconds, for the stagger. */
@@ -16,6 +19,7 @@ interface ScoreCardProps {
 /**
  * One category score with its word (never colour alone) and its source.
  * On phones the word sits beside the score; from the `sm` breakpoint it moves under the bar.
+ * Five in a row from `lg` leaves cards narrow until `xl`, so padding and score size step down there.
  */
 export function ScoreCard({ category, delay }: ScoreCardProps) {
   const status = statusFor(category.score);
@@ -23,14 +27,14 @@ export function ScoreCard({ category, delay }: ScoreCardProps) {
 
   return (
     <li
-      className="flex animate-rise flex-col gap-2 rounded-xl border border-line bg-white px-4 py-3 sm:p-4.5"
+      className="flex animate-rise flex-col gap-2 rounded-2xl border border-line bg-white px-4 py-3.5 sm:p-5 lg:p-4 xl:p-5"
       style={delayStyle(delay)}
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-semibold">{category.name}</span>
         <span className="flex items-baseline gap-2">
           <span className={`${statusClass} sm:hidden`}>{status.label}</span>
-          <span className="font-display text-lg font-bold sm:text-2xl">
+          <span className="font-display text-xl font-bold sm:text-3xl lg:text-2xl xl:text-3xl">
             <span className="sr-only">Score: </span>
             {category.score}
           </span>
@@ -45,6 +49,7 @@ export function ScoreCard({ category, delay }: ScoreCardProps) {
           style={{
             width: `${category.score}%`,
             background: STATUS_COLOR_VAR[status.level],
+            ...delayStyle(delay + BAR_LAG_S),
           }}
         />
       </div>

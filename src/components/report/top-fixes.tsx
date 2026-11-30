@@ -1,37 +1,45 @@
+import { ReportHeading } from "@/components/report/report-heading";
+import { InView } from "@/components/ui/in-view";
+import { delayStyle } from "@/lib/motion";
 import type { Fix } from "@/lib/report";
 
+const FIRST_FIX_S = 0.15;
+const FIX_STAGGER_S = 0.1;
+
+/** The three fixes that matter most, as numbered rows in one white card. */
 export function TopFixes({ fixes }: { fixes: Fix[] }) {
   return (
     <section
       aria-labelledby="fixes"
-      className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-7"
+      className="rounded-3xl border border-line bg-white p-6 sm:p-8"
     >
-      <h2 id="fixes" className="font-display text-lg font-bold sm:text-2xl">
-        Fix these {fixes.length} things first
-      </h2>
-      <ol className="flex flex-col gap-3.5">
-        {fixes.map((fix, i) => (
-          <li
-            key={fix.title}
-            className="flex animate-reveal gap-3 border-line-soft pb-3.5 not-last:border-b last:pb-0 sm:gap-4"
-          >
-            <span
-              aria-hidden="true"
-              className="flex size-7 flex-none items-center justify-center rounded-full bg-ink text-sm font-bold text-white sm:size-8 sm:text-base"
+      <InView className="flex flex-col gap-2">
+        <ReportHeading id="fixes">
+          Fix these {fixes.length} things first
+        </ReportHeading>
+        <ol>
+          {fixes.map((fix, i) => (
+            <li
+              key={fix.title}
+              className="flex animate-rise gap-4 border-line-soft py-4 not-last:border-b last:pb-0 sm:gap-5"
+              style={delayStyle(FIRST_FIX_S + i * FIX_STAGGER_S)}
             >
-              {i + 1}
-            </span>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-base font-semibold sm:text-lg">
-                {fix.title}
-              </h3>
-              <p className="text-sm leading-normal text-muted sm:text-base">
-                {fix.body}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
+              <span
+                aria-hidden="true"
+                className="flex size-8 flex-none items-center justify-center rounded-full bg-ink font-display text-base font-bold text-white sm:size-9 sm:text-lg"
+              >
+                {i + 1}
+              </span>
+              <div className="flex flex-col gap-1">
+                <h3 className="text-base font-semibold sm:text-lg">
+                  {fix.title}
+                </h3>
+                <p className="leading-relaxed text-muted">{fix.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </InView>
     </section>
   );
 }
