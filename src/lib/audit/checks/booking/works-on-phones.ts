@@ -1,19 +1,9 @@
 import { cannotTell, type Check } from "@/lib/audit/checks/check";
+import { viewportContent, viewportSettings } from "@/lib/audit/page/viewport";
 
 /** The viewport line every phone-friendly page has. */
 const RECOMMENDED =
   '<meta name="viewport" content="width=device-width, initial-scale=1">';
-
-/** Reads `width=device-width, initial-scale=1` style content into a map. */
-function viewportSettings(content: string): Map<string, string> {
-  return new Map(
-    content
-      .split(/[,;]/)
-      .map((pair) => pair.split("=").map((s) => s.trim().toLowerCase()))
-      .filter(([key]) => key)
-      .map(([key, value = ""]) => [key, value]),
-  );
-}
 
 /**
  * Does the page tell phones to fit it to the screen? Without a viewport
@@ -25,7 +15,7 @@ export const worksOnPhones: Check = {
   category: "booking",
   source: "our-check",
   run(page) {
-    const content = page.$('meta[name="viewport" i]').first().attr("content");
+    const content = viewportContent(page);
     if (content === undefined) {
       if (page.scriptBuilt) {
         return cannotTell(
