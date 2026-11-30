@@ -112,7 +112,7 @@ export const sampleFindings: Finding[] = [
     id: "structured-data",
     category: "findability",
     status: "warning",
-    title: "Google doesn’t have your business details",
+    title: "No business details for Google on this page",
     meaning:
       "Your hours, address and phone aren’t marked up for Google, so they may not show in search.",
     fix: "Add LocalBusiness details (structured data) to the home page.",
