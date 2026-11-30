@@ -20,8 +20,26 @@ export interface AuditPage {
   fetched: FetchedPage;
 }
 
-/** Below this much readable text, a page with scripts is treated as script-built. */
+/** Below this much readable text, a page may be waiting for scripts. */
 const MIN_TEXT_CHARS = 200;
+
+/** Where script frameworks mount the page (React, Vue, Next, Nuxt, Svelte, Angular). */
+const APP_ROOTS =
+  "#root, #app, #__next, #__nuxt, #svelte, [data-reactroot], app-root";
+
+/**
+ * Real signs a page builds itself with scripts: an empty app container, or a
+ * notice asking visitors to turn JavaScript on. A small page with a tracking
+ * script is just a small page.
+ */
+function isScriptBuilt($: CheerioAPI, text: string): boolean {
+  if (text.length >= MIN_TEXT_CHARS) return false;
+  const emptyRoot = $(APP_ROOTS)
+    .toArray()
+    .some((el) => $(el).text().trim() === "");
+  const asksForJs = /javascript/i.test($("noscript").text());
+  return emptyRoot || asksForJs;
+}
 
 const NOT_VISIBLE = "script, style, noscript, template, svg";
 
@@ -46,7 +64,7 @@ export function readPage(fetched: FetchedPage): AuditPage {
     secure: url.protocol === "https:",
     $,
     text,
-    scriptBuilt: text.length < MIN_TEXT_CHARS && $("script").length > 0,
+    scriptBuilt: isScriptBuilt($, text),
     headers: fetched.headers,
     fetched,
   };
