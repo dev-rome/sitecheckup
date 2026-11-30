@@ -30,7 +30,7 @@ export default function ReportPage() {
       <main id="main">
         <ReportCover {...report} />
         <div
-          className={`${PAGE_CONTAINER} flex flex-col gap-5 pt-8 pb-20 sm:gap-7 sm:pt-10`}
+          className={`${PAGE_CONTAINER} flex flex-col gap-10 pt-10 pb-20 lg:gap-12 lg:pt-14 lg:pb-28`}
         >
           <ScoreGrid categories={report.categories} />
           <TopFixes fixes={report.topFixes} />
