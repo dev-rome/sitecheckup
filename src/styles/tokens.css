@@ -13,16 +13,21 @@
   --color-line: #e4e7ec;
   --color-line-soft: #f2f4f7;
   --color-line-strong: #d0d5dd;
+  /* Hairlines and ring tracks on navy. */
+  --color-line-on-ink: rgb(255 255 255 / 0.15);
   /* Form-field borders: #667085 keeps 3:1 against white (WCAG 1.4.11). */
   --color-field: #667085;
   --color-good: #15803d;
   /* Bright green for ticks and the live dot on navy (good on light is too dark there). */
   --color-good-on-ink: #4ade80;
   --color-warn: #b45309;
+  /* Status colours bright enough to read on navy (the report cover). */
+  --color-warn-on-ink: #fbbf24;
   --color-warn-bg: #fffbeb;
   --color-warn-line: #fcd34d;
   --color-bad: #b42318;
   --color-bad-bg: #fef3f2;
+  --color-bad-on-ink: #fda29b;
   /* Decorative only: the lighter stripe in the lost-share bar. */
   --color-bad-soft: #f97066;
 
