@@ -18,6 +18,8 @@ export interface AuditPage {
   scriptBuilt: boolean;
   headers: Record<string, string>;
   fetched: FetchedPage;
+  /** When the page was checked, for date-based checks like the copyright year. */
+  checkedAt: Date;
 }
 
 /** Below this much readable text, a page may be waiting for scripts. */
@@ -52,7 +54,10 @@ const BLOCKS =
  * parse5), so checks see the same structure a browser builds, even from
  * messy markup. `baseURI` makes relative links resolve against the real page.
  */
-export function readPage(fetched: FetchedPage): AuditPage {
+export function readPage(
+  fetched: FetchedPage,
+  checkedAt: Date = new Date(),
+): AuditPage {
   const url = new URL(fetched.finalUrl);
   const $ = load(fetched.html, { baseURI: url });
   const body = $("body").clone();
@@ -67,5 +72,6 @@ export function readPage(fetched: FetchedPage): AuditPage {
     scriptBuilt: isScriptBuilt($, text),
     headers: fetched.headers,
     fetched,
+    checkedAt,
   };
 }

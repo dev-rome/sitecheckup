@@ -9,15 +9,19 @@ export function testPage(
   html: string,
   url = "https://joesplumbing.com/",
   headers: Record<string, string> = {},
+  checkedAt = new Date("2026-11-30T12:00:00Z"),
 ): AuditPage {
-  return readPage({
-    requestedUrl: url,
-    finalUrl: url,
-    status: 200,
-    contentType: "text/html; charset=utf-8",
-    html,
-    redirects: [],
-    headers,
-    elapsedMs: 0,
-  });
+  return readPage(
+    {
+      requestedUrl: url,
+      finalUrl: url,
+      status: 200,
+      contentType: "text/html; charset=utf-8",
+      html,
+      redirects: [],
+      headers,
+      elapsedMs: 0,
+    },
+    checkedAt,
+  );
 }
