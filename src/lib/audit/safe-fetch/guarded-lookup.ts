@@ -15,9 +15,12 @@ export const systemResolve: Resolve = (hostname) =>
 /** Raised when a name points at an address the audit must not connect to. */
 export class BlockedAddressError extends Error {
   readonly code = "ERR_BLOCKED_ADDRESS";
-  constructor(readonly hostname: string) {
+  readonly hostname: string;
+
+  constructor(hostname: string) {
     super(`${hostname} points at an address that isn't on the public internet`);
     this.name = "BlockedAddressError";
+    this.hostname = hostname;
   }
 }
 
