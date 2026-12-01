@@ -1,3 +1,4 @@
+import { CATEGORY_NAMES } from "@/lib/constants/labels";
 import { CATEGORY_WEIGHTS } from "@/lib/constants/scoring";
 import type { CategoryId } from "@/lib/report";
 
@@ -13,19 +14,19 @@ export interface CheckCategory {
 export const checkCategories: CheckCategory[] = [
   {
     id: "speed",
-    name: "Speed",
+    name: CATEGORY_NAMES.speed,
     weight: CATEGORY_WEIGHTS.speed,
     checks: ["Load time on a phone", "Steady while loading"],
   },
   {
     id: "booking",
-    name: "Easy to book",
+    name: CATEGORY_NAMES.booking,
     weight: CATEGORY_WEIGHTS.booking,
     checks: ["Booking or quote button", "Tap-to-call", "Works on phones"],
   },
   {
     id: "accessibility",
-    name: "Accessibility",
+    name: CATEGORY_NAMES.accessibility,
     weight: CATEGORY_WEIGHTS.accessibility,
     checks: [
       "Image descriptions",
@@ -38,7 +39,7 @@ export const checkCategories: CheckCategory[] = [
   },
   {
     id: "findability",
-    name: "Findability",
+    name: CATEGORY_NAMES.findability,
     weight: CATEGORY_WEIGHTS.findability,
     checks: [
       "Title and description",
@@ -48,7 +49,7 @@ export const checkCategories: CheckCategory[] = [
   },
   {
     id: "trust",
-    name: "Trust",
+    name: CATEGORY_NAMES.trust,
     weight: CATEGORY_WEIGHTS.trust,
     checks: [
       "Secure connection",

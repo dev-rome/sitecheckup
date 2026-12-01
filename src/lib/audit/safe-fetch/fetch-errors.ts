@@ -18,13 +18,15 @@ export const FETCH_PROBLEMS = {
 export type FetchProblem = keyof typeof FETCH_PROBLEMS;
 
 export class AuditFetchError extends Error {
-  constructor(
-    readonly problem: FetchProblem,
-    /** The HTTP status, when the site answered with an error. */
-    readonly status?: number,
-  ) {
+  readonly problem: FetchProblem;
+  /** The HTTP status, when the site answered with an error. */
+  readonly status?: number;
+
+  constructor(problem: FetchProblem, status?: number) {
     super(FETCH_PROBLEMS[problem]);
     this.name = "AuditFetchError";
+    this.problem = problem;
+    this.status = status;
   }
 }
 

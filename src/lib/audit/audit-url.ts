@@ -17,9 +17,12 @@ export const AUDIT_URL_PROBLEMS = {
 export type AuditUrlProblem = keyof typeof AUDIT_URL_PROBLEMS;
 
 export class AuditUrlError extends Error {
-  constructor(readonly problem: AuditUrlProblem) {
+  readonly problem: AuditUrlProblem;
+
+  constructor(problem: AuditUrlProblem) {
     super(AUDIT_URL_PROBLEMS[problem]);
     this.name = "AuditUrlError";
+    this.problem = problem;
   }
 }
 
