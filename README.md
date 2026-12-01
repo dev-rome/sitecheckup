@@ -15,15 +15,28 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-| Script                 | What it does                                  |
-| ---------------------- | --------------------------------------------- |
-| `npm run dev`          | Start the dev server                          |
-| `npm run build`        | Production build                              |
-| `npm run lint`         | ESLint                                        |
-| `npm run typecheck`    | Generate route types, then `tsc` (runs in CI) |
-| `npm run format`       | Format with Prettier                          |
-| `npm run format:check` | Check formatting (runs in CI)                 |
-| `npm test`             | Unit tests with Vitest (runs in CI)           |
+| Script                           | What it does                                          |
+| -------------------------------- | ----------------------------------------------------- |
+| `npm run dev`                    | Start the dev server                                  |
+| `npm run build`                  | Production build                                      |
+| `npm run lint`                   | ESLint                                                |
+| `npm run typecheck`              | Generate route types, then `tsc` (runs in CI)         |
+| `npm run format`                 | Format with Prettier                                  |
+| `npm run format:check`           | Check formatting (runs in CI)                         |
+| `npm test`                       | Unit tests with Vitest (runs in CI)                   |
+| `npm run checkup -- example.com` | Run the audit engine on a site and print the findings |
+
+## Try the audit engine
+
+```bash
+npm run checkup -- yoursite.com
+```
+
+This fetches the site's home page the same safe way the app will, runs every check, and prints the findings by category, each with what it means, how to fix it and the evidence. It runs on your machine only: there's no public endpoint until rate limits exist (milestone 8).
+
+Results are only what the checks could see. Anything they couldn't decide (a page built by scripts, a link that refused our visit) is listed under **Not checked**, and is never counted as a pass or a fail. Speed and colour contrast come from Google in milestone 5, so they aren't in this list yet.
+
+It runs the TypeScript directly with Node 24+ (no build step): `scripts/register-paths.mts` maps the `@/` imports to `src/`. That's why `tsconfig.json` sets `erasableSyntaxOnly`, which keeps the code to TypeScript that Node can run as is.
 
 ## Workflow
 
