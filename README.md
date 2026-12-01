@@ -2,7 +2,7 @@
 
 A free website audit for local businesses. Paste a site and get a grade, an estimate of the customers it may be losing each month, and the three fixes that matter most, plus an accessibility simulator and a screen-reader view.
 
-> Status: milestones 1–3 done; milestone 4 (audit engine, part 1) is next. See the plan below.
+> Status: milestones 1–4 done; milestone 5 (audit engine, part 2) is next. See the plan below.
 
 ## Stack
 
@@ -52,7 +52,7 @@ After updating packages, stop `npm run dev`, delete the `.next` folder (`rm -rf 
 - [x] 1. Setup: repo, tooling, CI, first deploy
 - [x] 2. Static UI from the mockups
 - [x] 3. Sample report (fictional demo business)
-- [ ] 4. Audit engine, part 1: safe fetching and our own checks
+- [x] 4. Audit engine, part 1: safe fetching and our own checks
 - [ ] 5. Audit engine, part 2: PageSpeed, accessibility, scoring, revenue model
 - [ ] 6. Connect the UI to the API
 - [ ] 7. Accessibility simulator and screen-reader view
