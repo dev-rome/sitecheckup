@@ -1,4 +1,13 @@
-import type { FindingStatus, Source } from "@/lib/report";
+import type { CategoryId, FindingStatus, Source } from "@/lib/report";
+
+/** Each report category's name, as shown on screen. */
+export const CATEGORY_NAMES: Record<CategoryId, string> = {
+  speed: "Speed",
+  booking: "Easy to book",
+  accessibility: "Accessibility",
+  findability: "Findability",
+  trust: "Trust",
+};
 
 /** Where each number came from, in the words shown on screen. */
 export const SOURCE_LABELS: Record<Source, string> = {
