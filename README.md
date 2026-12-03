@@ -15,6 +15,8 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
+Google's checks (speed, colour contrast, SEO) need a free PageSpeed Insights API key. Copy `.env.example` to `.env.local` and add yours. `.env.local` is never committed. Without a key, Google’s checks are skipped and the rest of the audit still runs.
+
 | Script                           | What it does                                          |
 | -------------------------------- | ----------------------------------------------------- |
 | `npm run dev`                    | Start the dev server                                  |

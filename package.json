@@ -12,7 +12,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "checkup": "node --import ./scripts/register-paths.mts scripts/checkup.mts"
+    "checkup": "node --env-file-if-exists=.env.local --import ./scripts/register-paths.mts scripts/checkup.mts"
   },
   "dependencies": {
     "cheerio": "1.2.0",
