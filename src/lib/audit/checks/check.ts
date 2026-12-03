@@ -1,4 +1,5 @@
 import type { AuditPage } from "@/lib/audit/page/audit-page";
+import type { PageSpeedResult } from "@/lib/audit/pagespeed/read-result";
 import type { LinkStatus } from "@/lib/audit/safe-fetch/link-checker";
 import type { CategoryId, FindingStatus, Source } from "@/lib/report";
 
@@ -42,6 +43,17 @@ export interface AsyncCheck {
     page: AuditPage,
     context: CheckContext,
   ) => Promise<CheckOutcome | CannotTell>;
+}
+
+/**
+ * A check read from Google's PageSpeed test (a simulated phone) instead of
+ * our own fetch of the page. Runs only when Google's test gave a result.
+ */
+export interface GoogleCheck {
+  id: string;
+  category: CategoryId;
+  source: Source;
+  fromGoogle: (result: PageSpeedResult) => CheckOutcome | CannotTell;
 }
 
 export type AnyCheck = Check | AsyncCheck;
