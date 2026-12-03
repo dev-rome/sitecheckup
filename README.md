@@ -17,26 +17,26 @@ npm run dev        # http://localhost:3000
 
 Google's checks (speed, colour contrast, SEO) need a free PageSpeed Insights API key. Copy `.env.example` to `.env.local` and add yours. `.env.local` is never committed. Without a key, Google’s checks are skipped and the rest of the audit still runs.
 
-| Script                           | What it does                                          |
-| -------------------------------- | ----------------------------------------------------- |
-| `npm run dev`                    | Start the dev server                                  |
-| `npm run build`                  | Production build                                      |
-| `npm run lint`                   | ESLint                                                |
-| `npm run typecheck`              | Generate route types, then `tsc` (runs in CI)         |
-| `npm run format`                 | Format with Prettier                                  |
-| `npm run format:check`           | Check formatting (runs in CI)                         |
-| `npm test`                       | Unit tests with Vitest (runs in CI)                   |
-| `npm run checkup -- example.com` | Run the audit engine on a site and print the findings |
+| Script                           | What it does                                        |
+| -------------------------------- | --------------------------------------------------- |
+| `npm run dev`                    | Start the dev server                                |
+| `npm run build`                  | Production build                                    |
+| `npm run lint`                   | ESLint                                              |
+| `npm run typecheck`              | Generate route types, then `tsc` (runs in CI)       |
+| `npm run format`                 | Format with Prettier                                |
+| `npm run format:check`           | Check formatting (runs in CI)                       |
+| `npm test`                       | Unit tests with Vitest (runs in CI)                 |
+| `npm run checkup -- example.com` | Run the audit engine on a site and print the report |
 
 ## Try the audit engine
 
 ```bash
-npm run checkup -- yoursite.com
+npm run checkup -- yoursite.com --type home-services
 ```
 
-This fetches the site's home page the same safe way the app will, runs every check, and prints the findings by category, each with what it means, how to fix it and the evidence. It runs on your machine only: there's no public endpoint until rate limits exist (milestone 8).
+This runs our own checks and Google's PageSpeed test (on a simulated phone) at the same time, the way the app will. It prints the grade, the five category scores and where each comes from, the estimated monthly loss with its working, the top three fixes, and every finding with what it means, how to fix it and the evidence. `--type` picks the business type for the estimate (`home-services`, `barbershop`, `salon`, `restaurant`, `dental`, `retail` or `other`, the default). Google's test can take up to a minute. It runs on your machine only: there's no public endpoint until rate limits exist (milestone 8).
 
-Results are only what the checks could see. Anything they couldn't decide (a page built by scripts, a link that refused our visit) is listed under **Not checked**, and is never counted as a pass or a fail. Speed and colour contrast come from Google in milestone 5, so they aren't in this list yet.
+Results are only what the checks could see. Anything they couldn't decide (a page built by scripts, a link that refused our visit, Google's test not running) is listed under **Not checked**, and is never counted as a pass or a fail. A category with too few checks isn't scored, and the grade then rescales the others and says so.
 
 It runs the TypeScript directly with Node 24+ (no build step): `scripts/register-paths.mts` maps the `@/` imports to `src/`. That's why `tsconfig.json` sets `erasableSyntaxOnly`, which keeps the code to TypeScript that Node can run as is.
 

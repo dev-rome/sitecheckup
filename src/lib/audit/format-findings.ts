@@ -1,7 +1,5 @@
-import type { SiteAudit } from "@/lib/audit/audit-site";
 import type { NotChecked } from "@/lib/audit/checks/run-checks";
 import { CATEGORY_NAMES, FINDING_STATUS_LABELS } from "@/lib/constants/labels";
-import { formatDate } from "@/lib/format";
 import type { Finding, FindingStatus } from "@/lib/report";
 
 /** A mark per status, always next to its word, so meaning never relies on the mark. */
@@ -34,35 +32,36 @@ function notCheckedLines(items: NotChecked[]): string[] {
   ];
 }
 
-function summaryLine(audit: SiteAudit): string {
+function countLine(findings: Finding[], notChecked: NotChecked[]): string {
   const count = (status: FindingStatus) =>
-    audit.findings.filter((f) => f.status === status).length;
+    findings.filter((f) => f.status === status).length;
   return [
     `${count("passed")} passed`,
     `${count("serious")} serious`,
     `${count("warning")} worth fixing`,
-    `${audit.notChecked.length} not checked`,
+    `${notChecked.length} not checked`,
   ].join(", ");
 }
 
-/** Plain-text results for the terminal: findings by category, then what wasn't checked. */
-export function formatAudit(audit: SiteAudit): string {
-  const iso = audit.checkedAt.toISOString();
-  const lines = [
-    `SiteCheckup results for ${audit.url}`,
-    `Checked ${formatDate(iso.slice(0, 10))} at ${iso.slice(11, 16)} UTC`,
-  ];
-
-  const categories = [...new Set(audit.findings.map((f) => f.category))];
+/** Findings by category, then what wasn't checked, then a count of each. */
+export function findingsText(
+  findings: Finding[],
+  notChecked: NotChecked[],
+): string[] {
+  const lines: string[] = [];
+  const categories = [...new Set(findings.map((f) => f.category))];
   for (const category of categories) {
-    const inCategory = audit.findings.filter((f) => f.category === category);
+    const inCategory = findings.filter((f) => f.category === category);
     lines.push(
       "",
       CATEGORY_NAMES[category],
       ...inCategory.flatMap(findingLines),
     );
   }
-
-  lines.push(...notCheckedLines(audit.notChecked), "", summaryLine(audit));
-  return lines.join("\n");
+  lines.push(
+    ...notCheckedLines(notChecked),
+    "",
+    countLine(findings, notChecked),
+  );
+  return lines;
 }
