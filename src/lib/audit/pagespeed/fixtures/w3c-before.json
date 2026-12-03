@@ -250,6 +250,165 @@
             }
           ]
         }
+      },
+      "is-crawlable": {
+        "id": "is-crawlable",
+        "title": "Page isn’t blocked from indexing",
+        "score": 1,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "headings": [
+            {
+              "valueType": "code",
+              "key": "source",
+              "label": "Blocking Directive Source"
+            }
+          ],
+          "type": "table",
+          "items": []
+        },
+        "warnings": []
+      },
+      "document-title": {
+        "id": "document-title",
+        "title": "Document has a `<title>` element",
+        "score": 1,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "headings": [
+            {
+              "subItemsHeading": {
+                "valueType": "node",
+                "key": "relatedNode"
+              },
+              "valueType": "node",
+              "label": "Failing Elements",
+              "key": "node"
+            }
+          ],
+          "items": [],
+          "type": "table"
+        }
+      },
+      "meta-description": {
+        "id": "meta-description",
+        "title": "Document does not have a meta description",
+        "score": 0,
+        "scoreDisplayMode": "binary"
+      },
+      "http-status-code": {
+        "id": "http-status-code",
+        "title": "Page has successful HTTP status code",
+        "score": 1,
+        "scoreDisplayMode": "binary"
+      },
+      "link-text": {
+        "id": "link-text",
+        "title": "Links do not have descriptive text",
+        "score": 0,
+        "scoreDisplayMode": "binary",
+        "displayValue": "2 links found",
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "href": "https://www.w3.org/WAI/demos/bad/offsite.html",
+              "text": "Click here"
+            },
+            {
+              "text": "Click here",
+              "href": "https://www.w3.org/WAI/demos/bad/offsite.html"
+            }
+          ],
+          "headings": [
+            {
+              "key": "href",
+              "label": "Link destination",
+              "valueType": "url"
+            },
+            {
+              "key": "text",
+              "label": "Link Text",
+              "valueType": "text"
+            }
+          ]
+        }
+      },
+      "crawlable-anchors": {
+        "id": "crawlable-anchors",
+        "title": "Links are crawlable",
+        "score": 1,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "type": "table",
+          "items": [],
+          "headings": [
+            {
+              "label": "Uncrawlable Link",
+              "valueType": "node",
+              "key": "node"
+            }
+          ]
+        }
+      },
+      "robots-txt": {
+        "id": "robots-txt",
+        "title": "robots.txt is valid",
+        "score": 1,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "items": [],
+          "type": "table",
+          "headings": [
+            {
+              "key": "index",
+              "label": "Line #",
+              "valueType": "text"
+            },
+            {
+              "valueType": "code",
+              "key": "line",
+              "label": "Content"
+            },
+            {
+              "valueType": "code",
+              "key": "message",
+              "label": "Error"
+            }
+          ]
+        }
+      },
+      "hreflang": {
+        "id": "hreflang",
+        "title": "Document has a valid `hreflang`",
+        "score": 1,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "items": [],
+          "type": "table",
+          "headings": [
+            {
+              "valueType": "code",
+              "key": "source",
+              "subItemsHeading": {
+                "key": "reason",
+                "valueType": "text"
+              }
+            }
+          ]
+        }
+      },
+      "canonical": {
+        "id": "canonical",
+        "title": "Document has a valid `rel=canonical`",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "structured-data": {
+        "id": "structured-data",
+        "title": "Structured data is valid",
+        "score": null,
+        "scoreDisplayMode": "manual"
       }
     }
   }
