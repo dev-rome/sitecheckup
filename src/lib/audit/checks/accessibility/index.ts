@@ -5,7 +5,7 @@ import { pageLanguage } from "@/lib/audit/checks/accessibility/page-language";
 import { zoomAllowed } from "@/lib/audit/checks/accessibility/zoom-allowed";
 import type { Check } from "@/lib/audit/checks/check";
 
-/** Our accessibility checks (colour contrast comes from Google in milestone 5). */
+/** Our accessibility checks. Colour contrast comes from Google's test (`googleChecks`). */
 export const accessibilityChecks: Check[] = [
   imageAlt,
   formLabels,
