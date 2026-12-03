@@ -26,10 +26,12 @@ export type PageSpeedOutcome =
   | { ok: true; result: PageSpeedResult }
   | { ok: false; problem: PageSpeedProblem; reason: string };
 
-interface RunOptions {
+export interface RunOptions {
   apiKey?: string;
   fetch?: typeof fetch;
   timeoutMs?: number;
+  /** Stops the test early, e.g. when the rest of the audit already failed. */
+  signal?: AbortSignal;
 }
 
 /** Lighthouse errors that mean Google's browser never got the page. */
@@ -95,7 +97,10 @@ export async function runPageSpeed(
   try {
     const response = await (options.fetch ?? fetch)(pageSpeedRequestUrl(page), {
       headers: { "x-goog-api-key": apiKey, accept: "application/json" },
-      signal: AbortSignal.timeout(options.timeoutMs ?? TIMEOUT_MS),
+      signal: AbortSignal.any([
+        AbortSignal.timeout(options.timeoutMs ?? TIMEOUT_MS),
+        ...(options.signal ? [options.signal] : []),
+      ]),
     });
     if (!response.ok) {
       return fromErrorResponse(response.status, await errorMessage(response));
@@ -103,6 +108,9 @@ export async function runPageSpeed(
     return { ok: true, result: readPageSpeedResult(await response.json()) };
   } catch (error) {
     if ((error as Error).name === "TimeoutError") return fail("timeout");
+    if ((error as Error).name === "AbortError") {
+      return fail("failed", "Google’s test was stopped.");
+    }
     if (error instanceof PageSpeedResultError) {
       return fail("failed", error.message);
     }
