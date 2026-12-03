@@ -118,3 +118,28 @@ describe("runPageSpeed", () => {
     expect(await run(html)).toMatchObject({ problem: "failed" });
   });
 });
+
+describe("runPageSpeed when stopped early", () => {
+  it("stops waiting for Google and says so", async () => {
+    const slow = vi.fn(
+      (_url: URL, init?: RequestInit) =>
+        new Promise<Response>((_, reject) =>
+          init?.signal?.addEventListener("abort", () =>
+            reject(init.signal?.reason),
+          ),
+        ),
+    );
+    const stop = new AbortController();
+    const pending = runPageSpeed("pipepros.com", {
+      apiKey: "test-key",
+      fetch: slow as unknown as typeof fetch,
+      signal: stop.signal,
+    });
+    stop.abort();
+    expect(await pending).toEqual({
+      ok: false,
+      problem: "failed",
+      reason: "Google’s test was stopped.",
+    });
+  });
+});
