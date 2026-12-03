@@ -1,0 +1,256 @@
+{
+  "lighthouseResult": {
+    "lighthouseVersion": "13.6.0",
+    "fetchTime": "2026-12-03T19:27:27.829Z",
+    "requestedUrl": "https://www.w3.org/WAI/demos/bad/before/home.html",
+    "finalDisplayedUrl": "https://www.w3.org/WAI/demos/bad/before/home.html",
+    "runWarnings": [],
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 1
+      },
+      "accessibility": {
+        "id": "accessibility",
+        "title": "Accessibility",
+        "score": 0.5
+      },
+      "seo": {
+        "id": "seo",
+        "title": "SEO",
+        "score": 0.75
+      }
+    },
+    "audits": {
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0.8 s",
+        "numericValue": 783,
+        "numericUnit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0.001",
+        "details": {
+          "items": [
+            {
+              "cumulativeLayoutShiftMainFrame": 0.0008991325969588902,
+              "newEngineResult": {
+                "cumulativeLayoutShiftMainFrame": 0.0008991325969588902,
+                "cumulativeLayoutShift": 0.0008991325969588902
+              },
+              "newEngineResultDiffered": false
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 0.0008991325969588902,
+        "numericUnit": "unitless"
+      },
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0 ms",
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "color-contrast": {
+        "id": "color-contrast",
+        "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+        "score": 0,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "headings": [
+            {
+              "key": "node",
+              "subItemsHeading": {
+                "valueType": "node",
+                "key": "relatedNode"
+              },
+              "label": "Failing Elements",
+              "valueType": "node"
+            }
+          ],
+          "items": [
+            {
+              "node": {
+                "selector": "tr > td > font > b",
+                "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 3.88 (foreground color: #41545d, background color: #a9b8bf, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "type": "node",
+                "nodeLabel": "Free Penguins",
+                "snippet": "<b>"
+              },
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "relatedNode": {
+                      "nodeLabel": " Free Penguins",
+                      "snippet": "<td width=\"150px\" bgcolor=\"#A9B8BF\">",
+                      "selector": "table > tbody > tr > td",
+                      "type": "node"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "relatedNode": {
+                      "snippet": "<td width=\"150px\" bgcolor=\"#A9B8BF\">",
+                      "selector": "table > tbody > tr > td",
+                      "nodeLabel": " More City Parks",
+                      "type": "node"
+                    }
+                  }
+                ]
+              },
+              "node": {
+                "type": "node",
+                "snippet": "<b>",
+                "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 3.88 (foreground color: #41545d, background color: #a9b8bf, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "nodeLabel": "More City Parks",
+                "selector": "tr > td > font > b"
+              }
+            }
+          ],
+          "debugData": {
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ],
+            "impact": "serious",
+            "type": "debugdata"
+          },
+          "type": "table"
+        }
+      },
+      "image-alt": {
+        "id": "image-alt",
+        "title": "Image elements do not have `[alt]` attributes",
+        "score": 0,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node",
+              "subItemsHeading": {
+                "key": "relatedNode",
+                "valueType": "node"
+              },
+              "label": "Failing Elements"
+            }
+          ],
+          "debugData": {
+            "type": "debugdata",
+            "impact": "critical",
+            "tags": [
+              "cat.text-alternatives",
+              "wcag2a",
+              "wcag111",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT7.a",
+              "TT7.b",
+              "EN-301-549",
+              "EN-9.1.1.1",
+              "ACT",
+              "RGAAv4",
+              "RGAA-1.1.1"
+            ]
+          },
+          "type": "table",
+          "items": [
+            {
+              "node": {
+                "snippet": "<img src=\"./img/border_left_top.gif\" width=\"10px\" height=\"10px\">",
+                "nodeLabel": "tbody > tr > td > img",
+                "selector": "tbody > tr > td > img",
+                "type": "node",
+                "explanation": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            },
+            {
+              "node": {
+                "type": "node",
+                "snippet": "<img src=\"./img/border_top.gif\" height=\"10px\">",
+                "nodeLabel": "tbody > tr > td > img",
+                "explanation": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+                "selector": "tbody > tr > td > img"
+              }
+            }
+          ]
+        }
+      },
+      "html-has-lang": {
+        "id": "html-has-lang",
+        "title": "`<html>` element does not have a `[lang]` attribute",
+        "score": 0,
+        "scoreDisplayMode": "binary",
+        "details": {
+          "items": [
+            {
+              "node": {
+                "snippet": "<html>",
+                "type": "node",
+                "selector": "html",
+                "explanation": "Fix any of the following:\n  The <html> element does not have a lang attribute",
+                "nodeLabel": "html"
+              }
+            }
+          ],
+          "type": "table",
+          "debugData": {
+            "tags": [
+              "cat.language",
+              "wcag2a",
+              "wcag311",
+              "TTv5",
+              "TT11.a",
+              "EN-301-549",
+              "EN-9.3.1.1",
+              "ACT",
+              "RGAAv4",
+              "RGAA-8.3.1"
+            ],
+            "impact": "serious",
+            "type": "debugdata"
+          },
+          "headings": [
+            {
+              "subItemsHeading": {
+                "key": "relatedNode",
+                "valueType": "node"
+              },
+              "label": "Failing Elements",
+              "valueType": "node",
+              "key": "node"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
