@@ -1,12 +1,13 @@
 import { sampleFindings } from "@/data/sample-findings";
 import type { Category, Report } from "@/lib/report";
-import { estimatedMonthlyLoss, revenueRange } from "@/lib/revenue";
-import { overallScore } from "@/lib/scoring";
+import { revenueEstimate } from "@/lib/revenue-estimate";
+import { gradeFromCategories } from "@/lib/scoring";
 
 /**
- * Fake results for the fictional demo business. Category scores were nudged
- * from the design concept so the weighted overall score really is 64 (D);
- * the audit engine replaces this with real results in later milestones.
+ * Fake results for the fictional demo business, shown on the sample report.
+ * Category scores were nudged from the design concept so the weighted grade
+ * really is 64 (D). The grade and estimate come from the same functions as a
+ * real audit, so the sample can't drift from how real reports are worked out.
  */
 const categories: Category[] = [
   { id: "speed", name: "Speed", score: 45, source: "lighthouse" },
@@ -16,26 +17,23 @@ const categories: Category[] = [
   { id: "trust", name: "Trust", score: 76, source: "our-check" },
 ];
 
-/** Defaults for home services; the shown range is worked out from them. */
-const revenueInputs = {
-  visitorsPerMonth: 400,
-  conversionRate: 0.03,
-  averageJobValue: 450,
-  lostShare: 0.35,
-};
+const BUSINESS_TYPE = "home-services";
+
+const { score } = gradeFromCategories(categories);
+const revenue = revenueEstimate({ score, businessType: BUSINESS_TYPE });
+if (score === null || revenue === null) {
+  throw new Error("The sample report scores all five categories.");
+}
 
 export const sampleReport: Report = {
   sample: true,
   site: "joesplumbing.example",
   businessType: "Home services",
   checkedOn: "2026-11-28",
-  score: overallScore(categories),
+  score,
   summary:
     "Customers can find you, but the site is slow on phones and gives them no easy way to book.",
-  revenue: {
-    ...revenueInputs,
-    ...revenueRange(estimatedMonthlyLoss(revenueInputs)),
-  },
+  revenue,
   categories,
   topFixes: [
     {
