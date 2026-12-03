@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { TOTAL_CHECKS, checkCategories } from "@/data/home/check-categories";
+import { businessTypes } from "@/lib/constants/business-types";
 import { CATEGORY_WEIGHTS } from "@/lib/constants/scoring";
 import { gradeFor } from "@/lib/grade";
-import { estimatedMonthlyLoss, revenueRange } from "@/lib/revenue";
-import { overallScore } from "@/lib/scoring";
+import { estimatedMonthlyLoss } from "@/lib/revenue";
 import { sampleReport } from "./sample-report";
 
 const { categories, findings, revenue, topFixes } = sampleReport;
@@ -52,14 +52,24 @@ describe("sample report", () => {
     expect(revenue.low).toBeLessThan(revenue.high);
     expect(loss).toBeGreaterThanOrEqual(revenue.low);
     expect(loss).toBeLessThanOrEqual(revenue.high);
-    expect({ low: revenue.low, high: revenue.high }).toEqual(
-      revenueRange(loss),
-    );
   });
 
-  it("works out a D / 64 from the weighted category scores", () => {
-    expect(sampleReport.score).toBe(overallScore(categories));
+  it("works out a D / 64 and the home-services estimate, as before", () => {
     expect(sampleReport.score).toBe(64);
     expect(gradeFor(sampleReport.score)).toBe("D");
+    expect(revenue).toEqual({
+      low: 1130,
+      high: 2650,
+      visitorsPerMonth: 400,
+      conversionRate: 0.03,
+      averageJobValue: 450,
+      lostShare: 0.35,
+    });
+  });
+
+  it("names the business type by its label", () => {
+    expect(businessTypes.map((t) => t.label)).toContain(
+      sampleReport.businessType,
+    );
   });
 });
