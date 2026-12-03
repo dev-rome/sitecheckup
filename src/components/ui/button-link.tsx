@@ -3,6 +3,8 @@ import type { ComponentProps } from "react";
 
 const VARIANTS = {
   dark: "bg-ink font-medium text-white hover:bg-ink-soft",
+  light:
+    "bg-white font-medium text-ink ring-1 ring-line-strong hover:bg-ground",
   onDark: "bg-trust-on-ink font-bold text-ink",
 } as const;
 
@@ -11,28 +13,37 @@ const SIZES = {
   lg: "min-h-13 px-6",
 } as const;
 
-type ButtonLinkProps = ComponentProps<typeof Link> & {
+interface ButtonStyle {
   variant: keyof typeof VARIANTS;
   size?: keyof typeof SIZES;
   /** Adds the hover lift (brief: buttons lift on hover). */
   lift?: boolean;
-};
+}
 
-/** A link styled as a button. Use for navigation; use <button> for actions. */
-export function ButtonLink({
+/** The button look, for a <button> that should match a ButtonLink. */
+export function buttonClasses({
   variant,
   size = "md",
   lift = false,
-  className = "",
-  ...props
-}: ButtonLinkProps) {
-  const classes = [
+}: ButtonStyle): string {
+  return [
     "inline-flex items-center justify-center rounded-lg transition-colors duration-200 ease-soft",
     VARIANTS[variant],
     SIZES[size],
     lift ? "lift" : "",
-    className,
   ].join(" ");
+}
 
-  return <Link className={classes} {...props} />;
+type ButtonLinkProps = ComponentProps<typeof Link> & ButtonStyle;
+
+/** A link styled as a button. Use for navigation; use <button> for actions. */
+export function ButtonLink({
+  variant,
+  size,
+  lift,
+  className = "",
+  ...props
+}: ButtonLinkProps) {
+  const classes = `${buttonClasses({ variant, size, lift })} ${className}`;
+  return <Link className={classes.trim()} {...props} />;
 }
