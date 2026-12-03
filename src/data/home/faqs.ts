@@ -13,9 +13,9 @@ export const faqIntro = {
 };
 
 /**
- * Two answers are promises later milestones must keep: the daily limit
- * (milestone 8 rate limits) and "I don't save your report" (true until
- * version 2's shareable links).
+ * Two answers are promises the app must keep: the daily limit (a rate limit
+ * on the audit, set up before it goes public) and "I don't save your report"
+ * (true until version 2's shareable links).
  */
 export const faqs: Faq[] = [
   {

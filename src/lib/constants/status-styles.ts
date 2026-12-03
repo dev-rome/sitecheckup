@@ -8,12 +8,6 @@ export const STATUS_TEXT_CLASS: Record<StatusLevel, string> = {
   poor: "text-bad",
 };
 
-export const STATUS_BG_CLASS: Record<StatusLevel, string> = {
-  good: "bg-good",
-  fair: "bg-warn",
-  poor: "bg-bad",
-};
-
 /** CSS colour values for places a class can't reach (gradients, bar widths). */
 export const STATUS_COLOR_VAR: Record<StatusLevel, string> = {
   good: "var(--color-good)",

@@ -1,4 +1,4 @@
-/** Shape of an audit report. The UI reads only this, so milestone 3+ can swap the data source. */
+/** Shape of the report the UI reads. The sample report fills it today; real audits will too (milestone 6). */
 
 export type CategoryId =
   "speed" | "booking" | "accessibility" | "findability" | "trust";
