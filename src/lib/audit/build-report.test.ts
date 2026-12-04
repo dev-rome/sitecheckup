@@ -96,6 +96,41 @@ describe("buildReport", () => {
     expect(signal?.aborted).toBe(true);
   });
 
+  it("reports each part as it finishes, ours before a slower Google", async () => {
+    const steps: string[] = [];
+    let oursDone = () => {};
+    const ours = new Promise<void>((resolve) => (oursDone = resolve));
+    await buildReport(server.url("/"), {
+      fetch: testOptions,
+      // Google finishes only after our checks have, whatever the timing.
+      google: async () => {
+        await ours;
+        return GOOGLE_OK;
+      },
+      onProgress: (step) => {
+        steps.push(step);
+        if (step === "our-checks") oursDone();
+      },
+    });
+    expect(steps).toEqual(["our-checks", "google"]);
+  });
+
+  it("passes the caller's stop signal on to Google's test", async () => {
+    const leave = new AbortController();
+    let signal: AbortSignal | undefined;
+    const report = buildReport(server.url("/"), {
+      fetch: testOptions,
+      signal: leave.signal,
+      google: async (_input, options) => {
+        signal = options.signal;
+        return GOOGLE_BUSY;
+      },
+    });
+    leave.abort();
+    await report;
+    expect(signal?.aborted).toBe(true);
+  });
+
   it("uses 'Other local business' when no type is given", async () => {
     const report = await buildReport(server.url("/"), {
       fetch: testOptions,

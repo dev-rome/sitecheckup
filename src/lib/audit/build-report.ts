@@ -46,8 +46,15 @@ export interface SiteReport {
 
 type Estimate = Omit<EstimateInputs, "score">;
 
+/** The two parts of an audit, reported as each one finishes. */
+export type AuditStep = "our-checks" | "google";
+
 export interface BuildOptions extends Estimate {
   checkedAt?: Date;
+  /** Called as each part finishes, so a page can show real progress. */
+  onProgress?: (step: AuditStep) => void;
+  /** Stops Google's test early, e.g. when the visitor leaves the page. */
+  signal?: AbortSignal;
   /** Test seams for our own fetch and for Google's test. */
   fetch?: SafeFetchOptions;
   google?: (input: string, options: RunOptions) => Promise<PageSpeedOutcome>;
@@ -79,15 +86,22 @@ export async function buildReport(
   options: BuildOptions = {},
 ): Promise<SiteReport> {
   const stopGoogle = new AbortController();
-  const googleRun = (options.google ?? runPageSpeed)(input, {
-    signal: stopGoogle.signal,
-  });
+  const signal = options.signal
+    ? AbortSignal.any([stopGoogle.signal, options.signal])
+    : stopGoogle.signal;
+  const googleRun = (options.google ?? runPageSpeed)(input, { signal }).then(
+    (outcome) => {
+      options.onProgress?.("google");
+      return outcome;
+    },
+  );
   let ours;
   try {
     ours = await auditSite(input, {
       checkedAt: options.checkedAt,
       fetch: options.fetch,
     });
+    options.onProgress?.("our-checks");
   } catch (error) {
     stopGoogle.abort();
     await googleRun;
