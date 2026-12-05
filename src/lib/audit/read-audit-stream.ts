@@ -1,8 +1,12 @@
 import { GENERIC_ERROR, type AuditEvent } from "@/lib/audit/audit-event";
 
-/** Vercel's firewall answers 429 with its own body, so the words are ours. */
+/**
+ * Vercel's firewall answers 429 with its own body, so the words are ours.
+ * They state the rule (5 checks every 10 minutes), not how many this visitor
+ * ran or when the block lifts: the page can't know either.
+ */
 export const RATE_LIMITED =
-  "You’ve run 5 checks in the last 10 minutes. Please wait a few minutes and try again.";
+  "You’ve reached the limit of 5 checks every 10 minutes. Please wait a few minutes and try again.";
 
 const failed = (message = GENERIC_ERROR): AuditEvent => ({
   type: "error",

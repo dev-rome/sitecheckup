@@ -13,15 +13,16 @@ export const faqIntro = {
 };
 
 /**
- * Two answers are promises the app must keep: the daily limit (a rate limit
- * on the audit, set up before it goes public) and "I don't save your report"
- * (true until version 2's shareable links).
+ * Two answers are promises the app must keep: the rate limit (Vercel's
+ * firewall allows 5 checks per visitor every 10 minutes; a daily limit comes
+ * in milestone 8) and "I don't save your report" (true until version 2's
+ * shareable links).
  */
 export const faqs: Faq[] = [
   {
     question: "Is it really free?",
     answer:
-      "Yes. No sign-up and no card. To keep it free for everyone, I limit each visitor to a few checks a day.",
+      "Yes. No sign-up and no card. To keep it free for everyone, each visitor can run a few checks every 10 minutes.",
   },
   {
     question: "What happens to my website’s information?",
