@@ -1,6 +1,10 @@
 import type { LookupAddress } from "node:dns";
-import { describe, expect, it } from "vitest";
-import { BlockedAddressError, createGuardedLookup } from "./guarded-lookup";
+import { describe, expect, it, vi } from "vitest";
+import {
+  BlockedAddressError,
+  createGuardedLookup,
+  withMissingCheck,
+} from "./guarded-lookup";
 
 const fakeResolve =
   (table: Record<string, LookupAddress[]>) => async (host: string) => {
@@ -70,5 +74,31 @@ describe("createGuardedLookup", () => {
   it("passes DNS failures through", async () => {
     const { error } = await run("missing.com");
     expect((error as NodeJS.ErrnoException).code).toBe("ENOTFOUND");
+  });
+});
+
+describe("withMissingCheck", () => {
+  // How Vercel's lookup reports a domain that doesn't exist.
+  const busy = async (): Promise<LookupAddress[]> => {
+    throw Object.assign(new Error("busy"), { code: "EBUSY" });
+  };
+  const codeOf = (promise: Promise<unknown>) =>
+    promise.catch((e: NodeJS.ErrnoException) => e.code);
+
+  it("reports a code it can't read as not found when DNS confirms it", async () => {
+    const resolve = withMissingCheck(busy, async () => true);
+    expect(await codeOf(resolve("gone.com"))).toBe("ENOTFOUND");
+  });
+
+  it("passes the code on when DNS doesn't confirm it", async () => {
+    const resolve = withMissingCheck(busy, async () => false);
+    expect(await codeOf(resolve("real.com"))).toBe("EBUSY");
+  });
+
+  it("doesn't ask DNS again about a code it already reads", async () => {
+    const confirm = vi.fn(async () => true);
+    const resolve = withMissingCheck(fakeResolve(table), confirm);
+    expect(await codeOf(resolve("missing.com"))).toBe("ENOTFOUND");
+    expect(confirm).not.toHaveBeenCalled();
   });
 });
