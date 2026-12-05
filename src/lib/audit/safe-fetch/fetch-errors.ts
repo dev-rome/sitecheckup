@@ -41,7 +41,7 @@ const CERT_CODES = new Set([
 ]);
 
 /** The error codes buried in a fetch failure (fetch wraps the real cause). */
-function codesOf(error: unknown): string[] {
+export function errorCodes(error: unknown): string[] {
   const codes: string[] = [];
   let current: unknown = error;
   for (let depth = 0; current && depth < 5; depth++) {
@@ -53,7 +53,7 @@ function codesOf(error: unknown): string[] {
     };
     if (e.code) codes.push(e.code);
     if (e.name) codes.push(e.name);
-    e.errors?.forEach((inner) => codes.push(...codesOf(inner)));
+    e.errors?.forEach((inner) => codes.push(...errorCodes(inner)));
     current = e.cause;
   }
   return codes;
@@ -62,7 +62,7 @@ function codesOf(error: unknown): string[] {
 /** Turns a low-level network failure into an `AuditFetchError`. */
 export function toFetchError(error: unknown): AuditFetchError {
   if (error instanceof AuditFetchError) return error;
-  const codes = codesOf(error);
+  const codes = errorCodes(error);
   const has = (...wanted: string[]) => wanted.some((c) => codes.includes(c));
   if (has("ERR_BLOCKED_ADDRESS")) return new AuditFetchError("not-public");
   if (
