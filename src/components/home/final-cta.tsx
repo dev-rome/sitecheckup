@@ -23,7 +23,7 @@ export function FinalCta() {
         className={`${PAGE_CONTAINER} flex flex-col items-center gap-6 pt-24 pb-20 text-center lg:pt-32 lg:pb-28`}
       >
         <p className="animate-rise text-sm font-semibold tracking-wider text-trust-on-ink uppercase">
-          Free · No sign-up · About 20 seconds
+          Free · No sign-up · Under a minute
         </p>
         <AnimatedHeadline
           as="h2"
