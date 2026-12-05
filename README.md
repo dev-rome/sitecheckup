@@ -2,7 +2,7 @@
 
 A free website audit for local businesses. Paste a site and get a grade, an estimate of the customers it may be losing each month, and the three fixes that matter most, plus an accessibility simulator and a screen-reader view.
 
-> Status: milestones 1–5 done; milestone 6 (connect the UI to the API) is next. See the plan below.
+> Status: milestones 1–6 done; milestone 7 (accessibility simulator and screen-reader view) is next. See the plan below.
 
 ## Stack
 
@@ -34,9 +34,9 @@ Google's checks (speed, colour contrast, SEO) need a free PageSpeed Insights API
 npm run checkup -- yoursite.com --type home-services
 ```
 
-This runs our own checks and Google's PageSpeed test (on a simulated phone) at the same time, the way the app will. It prints the grade, the five category scores and where each comes from, the estimated monthly loss with its working, the top three fixes, and every finding with what it means, how to fix it and the evidence. `--type` picks the business type for the estimate (`home-services`, `barbershop`, `salon`, `restaurant`, `dental`, `retail` or `other`, the default). Google's test can take up to a minute.
+This runs our own checks and Google's PageSpeed test (on a simulated phone) at the same time, the way the site does. It prints the grade, the five category scores and where each comes from, the estimated monthly loss with its working, the top three fixes, and every finding with what it means, how to fix it and the evidence. `--type` picks the business type for the estimate (`home-services`, `barbershop`, `salon`, `restaurant`, `dental`, `retail` or `other`, the default). Google's test can take up to a minute.
 
-The site runs the same audit through `POST /api/audit`. It only accepts requests from SiteCheckup's own pages, checks the address and numbers before anything runs, then streams one JSON line as each part finishes and a last line with the report (or a plain-English error).
+The site runs the same audit through `POST /api/audit`. It only accepts requests from SiteCheckup's own pages, checks the address and numbers before anything runs, then streams one JSON line as each part finishes and a last line with the report (or a plain-English error). The home form sends visitors to `/check`, which runs it, shows each part as it really finishes, then shows the report. Each visitor can run 5 checks every 10 minutes (a Vercel firewall rule); a daily limit comes in milestone 8.
 
 Results are only what the checks could see. Anything they couldn't decide (a page built by scripts, a link that refused our visit, Google's test not running) is listed under **Not checked**, and is never counted as a pass or a fail. A category with too few checks isn't scored, and the grade then rescales the others and says so.
 
@@ -58,7 +58,7 @@ After updating packages, stop `npm run dev`, delete the `.next` folder (`rm -rf 
 - [x] 3. Sample report (fictional demo business)
 - [x] 4. Audit engine, part 1: safe fetching and our own checks
 - [x] 5. Audit engine, part 2: PageSpeed, accessibility, scoring, revenue model
-- [ ] 6. Connect the UI to the API
+- [x] 6. Connect the UI to the API
 - [ ] 7. Accessibility simulator and screen-reader view
 - [ ] 8. Rate limits, PDF, SEO, final Lighthouse pass
 - [ ] 9. Case study, video, portfolio
