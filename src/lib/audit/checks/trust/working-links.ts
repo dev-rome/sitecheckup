@@ -39,6 +39,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
  */
 export const workingLinks: AsyncCheck = {
   id: "working-links",
+  name: "Links work",
   category: "trust",
   source: "our-check",
   async runAsync(page, { checkLink }) {

@@ -3,7 +3,6 @@ import {
   categoryScores,
   type CategoryScore,
 } from "@/lib/audit/category-scores";
-import type { NotChecked } from "@/lib/audit/checks/run-checks";
 import { runGoogleChecks } from "@/lib/audit/checks/run-google-checks";
 import {
   runPageSpeed,
@@ -15,7 +14,13 @@ import type { SafeFetchOptions } from "@/lib/audit/safe-fetch/safe-fetch";
 import { businessTypes } from "@/lib/constants/business-types";
 import { CATEGORY_WEIGHTS } from "@/lib/constants/scoring";
 import { gradeFor, type Grade } from "@/lib/grade";
-import type { CategoryId, Finding, Fix, RevenueEstimate } from "@/lib/report";
+import type {
+  CategoryId,
+  Finding,
+  Fix,
+  NotChecked,
+  RevenueEstimate,
+} from "@/lib/report";
 import { revenueEstimate, type EstimateInputs } from "@/lib/revenue-estimate";
 import { gradeFromCategories } from "@/lib/scoring";
 

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { NotChecked } from "@/lib/audit/checks/run-checks";
-import type { CategoryId, Finding, FindingStatus } from "@/lib/report";
+import type {
+  CategoryId,
+  Finding,
+  FindingStatus,
+  NotChecked,
+} from "@/lib/report";
 import { categoryScores, type ScoreInputs } from "./category-scores";
 
 const finding = (
@@ -18,6 +22,7 @@ const finding = (
 
 const skipped = (id: string, category: CategoryId): NotChecked => ({
   id,
+  name: id,
   category,
   reason: "couldn’t tell",
 });

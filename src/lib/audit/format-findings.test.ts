@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { NotChecked } from "./checks/run-checks";
 import { findingsText } from "./format-findings";
-import type { Finding } from "@/lib/report";
+import type { Finding, NotChecked } from "@/lib/report";
 
 const findings: Finding[] = [
   {
@@ -33,7 +32,12 @@ const findings: Finding[] = [
 ];
 
 const notChecked: NotChecked[] = [
-  { id: "working-links", category: "trust", reason: "no links to check" },
+  {
+    id: "working-links",
+    name: "Links work",
+    category: "trust",
+    reason: "No links to check.",
+  },
 ];
 
 describe("findingsText", () => {
@@ -59,7 +63,7 @@ describe("findingsText", () => {
 
   it("lists what wasn't checked separately, never as a pass or fail", () => {
     expect(text).toContain("Not checked (never counted as a pass or a fail)");
-    expect(text).toContain("  - Trust, working-links: no links to check");
+    expect(text).toContain("  - Trust, Links work: No links to check.");
   });
 
   it("ends with a count of each result", () => {

@@ -9,6 +9,7 @@ const LANGUAGE_TAG = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i;
  */
 export const pageLanguage: Check = {
   id: "page-language",
+  name: "Page language is set",
   category: "accessibility",
   source: "our-check",
   run(page) {

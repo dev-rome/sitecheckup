@@ -7,6 +7,7 @@ const page = testPage("<title>Joe’s Plumbing</title><h1>Hello</h1>");
 
 const check = (id: string, run: Check["run"]): Check => ({
   id,
+  name: `The ${id} check`,
   category: "findability",
   source: "our-check",
   run,
@@ -59,6 +60,7 @@ describe("runChecks", () => {
     expect(notChecked).toEqual([
       {
         id: "hours",
+        name: "The hours check",
         category: "findability",
         reason: "The page is built by scripts we don’t run.",
       },
@@ -81,12 +83,16 @@ describe("runChecks", () => {
       check("vague", () => ({ status: "serious", title: "Something’s wrong" })),
     ]);
     expect(findings).toEqual([]);
-    expect(notChecked[0].id).toBe("vague");
+    expect(notChecked[0]).toMatchObject({
+      id: "vague",
+      name: "The vague check",
+    });
   });
 
   it("runs a network check with the context it's given", async () => {
     const linkCheck: AsyncCheck = {
       id: "links",
+      name: "Links work",
       category: "trust",
       source: "our-check",
       runAsync: async (_, { checkLink }) => {

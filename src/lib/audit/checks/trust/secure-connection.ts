@@ -6,6 +6,7 @@ import type { Check } from "@/lib/audit/checks/check";
  */
 export const secureConnection: Check = {
   id: "secure-connection",
+  name: "Secure connection",
   category: "trust",
   source: "our-check",
   run(page) {

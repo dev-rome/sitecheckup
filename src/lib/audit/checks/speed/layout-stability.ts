@@ -12,6 +12,7 @@ import {
  */
 export const layoutStability: GoogleCheck = {
   id: "layout-stability",
+  name: "Page stays still while loading",
   category: "speed",
   source: "lighthouse",
   fromGoogle(result) {

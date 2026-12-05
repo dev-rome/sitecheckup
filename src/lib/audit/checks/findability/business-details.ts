@@ -27,6 +27,7 @@ function missingFields(item: SchemaItem): string[] {
  */
 export const businessDetails: Check = {
   id: "business-details",
+  name: "Business details for Google",
   category: "findability",
   source: "our-check",
   run(page) {

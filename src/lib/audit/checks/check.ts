@@ -24,6 +24,8 @@ export interface CannotTell {
 export interface Check {
   /** Stable id, e.g. "booking-button". Becomes the finding's id. */
   id: string;
+  /** What it checks, as the report names it, e.g. "Phone number is tap-to-call". */
+  name: string;
   category: CategoryId;
   source: Source;
   run: (page: AuditPage) => CheckOutcome | CannotTell;
@@ -37,6 +39,7 @@ export interface CheckContext {
 /** A check that needs the network (e.g. working links). Runs after the page checks. */
 export interface AsyncCheck {
   id: string;
+  name: string;
   category: CategoryId;
   source: Source;
   runAsync: (
@@ -51,6 +54,7 @@ export interface AsyncCheck {
  */
 export interface GoogleCheck {
   id: string;
+  name: string;
   category: CategoryId;
   source: Source;
   fromGoogle: (result: PageSpeedResult) => CheckOutcome | CannotTell;
