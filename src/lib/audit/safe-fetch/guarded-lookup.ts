@@ -1,16 +1,46 @@
 import { lookup as dnsLookup, type LookupAddress } from "node:dns";
 import type { LookupFunction } from "node:net";
 import { isBlockedAddress } from "@/lib/audit/blocked-addresses";
+import { isConfirmedMissing } from "@/lib/audit/safe-fetch/confirm-missing";
 
 /** Resolves a host name to every address it points at (A and AAAA). */
 export type Resolve = (hostname: string) => Promise<LookupAddress[]>;
 
-export const systemResolve: Resolve = (hostname) =>
+const lookupAll: Resolve = (hostname) =>
   new Promise((resolve, reject) => {
     dnsLookup(hostname, { all: true, verbatim: true }, (error, addresses) =>
       error ? reject(error) : resolve(addresses),
     );
   });
+
+/** Lookup failures `toFetchError` already reads. */
+const READABLE_CODES = new Set(["ENOTFOUND", "EAI_AGAIN", "EAI_NONAME"]);
+
+/**
+ * Wraps a resolver so a lookup failure we can't read becomes ENOTFOUND, but
+ * only when DNS confirms the name doesn't exist. Otherwise the original
+ * error goes on, and the visitor hears "couldn't reach", not a guess.
+ */
+export function withMissingCheck(
+  resolve: Resolve,
+  confirm: (hostname: string) => Promise<boolean> = isConfirmedMissing,
+): Resolve {
+  return async (hostname) => {
+    try {
+      return await resolve(hostname);
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException | null)?.code ?? "";
+      if (!READABLE_CODES.has(code) && (await confirm(hostname))) {
+        throw Object.assign(new Error(`${hostname} doesn't exist`), {
+          code: "ENOTFOUND",
+        });
+      }
+      throw error;
+    }
+  };
+}
+
+export const systemResolve = withMissingCheck(lookupAll);
 
 /** Raised when a name points at an address the audit must not connect to. */
 export class BlockedAddressError extends Error {
