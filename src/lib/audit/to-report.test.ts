@@ -29,6 +29,7 @@ const DATA: SiteReportData = {
   topFixes: [],
   summary: "No problems found in 12 checks.",
   strengths: "Has a booking button.",
+  screenReader: null,
   google: { ran: false, reason: "Google’s checks are busy right now." },
 };
 
