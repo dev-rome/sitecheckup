@@ -1,6 +1,6 @@
 import { toAuditUrl } from "@/lib/audit/audit-url";
 import { isBlockedAddress } from "@/lib/audit/blocked-addresses";
-import { toFetchError } from "@/lib/audit/safe-fetch/fetch-errors";
+import { errorCodes, toFetchError } from "@/lib/audit/safe-fetch/fetch-errors";
 import {
   finishResponse,
   type FetchedPage,
@@ -49,7 +49,13 @@ export async function fetchPage(
       maxBytes: options.maxBytes ?? MAX_PAGE_BYTES,
     });
   } catch (error) {
-    throw toFetchError(error);
+    const failure = toFetchError(error);
+    if (failure.problem === "unreachable") {
+      // So a failure we don't sort yet shows up in the server logs. Only the
+      // codes: never the address or anything else the visitor typed.
+      console.warn("Couldn’t sort a network failure:", errorCodes(error));
+    }
+    throw failure;
   } finally {
     await dispatcher.destroy();
   }

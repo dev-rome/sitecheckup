@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AuditFetchError } from "./fetch-errors";
 import { fetchPage } from "./safe-fetch";
 import { startServer, testOptions } from "./test-server";
@@ -111,7 +111,8 @@ describe("fetchPage: limits and errors", () => {
     expect(calls).toBe(2);
   });
 
-  it("calls a site unreachable only when it drops twice", async () => {
+  it("calls a site unreachable only when it drops twice, and logs why", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     let calls = 0;
     const server = await startServer((req) => {
       calls++;
@@ -122,6 +123,11 @@ describe("fetchPage: limits and errors", () => {
       "unreachable",
     );
     expect(calls).toBe(2);
+    expect(warn).toHaveBeenCalledWith(
+      "Couldn’t sort a network failure:",
+      expect.arrayContaining([expect.any(String)]),
+    );
+    warn.mockRestore();
   });
 
   it("reports a name that doesn't exist", async () => {
