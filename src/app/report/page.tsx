@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { BookingCta } from "@/components/report/booking-cta";
-import { ReportCover } from "@/components/report/report-cover";
-import { ReportSections } from "@/components/report/report-sections";
-import { ScoreGrid } from "@/components/report/score-grid";
-import { TopFixes } from "@/components/report/top-fixes";
-import { WhatsWorking } from "@/components/report/whats-working";
+import { ReportView } from "@/components/report/report-view";
 import { ButtonLink } from "@/components/ui/button-link";
 import { sampleReport } from "@/data/sample-report";
-import { PAGE_CONTAINER } from "@/lib/constants/layout";
 
 export const metadata: Metadata = {
   title: "Sample report",
@@ -18,8 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default function ReportPage() {
-  const report = sampleReport;
-
   return (
     <>
       <SiteHeader>
@@ -29,19 +21,7 @@ export default function ReportPage() {
       </SiteHeader>
 
       <main id="main">
-        <ReportCover {...report} />
-        <div
-          className={`${PAGE_CONTAINER} flex flex-col gap-10 pt-10 pb-20 lg:gap-12 lg:pt-14 lg:pb-28`}
-        >
-          <ScoreGrid categories={report.categories} />
-          <TopFixes fixes={report.topFixes} />
-          <ReportSections
-            findings={report.findings}
-            categories={report.categories}
-          />
-          <WhatsWorking strengths={report.strengths} />
-          <BookingCta />
-        </div>
+        <ReportView report={sampleReport} />
       </main>
 
       <SiteFooter />
