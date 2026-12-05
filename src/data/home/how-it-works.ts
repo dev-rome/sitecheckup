@@ -1,7 +1,7 @@
 /** Copy for the home page's "How it works" section. */
 export const howItWorks = {
   eyebrow: "How it works",
-  title: "From your website to a clear plan in about 20 seconds.",
+  title: "From your website to a clear plan in under a minute.",
   aside: "No sign-up, nothing to install. You paste, we check, you read.",
   steps: [
     {

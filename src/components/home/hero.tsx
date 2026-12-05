@@ -24,7 +24,7 @@ export function Hero() {
             style={delayStyle(0.6)}
           >
             A grade, the customers you may be losing each month, and the three
-            fixes that matter most. In about 20 seconds.
+            fixes that matter most. In under a minute.
           </p>
           <AuditForm />
           <TrustPoints />
