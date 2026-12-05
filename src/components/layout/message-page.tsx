@@ -23,7 +23,8 @@ export function MessagePage({
       <SiteHeader />
       <main
         id="main"
-        className={`${PAGE_CONTAINER} flex flex-1 flex-col justify-center py-16 sm:py-24`}
+        tabIndex={-1}
+        className={`${PAGE_CONTAINER} flex flex-1 flex-col justify-center py-16 outline-none sm:py-24`}
       >
         <div className="flex max-w-xl flex-col gap-4">
           <p className="text-sm font-semibold text-trust">{eyebrow}</p>
