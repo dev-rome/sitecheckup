@@ -9,7 +9,7 @@ import { ReportView } from "@/components/report/report-view";
 import { ButtonLink } from "@/components/ui/button-link";
 import type { AuditEvent } from "@/lib/audit/audit-event";
 import type { AuditStep } from "@/lib/audit/build-report";
-import { runAudit } from "@/lib/audit/read-audit-stream";
+import { runAudit, type AuditRequestBody } from "@/lib/audit/read-audit-stream";
 import { toReport } from "@/lib/audit/to-report";
 import type { Report } from "@/lib/report";
 
@@ -34,29 +34,25 @@ function next(state: CheckState, event: AuditEvent): CheckState {
 }
 
 interface LiveCheckProps {
-  site: string;
-  type?: string;
+  request: AuditRequestBody;
 }
 
 /**
  * Runs one audit and shows its progress, then the report or why it stopped.
  * Leaving the page cancels the request, which stops the audit on the server.
  */
-export function LiveCheck({ site, type }: LiveCheckProps) {
+export function LiveCheck({ request }: LiveCheckProps) {
   const [state, setState] = useState<CheckState>(STARTING);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    void runAudit(
-      { site, type },
-      {
-        signal: controller.signal,
-        onEvent: (event) => setState((current) => next(current, event)),
-      },
-    );
+    void runAudit(request, {
+      signal: controller.signal,
+      onEvent: (event) => setState((current) => next(current, event)),
+    });
     return () => controller.abort();
-  }, [site, type, attempt]);
+  }, [request, attempt]);
 
   // Move focus to the result so screen readers start there, at the top.
   useEffect(() => {
@@ -64,7 +60,7 @@ export function LiveCheck({ site, type }: LiveCheckProps) {
   }, [state.status]);
 
   if (state.status === "running") {
-    return <CheckingView site={site} finished={state.finished} />;
+    return <CheckingView site={request.site} finished={state.finished} />;
   }
 
   if (state.status === "error") {
