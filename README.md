@@ -2,7 +2,7 @@
 
 A free website audit for local businesses. Paste a site and get a grade, an estimate of the customers it may be losing each month, and the three fixes that matter most, plus an accessibility simulator and a screen-reader view.
 
-> Status: milestones 1–6 done; milestone 7 (accessibility simulator and screen-reader view) is next. See the plan below.
+> Status: milestones 1–7 done; milestone 8 (rate limits, PDF, SEO, final Lighthouse pass) is next. See the plan below.
 
 ## Stack
 
@@ -40,6 +40,8 @@ The site runs the same audit through `POST /api/audit`. It only accepts requests
 
 Results are only what the checks could see. Anything they couldn't decide (a page built by scripts, a link that refused our visit, Google's test not running) is listed under **Not checked**, and is never counted as a pass or a fail. A category with too few checks isn't scored, and the grade then rescales the others and says so.
 
+Each report has two more tabs. **See it through their eyes** shows the first screen of the home page on a phone (the screenshot from Google's test, so nothing from the site loads in ours) through red-green and blue-yellow colour blindness, no colour and blurred vision. **Screen-reader view** lists what a screen reader announces as a visitor jumps through the page's headings, landmarks, links, buttons, images and form fields, named by the W3C's HTML mapping rules and worked out from the HTML, with the same problems our checks flag. Without Google's test there's no screenshot, and a page built by scripts has no list; each tab says so.
+
 It runs the TypeScript directly with Node 24+ (no build step): `scripts/register-paths.mts` maps the `@/` imports to `src/`. That's why `tsconfig.json` sets `erasableSyntaxOnly`, which keeps the code to TypeScript that Node can run as is.
 
 ## Workflow
@@ -59,7 +61,7 @@ After updating packages, stop `npm run dev`, delete the `.next` folder (`rm -rf 
 - [x] 4. Audit engine, part 1: safe fetching and our own checks
 - [x] 5. Audit engine, part 2: PageSpeed, accessibility, scoring, revenue model
 - [x] 6. Connect the UI to the API
-- [ ] 7. Accessibility simulator and screen-reader view
+- [x] 7. Accessibility simulator and screen-reader view
 - [ ] 8. Rate limits, PDF, SEO, final Lighthouse pass
 - [ ] 9. Case study, video, portfolio
 

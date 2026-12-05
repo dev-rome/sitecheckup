@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { simulator } from "@/data/home/simulator";
 import { delayStyle } from "@/lib/motion";
 
-/** A teaser of the accessibility simulator (the full one ships in milestone 7). */
+/** A teaser of the accessibility simulator, on Joe's made-up site. Reports show the visitor's own. */
 export function SimulatorTeaser() {
   const { eyebrow, title, intro, views } = simulator;
 
