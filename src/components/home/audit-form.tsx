@@ -7,8 +7,8 @@ import { delayStyle } from "@/lib/motion";
 /**
  * The hero's search-style audit form. One pill (website + button) from `sm`;
  * stacked field and button on phones. Business type is a real <select> styled
- * as inline text. `next/form` gives client-side navigation while this stays a
- * Server Component; milestone 6 wires it to the API with Zod validation.
+ * as inline text. `next/form` gives client-side navigation to `/check`, which
+ * reads these fields from the address, while this stays a Server Component.
  */
 export function AuditForm() {
   return (
