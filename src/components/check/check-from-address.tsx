@@ -1,20 +1,30 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 import { LiveCheck } from "@/components/check/live-check";
 import { MessagePage } from "@/components/layout/message-page";
 import { ButtonLink } from "@/components/ui/button-link";
+import { amountFrom } from "@/lib/amount";
 
 /**
- * Reads the site and business type the home form put in the address. A new
- * address starts a new check (the key resets it).
+ * Reads what the home form put in the address: the site, business type and
+ * the optional estimate numbers. A new address starts a new check (the key
+ * resets it).
  */
 export function CheckFromAddress() {
   const params = useSearchParams();
-  const site = params.get("url")?.trim();
-  const type = params.get("type") ?? undefined;
+  const request = useMemo(
+    () => ({
+      site: params.get("url")?.trim() ?? "",
+      type: params.get("type") ?? undefined,
+      visitors: amountFrom(params.get("visitors")),
+      value: amountFrom(params.get("value")),
+    }),
+    [params],
+  );
 
-  if (!site) {
+  if (!request.site) {
     return (
       <MessagePage
         eyebrow="No website yet"
@@ -31,5 +41,5 @@ export function CheckFromAddress() {
     );
   }
 
-  return <LiveCheck key={`${site}|${type}`} site={site} type={type} />;
+  return <LiveCheck key={params.toString()} request={request} />;
 }

@@ -66,9 +66,12 @@ export async function errorMessageFor(response: Response): Promise<string> {
   return GENERIC_ERROR;
 }
 
+/** What the check page sends. Numbers it couldn't read go as typed (see `amountFrom`). */
 export interface AuditRequestBody {
   site: string;
   type?: string;
+  visitors?: number | string;
+  value?: number | string;
 }
 
 interface RunOptions {
