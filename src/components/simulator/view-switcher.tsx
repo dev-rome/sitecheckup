@@ -16,6 +16,10 @@ interface ViewSwitcherProps {
   address: string;
   /** Cycle through the views once on first sight. Off where the visitor chooses. */
   autoplay?: boolean;
+  /** What the picture is, for screen readers (see `ViewFrame`). */
+  label?: string;
+  /** A tall phone screenshot: a narrower frame, wider options. */
+  phone?: boolean;
 }
 
 /**
@@ -28,6 +32,8 @@ export function ViewSwitcher({
   site,
   address,
   autoplay: autoplayOnSight = true,
+  label,
+  phone = false,
 }: ViewSwitcherProps) {
   const { ref, seen } = useInView<HTMLDivElement>();
   const [activeId, setActiveId] = useState(views[0].id);
@@ -64,8 +70,19 @@ export function ViewSwitcher({
         activeId={activeId}
         site={site}
         address={address}
+        label={label}
+        className={
+          phone
+            ? "w-full max-w-sm justify-self-center lg:col-span-5"
+            : "lg:col-span-7"
+        }
       />
-      <ViewOptions views={views} activeId={activeId} onChoose={choose} />
+      <ViewOptions
+        views={views}
+        activeId={activeId}
+        onChoose={choose}
+        className={phone ? "lg:col-span-7" : "lg:col-span-5"}
+      />
     </div>
   );
 }

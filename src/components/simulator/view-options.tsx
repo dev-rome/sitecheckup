@@ -5,15 +5,22 @@ interface ViewOptionsProps {
   views: VisionView[];
   activeId: string;
   onChoose: (id: string) => void;
+  /** Grid placement. */
+  className: string;
 }
 
 /** Toggle buttons (aria-pressed), one per view, each with what that visitor notices. */
-export function ViewOptions({ views, activeId, onChoose }: ViewOptionsProps) {
+export function ViewOptions({
+  views,
+  activeId,
+  onChoose,
+  className,
+}: ViewOptionsProps) {
   return (
     <div
       role="group"
       aria-label="Choose a view"
-      className="flex flex-col gap-2.5 lg:col-span-5"
+      className={`flex flex-col gap-2.5 ${className}`}
     >
       {views.map((view, i) => {
         const on = view.id === activeId;

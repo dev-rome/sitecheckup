@@ -8,15 +8,26 @@ interface ViewFrameProps {
   site: ReactNode;
   /** Shown in the frame's address bar. */
   address: string;
+  /** What the picture is, for screen readers. Without it the picture is decorative. */
+  label?: string;
+  /** Grid placement and width. */
+  className: string;
 }
 
 /** A browser window with the page stacked once per view; the active one fades in. */
-export function ViewFrame({ views, activeId, site, address }: ViewFrameProps) {
+export function ViewFrame({
+  views,
+  activeId,
+  site,
+  address,
+  label,
+  className,
+}: ViewFrameProps) {
   const active = views.find((v) => v.id === activeId) ?? views[0];
 
   return (
     <div
-      className="min-w-0 animate-rise overflow-hidden rounded-2xl border border-line shadow-2xl shadow-ink/10 lg:col-span-7"
+      className={`min-w-0 animate-rise overflow-hidden rounded-2xl border border-line shadow-2xl shadow-ink/10 ${className}`}
       style={delayStyle(0.2)}
     >
       <div className="flex items-center gap-3 bg-line-soft px-3.5 py-2.5">
@@ -32,10 +43,16 @@ export function ViewFrame({ views, activeId, site, address }: ViewFrameProps) {
           {active.label}
         </span>
       </div>
-      <div aria-hidden="true" className="grid">
+      <div
+        {...(label
+          ? { role: "img", "aria-label": `${label}, shown as: ${active.label}` }
+          : { "aria-hidden": true })}
+        className="grid"
+      >
         {views.map((view) => (
           <div
             key={view.id}
+            aria-hidden="true"
             className={`col-start-1 row-start-1 transition-opacity duration-500 ease-soft ${view.id === activeId ? "opacity-100" : "opacity-0"}`}
             style={{ filter: view.filter }}
           >
