@@ -44,6 +44,19 @@ describe("readPageSpeedResult", () => {
     });
   });
 
+  it("has no screenshot when Google sent none", () => {
+    expect(result.screenshot).toBeNull();
+  });
+
+  it("keeps the phone screenshot Google sent", () => {
+    const data = "data:image/jpeg;base64,/9j/4AAQ";
+    const withShot = lighthouse();
+    Object.assign(withShot.lighthouseResult.audits, {
+      "final-screenshot": { details: { type: "screenshot", data } },
+    });
+    expect(readPageSpeedResult(withShot).screenshot).toBe(data);
+  });
+
   it("keeps each audit's score, value and evidence", () => {
     expect(result.audits["largest-contentful-paint"]).toEqual({
       id: "largest-contentful-paint",

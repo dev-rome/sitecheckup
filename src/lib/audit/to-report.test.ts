@@ -80,8 +80,21 @@ describe("toReport", () => {
   it("leaves googleSkipped out when Google's test ran", () => {
     const report = toReport({
       ...DATA,
-      google: { ran: true, lighthouseVersion: "13.6.0" },
+      google: { ran: true, lighthouseVersion: "13.6.0", screenshot: null },
     });
     expect(report.googleSkipped).toBeUndefined();
+  });
+
+  it("has no screenshot when Google's test didn't run", () => {
+    expect(toReport(DATA).screenshot).toBeNull();
+  });
+
+  it("passes on Google's screenshot when the test ran", () => {
+    const screenshot = "data:image/jpeg;base64,AAAA";
+    const report = toReport({
+      ...DATA,
+      google: { ran: true, lighthouseVersion: "13.6.0", screenshot },
+    });
+    expect(report.screenshot).toBe(screenshot);
   });
 });

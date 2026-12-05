@@ -80,4 +80,9 @@ export interface Report {
   findings: Finding[];
   notChecked: NotChecked[];
   strengths: string;
+  /**
+   * The page's first screen on a phone, from Google's test, for the simulator.
+   * Null when Google's test didn't run or sent none, and for the sample.
+   */
+  screenshot: string | null;
 }

@@ -67,7 +67,11 @@ describe("buildReport", () => {
     expect(report.revenue).toMatchObject({ visitorsPerMonth: 400 });
     expect(report.businessType).toBe("Home services");
     expect(report.summary).toMatch(/Start with:|No problems found/);
-    expect(report.google).toEqual({ ran: true, lighthouseVersion: "13.6.0" });
+    expect(report.google).toEqual({
+      ran: true,
+      lighthouseVersion: "13.6.0",
+      screenshot: null,
+    });
   });
 
   it("goes ahead without Google, saying why, when Google's test fails", async () => {

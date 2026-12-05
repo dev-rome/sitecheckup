@@ -46,7 +46,8 @@ export interface SiteReport {
   summary: string;
   strengths: string;
   google:
-    { ran: true; lighthouseVersion: string } | { ran: false; reason: string };
+    | { ran: true; lighthouseVersion: string; screenshot: string | null }
+    | { ran: false; reason: string };
 }
 
 type Estimate = Omit<EstimateInputs, "score">;
@@ -146,7 +147,11 @@ export async function buildReport(
     summary: summaryLine(findings),
     strengths: strengths(findings),
     google: google.ok
-      ? { ran: true, lighthouseVersion: google.result.lighthouseVersion }
+      ? {
+          ran: true,
+          lighthouseVersion: google.result.lighthouseVersion,
+          screenshot: google.result.screenshot,
+        }
       : { ran: false, reason: google.reason },
   };
 }
