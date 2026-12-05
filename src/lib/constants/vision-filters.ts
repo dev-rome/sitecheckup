@@ -1,6 +1,6 @@
 /**
  * Colour-blindness simulation matrices for SVG <feColorMatrix>, from the
- * approved design concept. Reused by the full simulator in milestone 7.
+ * approved design concept. Used by the home teaser and the report's simulator.
  */
 export const VISION_FILTERS = {
   protanopia: "0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0",
