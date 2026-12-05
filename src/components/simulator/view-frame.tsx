@@ -1,15 +1,17 @@
 import type { ReactNode } from "react";
-import type { VisionView } from "@/data/home/simulator";
+import type { VisionView } from "@/data/vision-views";
 import { delayStyle } from "@/lib/motion";
 
 interface ViewFrameProps {
   views: VisionView[];
   activeId: string;
   site: ReactNode;
+  /** Shown in the frame's address bar. */
+  address: string;
 }
 
 /** A browser window with the page stacked once per view; the active one fades in. */
-export function ViewFrame({ views, activeId, site }: ViewFrameProps) {
+export function ViewFrame({ views, activeId, site, address }: ViewFrameProps) {
   const active = views.find((v) => v.id === activeId) ?? views[0];
 
   return (
@@ -24,7 +26,7 @@ export function ViewFrame({ views, activeId, site }: ViewFrameProps) {
           <span className="size-2.5 rounded-full bg-line-strong" />
         </span>
         <span className="min-w-0 flex-1 truncate rounded-md bg-white px-2.5 py-1 text-xs text-muted">
-          joesplumbing.example
+          {address}
         </span>
         <span className="flex-none text-xs font-semibold text-trust">
           {active.label}

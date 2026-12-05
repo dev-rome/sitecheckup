@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { ViewFrame } from "@/components/home/simulator/view-frame";
-import { ViewOptions } from "@/components/home/simulator/view-options";
-import type { VisionView } from "@/data/home/simulator";
+import { ViewFrame } from "@/components/simulator/view-frame";
+import { ViewOptions } from "@/components/simulator/view-options";
+import type { VisionView } from "@/data/vision-views";
 import { useInView } from "@/lib/hooks/use-in-view";
 
 const AUTO_STEP_MS = 1300;
@@ -12,16 +12,26 @@ interface ViewSwitcherProps {
   views: VisionView[];
   /** The page to show through each view (server-rendered, stacked once per view). */
   site: ReactNode;
+  /** Shown in the frame's address bar. */
+  address: string;
+  /** Cycle through the views once on first sight. Off where the visitor chooses. */
+  autoplay?: boolean;
 }
 
 /**
- * Owns which view is showing. Once in view it cycles through each view a single
- * time, then waits; any click stops the cycle. No auto-cycle for reduced motion.
+ * Owns which view is showing. With `autoplay`, once in view it cycles through
+ * each view a single time, then waits; any click stops the cycle. No
+ * auto-cycle for reduced motion.
  */
-export function ViewSwitcher({ views, site }: ViewSwitcherProps) {
+export function ViewSwitcher({
+  views,
+  site,
+  address,
+  autoplay: autoplayOnSight = true,
+}: ViewSwitcherProps) {
   const { ref, seen } = useInView<HTMLDivElement>();
   const [activeId, setActiveId] = useState(views[0].id);
-  const [autoplay, setAutoplay] = useState(true);
+  const [autoplay, setAutoplay] = useState(autoplayOnSight);
 
   useEffect(() => {
     if (!seen || !autoplay) return;
@@ -49,7 +59,12 @@ export function ViewSwitcher({ views, site }: ViewSwitcherProps) {
       ref={ref}
       className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"
     >
-      <ViewFrame views={views} activeId={activeId} site={site} />
+      <ViewFrame
+        views={views}
+        activeId={activeId}
+        site={site}
+        address={address}
+      />
       <ViewOptions views={views} activeId={activeId} onChoose={choose} />
     </div>
   );

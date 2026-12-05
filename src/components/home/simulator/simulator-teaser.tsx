@@ -1,6 +1,6 @@
 import { JoesSiteMock } from "@/components/home/simulator/joes-site-mock";
-import { ViewSwitcher } from "@/components/home/simulator/view-switcher";
-import { VisionFilterDefs } from "@/components/home/simulator/vision-filter-defs";
+import { ViewSwitcher } from "@/components/simulator/view-switcher";
+import { VisionFilterDefs } from "@/components/simulator/vision-filter-defs";
 import { InView } from "@/components/ui/in-view";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -28,7 +28,11 @@ export function SimulatorTeaser() {
           </p>
         </div>
         <VisionFilterDefs />
-        <ViewSwitcher views={views} site={<JoesSiteMock />} />
+        <ViewSwitcher
+          views={views}
+          site={<JoesSiteMock />}
+          address="joesplumbing.example"
+        />
       </InView>
     </Section>
   );

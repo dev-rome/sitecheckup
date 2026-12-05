@@ -1,4 +1,4 @@
-import type { VisionView } from "@/data/home/simulator";
+import type { VisionView } from "@/data/vision-views";
 import { delayStyle } from "@/lib/motion";
 
 interface ViewOptionsProps {
