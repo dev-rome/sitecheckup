@@ -25,12 +25,13 @@ if (score === null || revenue === null) {
   throw new Error("The sample report scores all five categories.");
 }
 
-export const sampleReport: Report = {
+export const sampleReport = {
   sample: true,
   site: "joesplumbing.example",
   businessType: "Home services",
   checkedOn: "2026-11-28",
   score,
+  leftOut: [],
   summary:
     "Customers can find you, but the site is slow on phones and gives them no easy way to book.",
   revenue,
@@ -52,4 +53,4 @@ export const sampleReport: Report = {
   findings: sampleFindings,
   strengths:
     "Your site has a clear title and description on Google, and it loads over a secure connection.",
-};
+} satisfies Report;

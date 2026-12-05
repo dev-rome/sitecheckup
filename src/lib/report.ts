@@ -9,8 +9,11 @@ export type Source = "lighthouse" | "our-check" | "both";
 export interface Category {
   id: CategoryId;
   name: string;
-  score: number;
+  /** 0–100, or null when too few of its checks could run. */
+  score: number | null;
   source: Source;
+  /** Why it wasn't scored, or what its score is based on when that differs. */
+  note?: string;
 }
 
 export type FindingStatus = "serious" | "warning" | "passed";
@@ -53,9 +56,15 @@ export interface Report {
   businessType: string;
   /** ISO date (YYYY-MM-DD). */
   checkedOn: string;
-  score: number;
+  /** 0–100, or null when too few categories could be scored to grade fairly. */
+  score: number | null;
+  /** Categories left out of the grade because they couldn't be scored. */
+  leftOut: CategoryId[];
+  /** Why Google's test didn't run, when it didn't. */
+  googleSkipped?: string;
   summary: string;
-  revenue: RevenueEstimate;
+  /** Null when there's no grade: we don't estimate without one. */
+  revenue: RevenueEstimate | null;
   categories: Category[];
   topFixes: Fix[];
   findings: Finding[];

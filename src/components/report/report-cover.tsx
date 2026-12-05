@@ -3,6 +3,7 @@ import { GradeRing } from "@/components/report/grade-ring";
 import { DomainName } from "@/components/ui/domain-name";
 import { PAGE_CONTAINER } from "@/lib/constants/layout";
 import { formatDate } from "@/lib/format";
+import { gradeNote } from "@/lib/grade-note";
 import { delayStyle } from "@/lib/motion";
 import type { Report } from "@/lib/report";
 
@@ -13,6 +14,7 @@ type ReportCoverProps = Pick<
   | "businessType"
   | "checkedOn"
   | "score"
+  | "leftOut"
   | "summary"
   | "revenue"
 >;
@@ -28,9 +30,12 @@ export function ReportCover({
   businessType,
   checkedOn,
   score,
+  leftOut,
   summary,
   revenue,
 }: ReportCoverProps) {
+  const note = gradeNote(score, leftOut);
+
   return (
     <section aria-label="Report summary" className="bg-ink text-white">
       <div
@@ -49,7 +54,7 @@ export function ReportCover({
             <GradeRing score={score} size="large" tone="ink" />
             <div className="flex min-w-0 flex-col gap-2">
               <p className="text-sm text-line-strong">Report for</p>
-              <h1 className="font-display text-3xl leading-tight font-bold sm:text-4xl">
+              <h1 className="font-display text-3xl leading-tight font-bold wrap-break-word sm:text-4xl">
                 <DomainName domain={site} />
               </h1>
               <p className="text-line-strong">
@@ -58,6 +63,7 @@ export function ReportCover({
               <p className="max-w-lg text-lg leading-relaxed text-line-soft">
                 {summary}
               </p>
+              {note && <p className="max-w-lg text-line-strong">{note}</p>}
             </div>
           </div>
           <CoverRevenue revenue={revenue} />
