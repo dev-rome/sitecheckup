@@ -1,4 +1,5 @@
 import { sampleFindings } from "@/data/sample-findings";
+import { sampleScreenReader } from "@/data/sample-screen-reader";
 import type { Category, Report } from "@/lib/report";
 import { revenueEstimate } from "@/lib/revenue-estimate";
 import { gradeFromCategories } from "@/lib/scoring";
@@ -34,8 +35,7 @@ export const sampleReport = {
   leftOut: [],
   // Joe's site is a mock-up drawn in the page, not a screenshot.
   screenshot: null,
-  // Joe's list comes with the screen-reader tab.
-  screenReader: null,
+  screenReader: sampleScreenReader,
   summary:
     "Customers can find you, but the site is slow on phones and gives them no easy way to book.",
   revenue,

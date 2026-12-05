@@ -1,7 +1,7 @@
-import { ComingSoon } from "@/components/report/coming-soon";
 import { FindingsPanel } from "@/components/report/findings-panel";
 import { ReportHeading } from "@/components/report/report-heading";
 import { ReportTabs } from "@/components/report/report-tabs";
+import { ScreenReaderPanel } from "@/components/report/screen-reader-panel";
 import { SimulatorPanel } from "@/components/report/simulator-panel";
 import { InView } from "@/components/ui/in-view";
 import { countFindings } from "@/lib/findings";
@@ -16,6 +16,7 @@ type ReportSectionsProps = Pick<
   | "site"
   | "screenshot"
   | "googleSkipped"
+  | "screenReader"
 >;
 
 /**
@@ -26,6 +27,7 @@ export function ReportSections({
   findings,
   categories,
   notChecked,
+  screenReader,
   ...simulator
 }: ReportSectionsProps) {
   const tabs = [
@@ -48,12 +50,7 @@ export function ReportSections({
     {
       id: "screen-reader",
       label: "Screen-reader view",
-      content: (
-        <ComingSoon>
-          Hear your home page the way a blind visitor’s screen reader reads it,
-          with problems flagged.
-        </ComingSoon>
-      ),
+      content: <ScreenReaderPanel screenReader={screenReader} />,
     },
   ];
 
