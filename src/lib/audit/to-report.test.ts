@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { SiteReportData } from "./audit-stream";
+import type { SiteReportData } from "./audit-event";
 import { toReport } from "./to-report";
 
 const DATA: SiteReportData = {

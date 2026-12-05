@@ -5,7 +5,8 @@ import {
   readJsonBody,
   type AuditRequest,
 } from "@/lib/audit/audit-request";
-import { auditStream, type AuditEvent } from "@/lib/audit/audit-stream";
+import type { AuditEvent } from "@/lib/audit/audit-event";
+import { auditStream } from "@/lib/audit/audit-stream";
 import { AuditUrlError } from "@/lib/audit/audit-url";
 import { buildReport } from "@/lib/audit/build-report";
 
