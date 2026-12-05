@@ -29,6 +29,7 @@ export function ReportView({ report }: { report: Report }) {
           site={report.site}
           screenshot={report.screenshot}
           googleSkipped={report.googleSkipped}
+          screenReader={report.screenReader}
         />
         <WhatsWorking strengths={report.strengths} />
         <BookingCta />
