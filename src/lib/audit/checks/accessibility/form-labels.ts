@@ -60,6 +60,7 @@ function fieldName(field: Selection): string {
 
 export const formLabels: Check = {
   id: "form-labels",
+  name: "Form fields are labelled",
   category: "accessibility",
   source: "our-check",
   run(page) {

@@ -1,8 +1,13 @@
 import { allChecks } from "@/lib/audit/checks";
-import type { NotChecked } from "@/lib/audit/checks/run-checks";
 import type { PageSpeedCategory } from "@/lib/audit/pagespeed/read-result";
 import { CATEGORY_WEIGHTS } from "@/lib/constants/scoring";
-import type { CategoryId, Finding, FindingStatus, Source } from "@/lib/report";
+import type {
+  CategoryId,
+  Finding,
+  FindingStatus,
+  NotChecked,
+  Source,
+} from "@/lib/report";
 
 /** What each result is worth in a category's average. */
 export const POINTS: Record<FindingStatus, number> = {

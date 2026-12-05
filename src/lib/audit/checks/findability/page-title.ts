@@ -10,6 +10,7 @@ const GENERIC =
 /** Is there a clear page title, the blue link people see on Google? */
 export const pageTitle: Check = {
   id: "page-title",
+  name: "Page title",
   category: "findability",
   source: "our-check",
   run(page) {

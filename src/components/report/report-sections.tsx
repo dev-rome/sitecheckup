@@ -6,18 +6,31 @@ import { InView } from "@/components/ui/in-view";
 import { countFindings } from "@/lib/findings";
 import type { Report } from "@/lib/report";
 
-type ReportSectionsProps = Pick<Report, "findings" | "categories">;
+type ReportSectionsProps = Pick<
+  Report,
+  "findings" | "categories" | "notChecked"
+>;
 
 /**
  * The tabbed part of the report. A Server Component: it builds the panels and
  * hands them to the client-side tabs as rendered output.
  */
-export function ReportSections({ findings, categories }: ReportSectionsProps) {
+export function ReportSections({
+  findings,
+  categories,
+  notChecked,
+}: ReportSectionsProps) {
   const tabs = [
     {
       id: "findings",
       label: `All findings (${countFindings(findings).all})`,
-      content: <FindingsPanel findings={findings} categories={categories} />,
+      content: (
+        <FindingsPanel
+          findings={findings}
+          categories={categories}
+          notChecked={notChecked}
+        />
+      ),
     },
     {
       id: "simulator",

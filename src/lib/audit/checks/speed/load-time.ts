@@ -14,6 +14,7 @@ const ON_GOOGLES_TEST = "on Google’s simulated phone test";
  */
 export const loadTime: GoogleCheck = {
   id: "load-time",
+  name: "Loads quickly on phones",
   category: "speed",
   source: "lighthouse",
   fromGoogle(result) {

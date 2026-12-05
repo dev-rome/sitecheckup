@@ -58,6 +58,7 @@ const decided = (audit: LighthouseAudit | undefined) =>
  */
 export const googleSeo: GoogleCheck = {
   id: "google-seo",
+  name: "Google can list the page",
   category: "findability",
   source: "lighthouse",
   fromGoogle(result) {

@@ -34,6 +34,7 @@ function example(item: unknown): string | null {
  */
 export const colourContrast: GoogleCheck = {
   id: "colour-contrast",
+  name: "Text stands out from its background",
   category: "accessibility",
   source: "lighthouse",
   fromGoogle(result) {

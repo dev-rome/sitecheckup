@@ -44,6 +44,7 @@ function hostOf(href: string | undefined): string {
  */
 export const bookingButton: Check = {
   id: "booking-button",
+  name: "Booking or quote button",
   category: "booking",
   source: "our-check",
   run(page) {

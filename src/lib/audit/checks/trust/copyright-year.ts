@@ -11,6 +11,7 @@ const COPYRIGHT =
  */
 export const copyrightYear: Check = {
   id: "copyright-year",
+  name: "Copyright year is current",
   category: "trust",
   source: "our-check",
   run(page) {

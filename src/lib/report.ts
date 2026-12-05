@@ -1,4 +1,4 @@
-/** Shape of the report the UI reads. The sample report fills it today; real audits will too (milestone 6). */
+/** Shape of the report the UI reads, from the sample or a real audit (`toReport`). */
 
 export type CategoryId =
   "speed" | "booking" | "accessibility" | "findability" | "trust";
@@ -30,6 +30,16 @@ export interface Finding {
   /** Technical detail, hidden behind "Show details". */
   details?: string;
   source: Source;
+}
+
+/** A check with no result, and why. Never counted as a pass or a fail. */
+export interface NotChecked {
+  /** The check's id, e.g. "tap-to-call". */
+  id: string;
+  /** The check's name, e.g. "Phone number is tap-to-call". */
+  name: string;
+  category: CategoryId;
+  reason: string;
 }
 
 export interface Fix {
@@ -68,5 +78,6 @@ export interface Report {
   categories: Category[];
   topFixes: Fix[];
   findings: Finding[];
+  notChecked: NotChecked[];
   strengths: string;
 }

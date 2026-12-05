@@ -51,6 +51,7 @@ export const sampleReport = {
     },
   ],
   findings: sampleFindings,
+  notChecked: [],
   strengths:
     "Your site has a clear title and description on Google, and it loads over a secure connection.",
 } satisfies Report;

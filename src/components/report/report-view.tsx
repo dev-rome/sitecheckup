@@ -24,6 +24,7 @@ export function ReportView({ report }: { report: Report }) {
         <ReportSections
           findings={report.findings}
           categories={report.categories}
+          notChecked={report.notChecked}
         />
         <WhatsWorking strengths={report.strengths} />
         <BookingCta />

@@ -14,6 +14,7 @@ function levelOf(tag: string, ariaLevel: string | undefined): number {
  */
 export const headingOrder: Check = {
   id: "heading-order",
+  name: "Headings are in order",
   category: "accessibility",
   source: "our-check",
   run(page) {

@@ -20,6 +20,7 @@ const ALWAYS_OR_BOOKED =
  */
 export const openingHours: Check = {
   id: "opening-hours",
+  name: "Opening hours shown",
   category: "trust",
   source: "our-check",
   run(page) {

@@ -18,7 +18,14 @@ const DATA: SiteReportData = {
   ],
   revenue: null,
   findings: [],
-  notChecked: [],
+  notChecked: [
+    {
+      id: "load-time",
+      name: "Loads quickly on phones",
+      category: "speed",
+      reason: "Google’s checks are busy right now.",
+    },
+  ],
   topFixes: [],
   summary: "No problems found in 12 checks.",
   strengths: "Has a booking button.",
@@ -54,6 +61,7 @@ describe("toReport", () => {
     expect(report.leftOut).toEqual(["speed"]);
     expect(report.revenue).toBeNull();
     expect(report.googleSkipped).toBe("Google’s checks are busy right now.");
+    expect(report.notChecked).toEqual(DATA.notChecked);
     expect(report.categories[0]).toMatchObject({
       score: null,
       note: "Google’s speed test gave no result.",

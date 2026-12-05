@@ -6,6 +6,7 @@ const MAX_DESCRIPTION = 160;
 /** Is there a description, the grey text under the link on Google? */
 export const pageDescription: Check = {
   id: "page-description",
+  name: "Search description",
   category: "findability",
   source: "our-check",
   run(page) {

@@ -17,6 +17,7 @@ function imageName(img: Selection): string {
  */
 export const imageAlt: Check = {
   id: "image-alt",
+  name: "Images are described",
   category: "accessibility",
   source: "our-check",
   run(page) {

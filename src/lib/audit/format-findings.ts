@@ -1,6 +1,5 @@
-import type { NotChecked } from "@/lib/audit/checks/run-checks";
 import { CATEGORY_NAMES, FINDING_STATUS_LABELS } from "@/lib/constants/labels";
-import type { Finding, FindingStatus } from "@/lib/report";
+import type { Finding, FindingStatus, NotChecked } from "@/lib/report";
 
 /** A mark per status, always next to its word, so meaning never relies on the mark. */
 const MARKS: Record<FindingStatus, string> = {
@@ -27,7 +26,7 @@ function notCheckedLines(items: NotChecked[]): string[] {
     "Not checked (never counted as a pass or a fail)",
     ...items.map(
       (item) =>
-        `  - ${CATEGORY_NAMES[item.category]}, ${item.id}: ${item.reason}`,
+        `  - ${CATEGORY_NAMES[item.category]}, ${item.name}: ${item.reason}`,
     ),
   ];
 }

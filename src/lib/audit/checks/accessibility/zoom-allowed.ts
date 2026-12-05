@@ -11,6 +11,7 @@ const MIN_ZOOM = 2;
  */
 export const zoomAllowed: Check = {
   id: "zoom-allowed",
+  name: "Visitors can zoom in",
   category: "accessibility",
   source: "our-check",
   run(page) {

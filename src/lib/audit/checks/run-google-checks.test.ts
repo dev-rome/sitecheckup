@@ -40,6 +40,7 @@ describe("runGoogleChecks", () => {
     expect(run.notChecked).toHaveLength(googleChecks.length);
     expect(run.notChecked[0]).toEqual({
       id: "load-time",
+      name: "Loads quickly on phones",
       category: "speed",
       reason: "Google’s checks are busy right now (daily limit reached).",
     });
@@ -54,6 +55,7 @@ describe("runGoogleChecks", () => {
   it("survives a check that throws", () => {
     const broken: GoogleCheck = {
       id: "broken",
+      name: "Broken check",
       category: "speed",
       source: "lighthouse",
       fromGoogle: () => {
@@ -63,6 +65,7 @@ describe("runGoogleChecks", () => {
     expect(runGoogleChecks(ok(), [broken]).notChecked).toEqual([
       {
         id: "broken",
+        name: "Broken check",
         category: "speed",
         reason: "This check ran into an error, so it has no result.",
       },

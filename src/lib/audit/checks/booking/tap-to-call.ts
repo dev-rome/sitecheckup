@@ -8,6 +8,7 @@ import { findPhoneNumbers, phoneKey } from "@/lib/audit/page/phone-numbers";
  */
 export const tapToCall: Check = {
   id: "tap-to-call",
+  name: "Phone number is tap-to-call",
   category: "booking",
   source: "our-check",
   run(page) {

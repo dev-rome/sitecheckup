@@ -3,20 +3,27 @@
 import { useState } from "react";
 import { FindingFilters } from "@/components/report/finding-filters";
 import { FindingGroup } from "@/components/report/finding-group";
+import { NotCheckedGroup } from "@/components/report/not-checked-group";
 import {
   countFindings,
   groupFindings,
+  showNotChecked,
   type FindingFilter,
 } from "@/lib/findings";
-import type { Category, Finding } from "@/lib/report";
+import type { Category, Finding, NotChecked } from "@/lib/report";
 
 interface FindingsPanelProps {
   findings: Finding[];
   categories: Category[];
+  notChecked: NotChecked[];
 }
 
 /** Owns the filter state; grouping and counting live in tested helpers in lib/findings. */
-export function FindingsPanel({ findings, categories }: FindingsPanelProps) {
+export function FindingsPanel({
+  findings,
+  categories,
+  notChecked,
+}: FindingsPanelProps) {
   const [filter, setFilter] = useState<FindingFilter>("all");
   const groups = groupFindings(findings, categories, filter);
 
@@ -30,6 +37,9 @@ export function FindingsPanel({ findings, categories }: FindingsPanelProps) {
       {groups.map((group) => (
         <FindingGroup key={group.category.id} {...group} />
       ))}
+      {showNotChecked(notChecked, filter) && (
+        <NotCheckedGroup items={notChecked} />
+      )}
     </div>
   );
 }

@@ -33,6 +33,7 @@ export function toReport(data: SiteReportData): Report {
     })),
     topFixes: data.topFixes,
     findings: data.findings,
+    notChecked: data.notChecked,
     strengths: data.strengths,
   };
 }

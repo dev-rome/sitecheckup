@@ -12,6 +12,7 @@ const RECOMMENDED =
  */
 export const worksOnPhones: Check = {
   id: "works-on-phones",
+  name: "Fits phone screens",
   category: "booking",
   source: "our-check",
   run(page) {

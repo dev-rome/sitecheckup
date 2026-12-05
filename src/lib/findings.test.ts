@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { countFindings, groupFindings } from "./findings";
-import type { Category, Finding } from "./report";
+import { countFindings, groupFindings, showNotChecked } from "./findings";
+import type { Category, Finding, NotChecked } from "./report";
 
 const categories: Category[] = [
   { id: "speed", name: "Speed", score: 41, source: "lighthouse" },
@@ -63,5 +63,26 @@ describe("groupFindings", () => {
       "booking-pass",
       "trust-pass",
     ]);
+  });
+});
+
+describe("showNotChecked", () => {
+  const skipped: NotChecked[] = [
+    {
+      id: "tap-to-call",
+      name: "Phone number is tap-to-call",
+      category: "booking",
+      reason: "We didn’t see a phone number on the home page.",
+    },
+  ];
+
+  it("shows what wasn't checked under All only", () => {
+    expect(showNotChecked(skipped, "all")).toBe(true);
+    expect(showNotChecked(skipped, "problems")).toBe(false);
+    expect(showNotChecked(skipped, "passed")).toBe(false);
+  });
+
+  it("shows nothing when everything was checked", () => {
+    expect(showNotChecked([], "all")).toBe(false);
   });
 });

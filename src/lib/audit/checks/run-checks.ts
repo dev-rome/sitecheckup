@@ -5,13 +5,7 @@ import type {
   CheckOutcome,
 } from "@/lib/audit/checks/check";
 import type { AuditPage } from "@/lib/audit/page/audit-page";
-import type { CategoryId, Finding } from "@/lib/report";
-
-export interface NotChecked {
-  id: string;
-  category: CategoryId;
-  reason: string;
-}
+import type { Finding, NotChecked } from "@/lib/report";
 
 export interface CheckRun {
   findings: Finding[];
@@ -25,7 +19,7 @@ const isProblem = (o: CheckOutcome) => o.status !== "passed";
 const NO_NETWORK: CheckContext = {
   checkLink: async () => ({
     state: "unchecked",
-    reason: "links weren’t checked this time",
+    reason: "Links weren’t checked this time.",
   }),
 };
 
@@ -38,7 +32,7 @@ async function outcomeOf(
 }
 
 /** What every kind of check shares: where its result goes in the report. */
-type CheckInfo = Pick<AnyCheck, "id" | "category" | "source">;
+type CheckInfo = Pick<AnyCheck, "id" | "name" | "category" | "source">;
 
 export const CHECK_ERROR = "This check ran into an error, so it has no result.";
 
@@ -54,7 +48,12 @@ export function record(
   outcome: CheckOutcome | CannotTell,
 ): void {
   const skip = (reason: string) =>
-    run.notChecked.push({ id: check.id, category: check.category, reason });
+    run.notChecked.push({
+      id: check.id,
+      name: check.name,
+      category: check.category,
+      reason,
+    });
   if (outcome.status === "cannot-tell") {
     skip(outcome.reason);
   } else if (isProblem(outcome) && !(outcome.meaning && outcome.fix)) {
