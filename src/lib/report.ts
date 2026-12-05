@@ -78,5 +78,6 @@ export interface Report {
   categories: Category[];
   topFixes: Fix[];
   findings: Finding[];
+  notChecked: NotChecked[];
   strengths: string;
 }

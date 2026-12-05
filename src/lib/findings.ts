@@ -1,4 +1,4 @@
-import type { Category, Finding, FindingStatus } from "./report";
+import type { Category, Finding, FindingStatus, NotChecked } from "./report";
 
 export type FindingFilter = "all" | "problems" | "passed";
 
@@ -42,4 +42,12 @@ export function groupFindings(
         .sort(bySeverity),
     }))
     .filter((group) => group.findings.length > 0);
+}
+
+/** What wasn't checked is neither a problem nor a pass, so it shows under "All" only. */
+export function showNotChecked(
+  notChecked: NotChecked[],
+  filter: FindingFilter,
+): boolean {
+  return filter === "all" && notChecked.length > 0;
 }
