@@ -11,7 +11,7 @@ export function FindingGroup({ category, findings }: FindingGroupData) {
         id={headingId}
         className="text-base font-semibold tracking-wider text-muted uppercase"
       >
-        {category.name} · {category.score}
+        {category.name} · {category.score ?? "not scored"}
       </h3>
       <ul className="grid items-start gap-2.5 lg:grid-cols-2">
         {findings.map((finding) => (

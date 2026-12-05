@@ -8,15 +8,19 @@ const FIX_STAGGER_S = 0.1;
 
 /** The three fixes that matter most, as numbered rows in one white card. */
 export function TopFixes({ fixes }: { fixes: Fix[] }) {
+  if (fixes.length === 0) return null;
+  const heading =
+    fixes.length === 1
+      ? "Fix this first"
+      : `Fix these ${fixes.length} things first`;
+
   return (
     <section
       aria-labelledby="fixes"
       className="rounded-3xl border border-line bg-white p-6 sm:p-8"
     >
       <InView className="flex flex-col gap-2">
-        <ReportHeading id="fixes">
-          Fix these {fixes.length} things first
-        </ReportHeading>
+        <ReportHeading id="fixes">{heading}</ReportHeading>
         <ol>
           {fixes.map((fix, i) => (
             <li

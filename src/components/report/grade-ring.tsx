@@ -46,7 +46,8 @@ const TONES = {
 } as const;
 
 interface GradeRingProps {
-  score: number;
+  /** Null shows an empty ring with "–" and "No grade". */
+  score: number | null;
   size?: keyof typeof SIZES;
   tone?: keyof typeof TONES;
 }
@@ -57,19 +58,23 @@ export function GradeRing({
   size = "default",
   tone = "light",
 }: GradeRingProps) {
-  const grade = gradeFor(score);
   const s = SIZES[size];
   const t = TONES[tone];
   const ringStyle = {
-    "--ring": score,
-    "--ring-color": t.color[statusFor(score).level],
+    "--ring": score ?? 0,
+    "--ring-color": score === null ? t.track : t.color[statusFor(score).level],
     "--ring-track": t.track,
   } as CSSProperties;
+  const grade = score === null ? "–" : gradeFor(score);
+  const label =
+    score === null
+      ? "No grade: too little could be checked"
+      : `Grade ${grade}, overall score ${score} out of 100`;
 
   return (
     <div
       role="img"
-      aria-label={`Grade ${grade}, overall score ${score} out of 100`}
+      aria-label={label}
       className={`grade-ring flex flex-none items-center justify-center rounded-full ${s.ring}`}
       style={ringStyle}
     >
@@ -79,7 +84,9 @@ export function GradeRing({
         <span className={`font-display leading-none font-bold ${s.grade}`}>
           {grade}
         </span>
-        <span className={`${t.score} ${s.score}`}>{score} / 100</span>
+        <span className={`${t.score} ${s.score}`}>
+          {score === null ? "No grade" : `${score} / 100`}
+        </span>
       </div>
     </div>
   );
