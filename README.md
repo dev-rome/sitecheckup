@@ -34,7 +34,9 @@ Google's checks (speed, colour contrast, SEO) need a free PageSpeed Insights API
 npm run checkup -- yoursite.com --type home-services
 ```
 
-This runs our own checks and Google's PageSpeed test (on a simulated phone) at the same time, the way the app will. It prints the grade, the five category scores and where each comes from, the estimated monthly loss with its working, the top three fixes, and every finding with what it means, how to fix it and the evidence. `--type` picks the business type for the estimate (`home-services`, `barbershop`, `salon`, `restaurant`, `dental`, `retail` or `other`, the default). Google's test can take up to a minute. It runs on your machine only: there's no public endpoint until rate limits exist (milestone 8).
+This runs our own checks and Google's PageSpeed test (on a simulated phone) at the same time, the way the app will. It prints the grade, the five category scores and where each comes from, the estimated monthly loss with its working, the top three fixes, and every finding with what it means, how to fix it and the evidence. `--type` picks the business type for the estimate (`home-services`, `barbershop`, `salon`, `restaurant`, `dental`, `retail` or `other`, the default). Google's test can take up to a minute.
+
+The site runs the same audit through `POST /api/audit`. It only accepts requests from SiteCheckup's own pages, checks the address and numbers before anything runs, then streams one JSON line as each part finishes and a last line with the report (or a plain-English error).
 
 Results are only what the checks could see. Anything they couldn't decide (a page built by scripts, a link that refused our visit, Google's test not running) is listed under **Not checked**, and is never counted as a pass or a fail. A category with too few checks isn't scored, and the grade then rescales the others and says so.
 
