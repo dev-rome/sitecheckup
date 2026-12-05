@@ -32,6 +32,8 @@ export const sampleReport = {
   checkedOn: "2026-11-28",
   score,
   leftOut: [],
+  // Joe's site is a mock-up drawn in the page, not a screenshot.
+  screenshot: null,
   summary:
     "Customers can find you, but the site is slow on phones and gives them no easy way to book.",
   revenue,

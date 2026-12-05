@@ -1,3 +1,5 @@
+import { readScreenshot } from "@/lib/audit/pagespeed/screenshot";
+
 /** The Lighthouse categories we ask Google for. */
 export const PAGESPEED_CATEGORIES = [
   "performance",
@@ -33,6 +35,8 @@ export interface PageSpeedResult {
   audits: Record<string, LighthouseAudit>;
   /** Google's own notes on the run, e.g. a page that redirected. */
   warnings: string[];
+  /** The page's first screen on Google's phone, as an image data URL. */
+  screenshot: string | null;
 }
 
 type UnknownRecord = Record<string, unknown>;
@@ -120,5 +124,6 @@ export function readPageSpeedResult(body: unknown): PageSpeedResult {
     warnings: Array.isArray(lighthouse.runWarnings)
       ? lighthouse.runWarnings.filter((w) => typeof w === "string")
       : [],
+    screenshot: readScreenshot(rawAudits),
   };
 }
