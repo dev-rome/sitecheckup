@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AuditUrlError } from "./audit-url";
-import { GENERIC_ERROR, auditStream, type AuditEvent } from "./audit-stream";
+import { GENERIC_ERROR, type AuditEvent } from "./audit-event";
+import { auditStream } from "./audit-stream";
 import type { SiteReport } from "./build-report";
 import { AuditFetchError } from "./safe-fetch/fetch-errors";
 

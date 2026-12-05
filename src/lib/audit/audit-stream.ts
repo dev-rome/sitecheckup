@@ -1,21 +1,8 @@
 import { AuditRequestError } from "@/lib/audit/audit-request";
 import { AuditUrlError } from "@/lib/audit/audit-url";
+import { GENERIC_ERROR, type AuditEvent } from "@/lib/audit/audit-event";
 import type { AuditStep, SiteReport } from "@/lib/audit/build-report";
 import { AuditFetchError } from "@/lib/audit/safe-fetch/fetch-errors";
-
-/** A report as sent to the page: the same, with the time as ISO text. */
-export type SiteReportData = Omit<SiteReport, "checkedAt"> & {
-  checkedAt: string;
-};
-
-/** One line of the stream, and the body of an error response. */
-export type AuditEvent =
-  | { type: "progress"; step: AuditStep }
-  | { type: "report"; report: SiteReportData }
-  | { type: "error"; message: string };
-
-export const GENERIC_ERROR =
-  "Something went wrong on our side. Please try again.";
 
 /** The audit to run, told where to report progress and when to stop. */
 type Run = (

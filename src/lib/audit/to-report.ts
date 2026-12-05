@@ -1,4 +1,4 @@
-import type { SiteReportData } from "@/lib/audit/audit-stream";
+import type { SiteReportData } from "@/lib/audit/audit-event";
 import { CATEGORY_NAMES } from "@/lib/constants/labels";
 import type { Report } from "@/lib/report";
 
