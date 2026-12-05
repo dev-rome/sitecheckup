@@ -25,6 +25,10 @@ export function ReportView({ report }: { report: Report }) {
           findings={report.findings}
           categories={report.categories}
           notChecked={report.notChecked}
+          sample={report.sample}
+          site={report.site}
+          screenshot={report.screenshot}
+          googleSkipped={report.googleSkipped}
         />
         <WhatsWorking strengths={report.strengths} />
         <BookingCta />

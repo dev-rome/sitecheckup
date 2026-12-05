@@ -2,13 +2,20 @@ import { ComingSoon } from "@/components/report/coming-soon";
 import { FindingsPanel } from "@/components/report/findings-panel";
 import { ReportHeading } from "@/components/report/report-heading";
 import { ReportTabs } from "@/components/report/report-tabs";
+import { SimulatorPanel } from "@/components/report/simulator-panel";
 import { InView } from "@/components/ui/in-view";
 import { countFindings } from "@/lib/findings";
 import type { Report } from "@/lib/report";
 
 type ReportSectionsProps = Pick<
   Report,
-  "findings" | "categories" | "notChecked"
+  | "findings"
+  | "categories"
+  | "notChecked"
+  | "sample"
+  | "site"
+  | "screenshot"
+  | "googleSkipped"
 >;
 
 /**
@@ -19,6 +26,7 @@ export function ReportSections({
   findings,
   categories,
   notChecked,
+  ...simulator
 }: ReportSectionsProps) {
   const tabs = [
     {
@@ -35,12 +43,7 @@ export function ReportSections({
     {
       id: "simulator",
       label: "See it through their eyes",
-      content: (
-        <ComingSoon>
-          See your site the way visitors with colour blindness or blurry vision
-          see it.
-        </ComingSoon>
-      ),
+      content: <SimulatorPanel {...simulator} />,
     },
     {
       id: "screen-reader",
