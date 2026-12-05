@@ -36,5 +36,6 @@ export function toReport(data: SiteReportData): Report {
     notChecked: data.notChecked,
     strengths: data.strengths,
     screenshot: data.google.ran ? data.google.screenshot : null,
+    screenReader: data.screenReader,
   };
 }

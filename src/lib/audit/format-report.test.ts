@@ -48,6 +48,7 @@ const REPORT: SiteReport = {
   summary:
     "1 serious problem. Start with: Takes 10.9 seconds to load on phones.",
   strengths: "Has a booking button.",
+  screenReader: null,
   google: { ran: true, lighthouseVersion: "13.6.0", screenshot: null },
 };
 

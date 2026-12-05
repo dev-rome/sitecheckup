@@ -20,6 +20,7 @@ import type {
   Fix,
   NotChecked,
   RevenueEstimate,
+  ScreenReaderView,
 } from "@/lib/report";
 import { revenueEstimate, type EstimateInputs } from "@/lib/revenue-estimate";
 import { gradeFromCategories } from "@/lib/scoring";
@@ -45,6 +46,8 @@ export interface SiteReport {
   topFixes: Fix[];
   summary: string;
   strengths: string;
+  /** What a screen reader announces on the page, or null for a script-built page. */
+  screenReader: ScreenReaderView | null;
   google:
     | { ran: true; lighthouseVersion: string; screenshot: string | null }
     | { ran: false; reason: string };
@@ -146,6 +149,7 @@ export async function buildReport(
     topFixes: topFixes(findings),
     summary: summaryLine(findings),
     strengths: strengths(findings),
+    screenReader: ours.screenReader,
     google: google.ok
       ? {
           ran: true,

@@ -34,6 +34,8 @@ export const sampleReport = {
   leftOut: [],
   // Joe's site is a mock-up drawn in the page, not a screenshot.
   screenshot: null,
+  // Joe's list comes with the screen-reader tab.
+  screenReader: null,
   summary:
     "Customers can find you, but the site is slow on phones and gives them no easy way to book.",
   revenue,

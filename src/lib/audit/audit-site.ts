@@ -2,16 +2,20 @@ import { allChecks } from "@/lib/audit/checks";
 import type { AnyCheck } from "@/lib/audit/checks/check";
 import { runChecks, type CheckRun } from "@/lib/audit/checks/run-checks";
 import { readPage } from "@/lib/audit/page/audit-page";
+import { readAloud } from "@/lib/audit/page/screen-reader";
 import { createLinkChecker } from "@/lib/audit/safe-fetch/link-checker";
 import {
   fetchPage,
   type SafeFetchOptions,
 } from "@/lib/audit/safe-fetch/safe-fetch";
+import type { ScreenReaderView } from "@/lib/report";
 
 export interface SiteAudit extends CheckRun {
   /** The page that was checked, after redirects. */
   url: string;
   checkedAt: Date;
+  /** What a screen reader announces on the page (see `readAloud`). */
+  screenReader: ScreenReaderView | null;
 }
 
 interface AuditSiteOptions {
@@ -37,7 +41,12 @@ export async function auditSite(
     const run = await runChecks(page, options.checks ?? allChecks, {
       checkLink: links.check,
     });
-    return { url: page.url.href, checkedAt, ...run };
+    return {
+      url: page.url.href,
+      checkedAt,
+      screenReader: readAloud(page),
+      ...run,
+    };
   } finally {
     await links.close();
   }

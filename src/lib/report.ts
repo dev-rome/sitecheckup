@@ -42,6 +42,23 @@ export interface NotChecked {
   reason: string;
 }
 
+/** One thing a screen reader announces, in page order. */
+export interface SpokenItem {
+  role: "heading" | "landmark" | "link" | "button" | "image" | "field";
+  /** What it says, e.g. "Heading level 2, Our services". */
+  says: string;
+  /** For headings: 1–6. */
+  level?: number;
+  /** Why this would trip up a screen-reader user, when it would. */
+  problem?: string;
+}
+
+export interface ScreenReaderView {
+  items: SpokenItem[];
+  /** How many more items the page has past the ones listed. */
+  more: number;
+}
+
 export interface Fix {
   title: string;
   body: string;
@@ -85,4 +102,9 @@ export interface Report {
    * Null when Google's test didn't run or sent none, and for the sample.
    */
   screenshot: string | null;
+  /**
+   * What a screen reader announces on the page, worked out from its HTML.
+   * Null for a page built by scripts, and for the sample until it has its own.
+   */
+  screenReader: ScreenReaderView | null;
 }
