@@ -9,6 +9,20 @@ function imageName(img: Selection): string {
   return file ? `“${decodeURIComponent(file).slice(0, 40)}”` : "an image";
 }
 
+/** Images marked as decoration with role="presentation" or "none". */
+export const isPresentational = (img: Selection) =>
+  /^(presentation|none)$/i.test(img.attr("role") ?? "");
+
+/**
+ * Does this image have a description? Any `alt` counts, including `alt=""`,
+ * which marks it decorative, as does `aria-label`, `aria-labelledby` or `title`.
+ */
+export const isDescribed = (img: Selection) =>
+  img.attr("alt") !== undefined ||
+  !!img.attr("aria-label")?.trim() ||
+  !!img.attr("aria-labelledby") ||
+  !!img.attr("title")?.trim();
+
 /**
  * Does every image have a text description (WCAG 1.1.1)? An image passes with
  * any `alt`, including `alt=""`, which correctly marks a decorative image, or
@@ -25,18 +39,8 @@ export const imageAlt: Check = {
       .$('img, input[type="image" i]')
       .toArray()
       .map((node) => page.$(node))
-      .filter(
-        (img) =>
-          !isHidden(img) &&
-          !/^(presentation|none)$/i.test(img.attr("role") ?? ""),
-      );
-    const missing = images.filter(
-      (img) =>
-        img.attr("alt") === undefined &&
-        !img.attr("aria-label")?.trim() &&
-        !img.attr("aria-labelledby") &&
-        !img.attr("title")?.trim(),
-    );
+      .filter((img) => !isHidden(img) && !isPresentational(img));
+    const missing = images.filter((img) => !isDescribed(img));
 
     if (images.length === 0 && page.scriptBuilt) {
       return cannotTell(

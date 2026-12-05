@@ -3,15 +3,10 @@ import type { Selection } from "@/lib/audit/page/element-text";
 import { isHidden } from "@/lib/audit/page/hidden";
 import type { AuditPage } from "@/lib/audit/page/audit-page";
 
-const FIELDS =
+/** Fields a visitor fills in (not hidden fields or buttons). */
+export const FIELDS =
   'input:not([type="hidden" i]):not([type="submit" i]):not([type="button" i]):not([type="reset" i]):not([type="image" i]), select, textarea';
 
-/**
- * Can a screen reader name this field (WCAG 1.3.1, 4.1.2)? From a `<label>`
- * (wrapping it or pointing at its id), `aria-label`, `aria-labelledby` or
- * `title`. A placeholder alone doesn't count: it vanishes as you type and
- * many screen readers skip it.
- */
 /** A label's own words, not the text of a field inside it (like dropdown options). */
 function labelText(label: Selection): string {
   return label
@@ -23,7 +18,13 @@ function labelText(label: Selection): string {
     .trim();
 }
 
-function hasName(page: AuditPage, field: Selection): boolean {
+/**
+ * Can a screen reader name this field (WCAG 1.3.1, 4.1.2)? From a `<label>`
+ * (wrapping it or pointing at its id), `aria-label`, `aria-labelledby` or
+ * `title`. A placeholder alone doesn't count: it vanishes as you type and
+ * many screen readers skip it.
+ */
+export function hasName(page: AuditPage, field: Selection): boolean {
   const id = field.attr("id");
   const forLabel = id
     ? page.$("label").filter((_, l) => page.$(l).attr("for") === id)
