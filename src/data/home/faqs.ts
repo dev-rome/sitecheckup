@@ -1,4 +1,5 @@
 import { site } from "@/lib/constants/site";
+import { CHECKS_PER_VISITOR_PER_DAY } from "@/lib/rate-limit/daily-limit";
 
 export interface Faq {
   question: string;
@@ -13,16 +14,15 @@ export const faqIntro = {
 };
 
 /**
- * Two answers are promises the app must keep: the rate limit (Vercel's
- * firewall allows 5 checks per visitor every 10 minutes; a daily limit comes
- * in milestone 8) and "I don't save your report" (true until version 2's
+ * Two answers are promises the app must keep: the limits (Vercel's firewall
+ * allows 5 checks per visitor every 10 minutes; lib/rate-limit counts the
+ * daily ones) and "I don't save your report" (true until version 2's
  * shareable links).
  */
 export const faqs: Faq[] = [
   {
     question: "Is it really free?",
-    answer:
-      "Yes. No sign-up and no card. To keep it free for everyone, each visitor can run a few checks every 10 minutes.",
+    answer: `Yes. No sign-up and no card. To keep it free for everyone, each visitor can run up to ${CHECKS_PER_VISITOR_PER_DAY} checks a day, and no more than 5 every 10 minutes.`,
   },
   {
     question: "What happens to my website’s information?",
