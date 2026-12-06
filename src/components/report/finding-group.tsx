@@ -9,7 +9,7 @@ export function FindingGroup({ category, findings }: FindingGroupData) {
     <section aria-labelledby={headingId} className="flex flex-col gap-2.5">
       <h3
         id={headingId}
-        className="text-base font-semibold tracking-wider text-muted uppercase"
+        className="text-base font-semibold tracking-wider text-muted uppercase print:break-after-avoid"
       >
         {category.name} · {category.score ?? "not scored"}
       </h3>

@@ -7,7 +7,7 @@ import { site } from "@/lib/constants/site";
 /** Top bar shared by every page. `children` fills the right-hand side (nav or actions). */
 export function SiteHeader({ children }: { children?: ReactNode }) {
   return (
-    <header className="header-elevate border-b border-line bg-white">
+    <header className="header-elevate border-b border-line bg-white print:hidden">
       <div
         className={`${PAGE_CONTAINER} flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 sm:gap-x-6 sm:py-4`}
       >

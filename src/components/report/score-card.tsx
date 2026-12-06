@@ -39,7 +39,7 @@ export function ScoreCard({ category, delay }: ScoreCardProps) {
 
   return (
     <li
-      className="flex animate-rise flex-col gap-2 rounded-2xl border border-line bg-white px-4 py-3.5 sm:p-5 lg:p-4 xl:p-5"
+      className="flex animate-rise break-inside-avoid flex-col gap-2 rounded-2xl border border-line bg-white px-4 py-3.5 sm:p-5 lg:p-4 xl:p-5"
       style={delayStyle(delay)}
     >
       <div className="flex items-baseline justify-between gap-2">

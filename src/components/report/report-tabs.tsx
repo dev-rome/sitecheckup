@@ -16,7 +16,9 @@ export interface Tab {
 
 /**
  * WAI-ARIA tabs: one tab stop, arrow keys move between tabs, Home/End jump to
- * the ends. Inactive panels stay in the DOM but hidden.
+ * the ends. Inactive panels stay in the DOM but hidden. In print every panel
+ * shows, each on a new page under its tab's name. That's a class, not the
+ * `hidden` attribute, because Tailwind hides [hidden] with !important.
  */
 export function ReportTabs({ tabs, label }: { tabs: Tab[]; label: string }) {
   const [active, setActive] = useState(0);
@@ -48,7 +50,7 @@ export function ReportTabs({ tabs, label }: { tabs: Tab[]; label: string }) {
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="flex flex-wrap gap-x-1 border-b border-line"
+        className="flex flex-wrap gap-x-1 border-b border-line print:hidden"
       >
         {tabs.map((tab, i) => {
           const selected = i === active;
@@ -83,8 +85,11 @@ export function ReportTabs({ tabs, label }: { tabs: Tab[]; label: string }) {
           role="tabpanel"
           aria-labelledby={`${base}-tab-${tab.id}`}
           tabIndex={0}
-          hidden={i !== active}
+          className={`${i === active ? "" : "hidden print:block"} ${i > 0 ? "print:break-before-page" : ""}`}
         >
+          <p className="mb-4 hidden font-display text-xl font-bold print:block print:break-after-avoid">
+            {tab.label}
+          </p>
           {tab.content}
         </div>
       ))}

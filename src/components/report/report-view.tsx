@@ -6,6 +6,7 @@ import { ScoreGrid } from "@/components/report/score-grid";
 import { TopFixes } from "@/components/report/top-fixes";
 import { WhatsWorking } from "@/components/report/whats-working";
 import { PAGE_CONTAINER } from "@/lib/constants/layout";
+import { site } from "@/lib/constants/site";
 import type { Report } from "@/lib/report";
 
 /** A whole report, sample or real: the navy cover, then the sections below it. */
@@ -33,6 +34,9 @@ export function ReportView({ report }: { report: Report }) {
         />
         <WhatsWorking strengths={report.strengths} />
         <BookingCta />
+        <p className="hidden text-sm text-muted print:block">
+          Checked by {site.name} · {new URL(site.url).host}
+        </p>
       </div>
     </>
   );

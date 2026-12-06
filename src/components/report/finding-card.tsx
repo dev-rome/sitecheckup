@@ -7,7 +7,8 @@ import {
 } from "@/lib/constants/status-styles";
 import type { Finding } from "@/lib/report";
 
-const cardClass = "h-full rounded-2xl border border-line bg-white";
+const cardClass =
+  "h-full break-inside-avoid rounded-2xl border border-line bg-white";
 
 /**
  * One finding: status word + icon, a plain-English line, the fix, and

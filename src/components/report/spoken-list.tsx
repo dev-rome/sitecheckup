@@ -34,7 +34,10 @@ export function SpokenList({ items, more, problems }: SpokenListProps) {
       )}
       <ol className="divide-y divide-line rounded-2xl border border-line bg-white">
         {shown.map(({ item, index }) => (
-          <li key={index} className="flex flex-col gap-1 px-5 py-3">
+          <li
+            key={index}
+            className="flex break-inside-avoid flex-col gap-1 px-5 py-3"
+          >
             <span className={item.role === "heading" ? "font-semibold" : ""}>
               {item.says}
             </span>

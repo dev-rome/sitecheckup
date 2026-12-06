@@ -25,7 +25,7 @@ export function TopFixes({ fixes }: { fixes: Fix[] }) {
           {fixes.map((fix, i) => (
             <li
               key={fix.title}
-              className="flex animate-rise gap-4 border-line-soft py-4 not-last:border-b last:pb-0 sm:gap-5"
+              className="flex animate-rise break-inside-avoid gap-4 border-line-soft py-4 not-last:border-b last:pb-0 sm:gap-5"
               style={delayStyle(FIRST_FIX_S + i * FIX_STAGGER_S)}
             >
               <span

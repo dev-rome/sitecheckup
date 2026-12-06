@@ -2,7 +2,7 @@
 
 /*
  * Styles live in src/styles, one file per concern. Order matters only for the
- * plain (unlayered) rules: base first, reduced motion last.
+ * plain (unlayered) rules: base first, print and reduced motion last.
  */
 @import "../styles/tokens.css";
 @import "../styles/base.css";
@@ -12,4 +12,5 @@
 @import "../styles/what-we-check.css";
 @import "../styles/honest-numbers.css";
 @import "../styles/faq.css";
+@import "../styles/print.css";
 @import "../styles/reduced-motion.css";

@@ -10,7 +10,7 @@ const COPYRIGHT_YEAR = new Date().getFullYear();
 /** Navy, so the home page's final call runs straight into it. */
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-ink text-white">
+    <footer className="mt-auto bg-ink text-white print:hidden">
       <div
         className={`${PAGE_CONTAINER} flex flex-col gap-8 border-t border-white/10 pt-10 pb-8 md:flex-row md:items-start md:justify-between lg:pt-14`}
       >
