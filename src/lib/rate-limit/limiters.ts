@@ -25,16 +25,18 @@ function createLimiters(): DailyLimiters | null {
   if (!url || !token) return null;
 
   const redis = new Redis({ url, token });
-  const daily = (limit: number, prefix: string) =>
+  // Preview and production share one database, so keep their counts apart.
+  const env = process.env.VERCEL_ENV ?? "development";
+  const daily = (limit: number, scope: string) =>
     new Ratelimit({
       redis,
       limiter: Ratelimit.fixedWindow(limit, "1 d"),
-      prefix,
+      prefix: `daily:${env}:${scope}`,
       timeout: TIMEOUT_MS,
     });
   return {
-    visitor: daily(CHECKS_PER_VISITOR_PER_DAY, "daily:visitor"),
-    site: daily(CHECKS_PER_DAY, "daily:site"),
+    visitor: daily(CHECKS_PER_VISITOR_PER_DAY, "visitor"),
+    site: daily(CHECKS_PER_DAY, "site"),
   };
 }
 
