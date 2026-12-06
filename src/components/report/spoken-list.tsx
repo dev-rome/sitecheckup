@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { WarningIcon } from "@/components/ui/icons";
+import { usePrintReset } from "@/lib/hooks/use-print-reset";
 import type { ScreenReaderView } from "@/lib/report";
 
 interface SpokenListProps extends ScreenReaderView {
@@ -16,6 +17,7 @@ interface SpokenListProps extends ScreenReaderView {
  */
 export function SpokenList({ items, more, problems }: SpokenListProps) {
   const [onlyProblems, setOnlyProblems] = useState(false);
+  usePrintReset(() => setOnlyProblems(false));
   const shown = items
     .map((item, index) => ({ item, index }))
     .filter(({ item }) => !onlyProblems || item.problem);
@@ -27,14 +29,17 @@ export function SpokenList({ items, more, problems }: SpokenListProps) {
           type="button"
           aria-pressed={onlyProblems}
           onClick={() => setOnlyProblems((on) => !on)}
-          className={`min-h-11 cursor-pointer self-start rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors duration-200 ${onlyProblems ? "border-trust bg-trust-light" : "border-line bg-white hover:border-line-strong"}`}
+          className={`min-h-11 cursor-pointer self-start rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors duration-200 print:hidden ${onlyProblems ? "border-trust bg-trust-light" : "border-line bg-white hover:border-line-strong"}`}
         >
           Show only problems
         </button>
       )}
       <ol className="divide-y divide-line rounded-2xl border border-line bg-white">
         {shown.map(({ item, index }) => (
-          <li key={index} className="flex flex-col gap-1 px-5 py-3">
+          <li
+            key={index}
+            className="flex break-inside-avoid flex-col gap-1 px-5 py-3"
+          >
             <span className={item.role === "heading" ? "font-semibold" : ""}>
               {item.says}
             </span>

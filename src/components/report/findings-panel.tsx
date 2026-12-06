@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FindingFilters } from "@/components/report/finding-filters";
 import { FindingGroup } from "@/components/report/finding-group";
 import { NotCheckedGroup } from "@/components/report/not-checked-group";
+import { usePrintReset } from "@/lib/hooks/use-print-reset";
 import {
   countFindings,
   groupFindings,
@@ -25,6 +26,7 @@ export function FindingsPanel({
   notChecked,
 }: FindingsPanelProps) {
   const [filter, setFilter] = useState<FindingFilter>("all");
+  usePrintReset(() => setFilter("all"));
   const groups = groupFindings(findings, categories, filter);
 
   return (

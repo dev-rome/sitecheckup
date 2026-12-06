@@ -31,16 +31,22 @@ export function SimulatorPanel(props: SimulatorPanelProps) {
   }
 
   const sample = source.kind === "sample";
+  const views = sample ? joeViews : generalViews;
   return (
     <div className="flex flex-col gap-6">
-      <p className="max-w-prose leading-relaxed text-muted">
+      <p className="max-w-prose leading-relaxed text-muted print:hidden">
         {sample
           ? "Pick a view to see Joe’s site the way some of his customers do."
           : "Your home page’s first screen on a phone, as Google’s test saw it. Pick a view to see it the way some of your visitors do."}
       </p>
+      <p className="hidden max-w-prose leading-relaxed text-muted print:block">
+        {sample ? "Joe’s site" : "Your home page on a phone"}, in the view
+        picked on screen. Online, the report switches between {views.length}{" "}
+        views of how some visitors see it.
+      </p>
       <VisionFilterDefs />
       <ViewSwitcher
-        views={sample ? joeViews : generalViews}
+        views={views}
         address={props.site}
         autoplay={false}
         phone={!sample}

@@ -22,7 +22,7 @@ export function FindingFilters({
     <div
       role="group"
       aria-label="Filter findings"
-      className="flex flex-wrap gap-2"
+      className="flex flex-wrap gap-2 print:hidden"
     >
       {FILTERS.map(({ id, label }) => {
         const isActive = id === active;

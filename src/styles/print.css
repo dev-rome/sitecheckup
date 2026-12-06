@@ -1,0 +1,31 @@
+/*
+ * Printing, and "Save as PDF": everything shows, finished and unfolded. Tabs,
+ * buttons and the header are hidden with `print:` classes where they live.
+ */
+@page {
+  margin: 1.5cm;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body {
+    background: white;
+    /* Keep the navy cover and status colours; browsers drop them otherwise. */
+    print-color-adjust: exact;
+  }
+
+  /* "Show details" prints open, without its toggle. */
+  details::details-content {
+    content-visibility: visible;
+  }
+
+  details > summary {
+    display: none;
+  }
+}

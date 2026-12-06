@@ -81,7 +81,7 @@ export function ViewSwitcher({
         views={views}
         activeId={activeId}
         onChoose={choose}
-        className={phone ? "lg:col-span-7" : "lg:col-span-5"}
+        className={`${phone ? "lg:col-span-7" : "lg:col-span-5"} print:hidden`}
       />
     </div>
   );
