@@ -57,4 +57,24 @@ describe("POST /api/audit daily limit", () => {
     });
     expect(buildReport).not.toHaveBeenCalled();
   });
+
+  it("refuses for a minute when the limit can't be checked", async () => {
+    vi.mocked(dailyLimitFor).mockResolvedValue({
+      allowed: false,
+      scope: "unavailable",
+    });
+
+    const response = await POST(
+      post({ site: "example.com", type: "home-services" }),
+    );
+
+    expect(response.status).toBe(503);
+    expect(response.headers.get("retry-after")).toBe("60");
+    expect(await response.json()).toEqual({
+      type: "error",
+      message:
+        "Checks are paused for a moment. Please try again in a few minutes.",
+    });
+    expect(buildReport).not.toHaveBeenCalled();
+  });
 });
