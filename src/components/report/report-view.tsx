@@ -2,6 +2,7 @@ import { BookingCta } from "@/components/report/booking-cta";
 import { GoogleSkippedNotice } from "@/components/report/google-skipped-notice";
 import { ReportCover } from "@/components/report/report-cover";
 import { ReportSections } from "@/components/report/report-sections";
+import { SavePdfButton } from "@/components/report/save-pdf-button";
 import { ScoreGrid } from "@/components/report/score-grid";
 import { TopFixes } from "@/components/report/top-fixes";
 import { WhatsWorking } from "@/components/report/whats-working";
@@ -17,6 +18,12 @@ export function ReportView({ report }: { report: Report }) {
       <div
         className={`${PAGE_CONTAINER} flex flex-col gap-10 pt-10 pb-20 lg:gap-12 lg:pt-14 lg:pb-28`}
       >
+        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 print:hidden">
+          <p className="text-sm text-muted">
+            Keep a copy: in the print window, choose “Save as PDF”.
+          </p>
+          <SavePdfButton />
+        </div>
         {report.googleSkipped && (
           <GoogleSkippedNotice reason={report.googleSkipped} />
         )}
