@@ -59,6 +59,16 @@ describe("errorMessageFor", () => {
     expect(await errorMessageFor(response)).toBe(RATE_LIMITED);
   });
 
+  it("shows our own words when our daily limit says no", async () => {
+    const message =
+      "You’ve used today’s 10 free checks. You can run more in about 6 hours.";
+    const response = Response.json(
+      { type: "error", message },
+      { status: 429, headers: { "retry-after": "21600" } },
+    );
+    expect(await errorMessageFor(response)).toBe(message);
+  });
+
   it("passes on our own error message", async () => {
     const response = Response.json(
       { type: "error", message: "Enter your website’s address." },

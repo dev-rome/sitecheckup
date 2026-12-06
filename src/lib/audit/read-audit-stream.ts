@@ -3,7 +3,8 @@ import { GENERIC_ERROR, type AuditEvent } from "@/lib/audit/audit-event";
 /**
  * Vercel's firewall answers 429 with its own body, so the words are ours.
  * They state the rule (5 checks every 10 minutes), not how many this visitor
- * ran or when the block lifts: the page can't know either.
+ * ran or when the block lifts: the page can't know either. Our own daily
+ * limit also answers 429, with its own words, which are shown instead.
  */
 export const RATE_LIMITED =
   "You’ve reached the limit of 5 checks every 10 minutes. Please wait a few minutes and try again.";
@@ -60,14 +61,14 @@ export async function* auditEvents(
 
 /** Words for a refused request: ours when the body is ours, else plain ones. */
 export async function errorMessageFor(response: Response): Promise<string> {
-  if (response.status === 429) return RATE_LIMITED;
+  const fallback = response.status === 429 ? RATE_LIMITED : GENERIC_ERROR;
   try {
     const body: unknown = await response.json();
     if (isAuditEvent(body) && body.type === "error") return body.message;
   } catch {
     // Not JSON: a timeout or error page from the platform.
   }
-  return GENERIC_ERROR;
+  return fallback;
 }
 
 /** What the check page sends. Numbers it couldn't read go as typed (see `amountFrom`). */
