@@ -21,3 +21,7 @@ export function limitMessage(
     ? `You’ve used today’s ${CHECKS_PER_VISITOR_PER_DAY} free checks. You can run more ${when}.`
     : `SiteCheckup has run all its free checks for today. Please try again ${when}.`;
 }
+
+/** What a visitor reads when the limit can't be checked right now. */
+export const LIMIT_UNAVAILABLE =
+  "Checks are paused for a moment. Please try again in a few minutes.";

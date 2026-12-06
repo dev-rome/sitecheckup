@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkDailyLimit, type Limiter } from "./daily-limit";
+import { checkDailyLimit, whenLimitCantRun, type Limiter } from "./daily-limit";
 
 const RESET = 1_800_000_000_000;
 
@@ -14,6 +14,13 @@ function fakeLimiter(allowance: number) {
   };
   return { limiter, ids };
 }
+
+/** How Upstash answers when Redis takes longer than the timeout. */
+const timedOut: Limiter = {
+  async limit() {
+    return { success: true, reset: 0, reason: "timeout" };
+  },
+};
 
 describe("checkDailyLimit", () => {
   it("allows a check when both allowances have room", async () => {
@@ -45,5 +52,38 @@ describe("checkDailyLimit", () => {
       "abc",
     );
     expect(result).toEqual({ allowed: false, scope: "site", reset: RESET });
+  });
+
+  it("treats a visitor timeout as unavailable, not allowed", async () => {
+    const site = fakeLimiter(500);
+    const result = await checkDailyLimit(
+      { visitor: timedOut, site: site.limiter },
+      "abc",
+    );
+    expect(result).toEqual({ allowed: false, scope: "unavailable" });
+    expect(site.ids).toEqual([]);
+  });
+
+  it("treats a site timeout as unavailable, not allowed", async () => {
+    const result = await checkDailyLimit(
+      { visitor: fakeLimiter(10).limiter, site: timedOut },
+      "abc",
+    );
+    expect(result).toEqual({ allowed: false, scope: "unavailable" });
+  });
+});
+
+describe("whenLimitCantRun", () => {
+  it("refuses on Vercel, in production and preview", () => {
+    for (const env of ["production", "preview"]) {
+      expect(whenLimitCantRun(env)).toEqual({
+        allowed: false,
+        scope: "unavailable",
+      });
+    }
+  });
+
+  it("allows locally, where Vercel's variable isn't set", () => {
+    expect(whenLimitCantRun(undefined)).toEqual({ allowed: true });
   });
 });

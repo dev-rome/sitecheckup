@@ -9,13 +9,19 @@ import type { AuditEvent } from "@/lib/audit/audit-event";
 import { auditStream } from "@/lib/audit/audit-stream";
 import { AuditUrlError } from "@/lib/audit/audit-url";
 import { buildReport } from "@/lib/audit/build-report";
-import { limitMessage } from "@/lib/rate-limit/limit-message";
+import {
+  LIMIT_UNAVAILABLE,
+  limitMessage,
+} from "@/lib/rate-limit/limit-message";
 import { dailyLimitFor } from "@/lib/rate-limit/limiters";
 
 /** Google's test can take a minute; our checks run alongside it. */
 export const maxDuration = 120;
 
 const NO_STORE = { "cache-control": "no-store" };
+
+/** How long to wait, in seconds, when the limit can't be checked. */
+const UNAVAILABLE_RETRY_S = 60;
 
 function refuse(message: string, status: number, headers?: HeadersInit) {
   const body: AuditEvent = { type: "error", message };
@@ -47,6 +53,11 @@ export async function POST(request: Request) {
   }
 
   const daily = await dailyLimitFor(request);
+  if (!daily.allowed && daily.scope === "unavailable") {
+    return refuse(LIMIT_UNAVAILABLE, 503, {
+      "retry-after": String(UNAVAILABLE_RETRY_S),
+    });
+  }
   if (!daily.allowed) {
     const now = Date.now();
     const seconds = Math.max(1, Math.ceil((daily.reset - now) / 1000));
