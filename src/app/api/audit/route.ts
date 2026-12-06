@@ -9,21 +9,27 @@ import type { AuditEvent } from "@/lib/audit/audit-event";
 import { auditStream } from "@/lib/audit/audit-stream";
 import { AuditUrlError } from "@/lib/audit/audit-url";
 import { buildReport } from "@/lib/audit/build-report";
+import { limitMessage } from "@/lib/rate-limit/limit-message";
+import { dailyLimitFor } from "@/lib/rate-limit/limiters";
 
 /** Google's test can take a minute; our checks run alongside it. */
 export const maxDuration = 120;
 
 const NO_STORE = { "cache-control": "no-store" };
 
-function refuse(message: string, status: number) {
+function refuse(message: string, status: number, headers?: HeadersInit) {
   const body: AuditEvent = { type: "error", message };
-  return Response.json(body, { status, headers: NO_STORE });
+  return Response.json(body, {
+    status,
+    headers: { ...NO_STORE, ...headers },
+  });
 }
 
 /**
  * Starts an audit from a page on this site. The body is checked before
- * anything runs; then progress and the report stream back as
- * newline-delimited JSON (see `auditStream`).
+ * anything runs, and only a valid request counts towards the daily limits.
+ * Then progress and the report stream back as newline-delimited JSON (see
+ * `auditStream`).
  */
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) {
@@ -38,6 +44,15 @@ export async function POST(request: Request) {
       return refuse(error.message, 400);
     }
     throw error;
+  }
+
+  const daily = await dailyLimitFor(request);
+  if (!daily.allowed) {
+    const now = Date.now();
+    const seconds = Math.max(1, Math.ceil((daily.reset - now) / 1000));
+    return refuse(limitMessage(daily.scope, daily.reset, now), 429, {
+      "retry-after": String(seconds),
+    });
   }
 
   const stream = auditStream((onProgress, stop) =>
