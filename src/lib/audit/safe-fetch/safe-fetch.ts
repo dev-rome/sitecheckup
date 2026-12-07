@@ -14,13 +14,13 @@ import {
 
 export type { SafeFetchOptions } from "@/lib/audit/safe-fetch/safe-request";
 
-const TIMEOUT_MS = 10_000;
+const TIMEOUT_MS = 15_000;
 
 /**
  * Fetches a home page the way the audit must: address rules on the way in,
  * every connection pinned to a checked public address, each redirect
- * re-validated (at most 5), one 10-second budget for the whole visit, the
- * body capped at 2 MB, and HTML only. Certificates are always verified. One
+ * re-validated (at most 5), one 15-second budget for the whole visit, the
+ * body capped at 3 MB, and HTML only. Certificates are always verified. One
  * dropped connection is retried before calling a site unreachable.
  * Throws `AuditUrlError` for bad input and `AuditFetchError` for everything else.
  */

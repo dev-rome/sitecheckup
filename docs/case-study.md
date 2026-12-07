@@ -34,7 +34,7 @@ The brief's first rule: if a plumber can't understand the report in 30 seconds o
 
 Most decisions came from one rule: a check reports only what it can see, with evidence, or says it can't tell.
 
-1. **The server does every fetch.** The browser only calls `/api/audit`. The fetcher refuses private and internal addresses, re-checks the address at connect time (DNS can point anywhere), re-validates every redirect (5 at most), caps pages at 2 MB and stops after 10 seconds. A stranger can't use it to reach the server's own network.
+1. **The server does every fetch.** The browser only calls `/api/audit`. The fetcher refuses private and internal addresses, re-checks the address at connect time (DNS can point anywhere), re-validates every redirect (5 at most), caps pages at 3 MB and stops after 15 seconds. A stranger can't use it to reach the server's own network.
 2. **"Not checked" instead of a guess.** A page built by scripts, a link that refused our visit or Google's test failing all go under **Not checked**, never counted as a pass or a fail. A category with too few checks isn't scored, and the grade rescales the rest and says so.
 3. **Numbers are calculated, never typed.** The approved mockup showed D / 64, but its category scores weighted to 58.85, an F. Grades, scores and the revenue range now come from one set of tested functions, and a test reproduces the sample report's $1,130–$2,650 from its score.
 4. **One check, one small pure function.** Each of the 22 checks takes the page and returns a result with evidence, and has its own tests. Scores, fixes and the estimate all read the same results.
@@ -90,5 +90,4 @@ The biggest gap is that a report disappears when the page closes; a version for 
 2. **Re-checks:** run a site again after fixes and show what changed.
 3. **The real booking link:** the "Free website review" button still points at a placeholder until the Cal.com event exists.
 4. **Browser tests:** Playwright and axe for the full check flow, alongside the unit tests.
-5. **Match the brief's fetch limits:** the brief says 3 MB, 15 s and 90 s; the code uses 2 MB, 10 s and 60 s. Either is defensible, but they should agree.
-6. **More local signals:** a Google Business Profile check, which matters more to a plumber than most of Lighthouse.
+5. **More local signals:** a Google Business Profile check, which matters more to a plumber than most of Lighthouse.

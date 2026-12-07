@@ -1,8 +1,8 @@
 import type { ReadableStream } from "node:stream/web";
 import { AuditFetchError } from "@/lib/audit/safe-fetch/fetch-errors";
 
-/** How much of a page we read before giving up (2 MB). */
-export const MAX_PAGE_BYTES = 2 * 1024 * 1024;
+/** How much of a page we read before giving up (3 MB). */
+export const MAX_PAGE_BYTES = 3 * 1024 * 1024;
 
 /** The charset named in a Content-Type header, if any. */
 function charsetFromHeader(contentType: string | null): string | null {
