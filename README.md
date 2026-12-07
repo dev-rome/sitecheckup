@@ -120,7 +120,7 @@ After updating packages, stop `npm run dev`, delete the `.next` folder (`rm -rf 
 - [x] 6. Connect the UI to the API
 - [x] 7. Accessibility simulator and screen-reader view
 - [x] 8. Rate limits, PDF, SEO, final Lighthouse pass
-- [ ] 9. Case study, video, portfolio
+- [x] 9. README and case study
 
 ## Notes
 
