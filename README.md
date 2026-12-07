@@ -8,6 +8,8 @@ A free website audit for local businesses. Paste a site and get a grade, an esti
 
 **Sample report:** https://sitecheckup-delta.vercel.app/report
 
+**Case study:** [How I built it](docs/case-study.md)
+
 > Concept project for my portfolio. Joe's Plumbing, the sample business, is fictional. Reports on real businesses are never published without the owner's permission.
 
 ## Highlights
