@@ -16,7 +16,7 @@ A free website audit for local businesses. Paste a site and get a grade, an esti
 
 - **Audit engine:** 22 checks across speed, findability, trust, accessibility and how easy it is to book. Our own checks read the page's HTML while Google's Lighthouse test runs alongside, and progress streams back as each part really finishes.
 - **Honest numbers:** every score says where it came from ("from Google Lighthouse" or "our check"). Anything a check couldn't decide is listed under **Not checked**, never counted as a pass or fail. The revenue estimate is a low–high range that shows its working.
-- **Safe fetching:** the server does all the fetching. Private and internal addresses are blocked, every redirect is checked again (5 at most), pages are capped at 2 MB, and our fetches stop after 10 seconds and Google's test after 60.
+- **Safe fetching:** the server does all the fetching. Private and internal addresses are blocked, every redirect is checked again (5 at most), pages are capped at 3 MB, and our fetches stop after 15 seconds and Google's test after 60.
 - **See it through their eyes:** the first screen of the home page on a phone (Google's screenshot, so none of the site's code runs) through red-green and blue-yellow colour blindness, no colour and blurred vision.
 - **Screen-reader view:** what a screen reader announces as a visitor jumps through the headings, landmarks, links, buttons, images and form fields, with the problems flagged.
 - **Fair limits:** 5 checks every 10 minutes per visitor (Vercel firewall), 10 a day per visitor and 500 a day for the site (Upstash Redis). Visitors are counted by a keyed hash of their IP address, never the address itself, and on Vercel the limit fails closed.
